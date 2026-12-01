@@ -14,7 +14,11 @@
 | Cabeçalhos | CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`; `X-Powered-By` removido. |
 | Segredos | Somente no servidor. Nenhum `NEXT_PUBLIC_` carrega secret (verificado por varredura). `.env*` ignorado no git. |
 | Logs | Sem conteúdo de ficha, texto de mensagens, telefone ou token. |
+| Cache | `Cache-Control: private, no-store` em `/admin`, `/conta`, `/api`, `/auth` e telas de login. |
+| IP do cliente | Vem de UM cabeçalho escolhido (`RATE_LIMIT_IP_HEADER`) e só é aceito se tiver formato de IP. |
+| Limpeza | `purge_rate_limits()` poda janelas antigas (service_role). |
+| Verificação | `npm run check:prod` (ambiente), CI (tipos, lint, testes, build, RLS, `npm audit`, varredura de segredos). |
 
 **Decisão sobre CSP:** `script-src` e `style-src` usam `'unsafe-inline'` porque o Next.js injeta scripts inline e um CSP com nonce forçaria renderização dinâmica em todas as páginas. Todo o resto é restrito. Endurecer com nonce é uma melhoria possível.
 
-**Limitações conhecidas:** não houve pentest nem auditoria externa; `npm audit` ainda não foi executado (ver [TESTING.md](TESTING.md)).
+**Limitações conhecidas:** não houve pentest nem auditoria externa; `npm audit` não pôde ser executado no ambiente de desenvolvimento (sem rede) e roda no CI. Veja [PRODUCAO.md](PRODUCAO.md).

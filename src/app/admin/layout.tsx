@@ -31,6 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             { href: "/admin/feedback", label: t("admin.nav.feedback") },
             { href: "/admin/catalogo", label: t("admin.nav.catalog") },
             { href: "/admin/imagens", label: t("admin.nav.images") },
+            { href: "/admin/integracoes", label: t("admin.nav.integrations") },
           ]}
           siteLabel={t("admin.nav.site")}
           signOutLabel={t("admin.nav.signOut")}

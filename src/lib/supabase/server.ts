@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { getSupabasePublicEnv } from "@/lib/env";
 
@@ -10,7 +10,7 @@ export async function createSupabaseServerClient() {
   return createServerClient(env.url, env.anonKey, {
     cookies: {
       getAll: () => cookieStore.getAll(),
-      setAll(list) {
+      setAll(list: { name: string; value: string; options: CookieOptions }[]) {
         try {
           list.forEach(({ name, value, options }) =>
             cookieStore.set(name, value, options),

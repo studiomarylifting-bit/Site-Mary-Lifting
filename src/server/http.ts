@@ -1,6 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
-import type { ZodSchema } from "zod";
+import type { ZodType, ZodTypeDef } from "zod";
 import { getSiteUrl } from "@/lib/env";
 import { getLocale } from "@/i18n/server";
 import { translateMessage } from "@/i18n/server-messages";
@@ -29,7 +29,8 @@ export function assertSameOrigin(request: Request): boolean {
 
 export async function parseJson<T>(
   request: Request,
-  schema: ZodSchema<T>,
+  // Entrada desconhecida; T = tipo de SAÍDA (campos com .default() chegam sem "undefined").
+  schema: ZodType<T, ZodTypeDef, unknown>,
 ): Promise<{ ok: true; data: T } | { ok: false; response: NextResponse }> {
   let raw: unknown;
   try {

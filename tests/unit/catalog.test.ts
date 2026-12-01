@@ -86,6 +86,7 @@ describe("catálogo", () => {
   it("ordena categorias por posição e resolve serviço por categoria+slug", () => {
     expect(sortedCategories(catalog).map((c) => c.index)).toEqual(["01", "02", "03", "04"]);
     const first = services[0];
+    if (!first) throw new Error("catálogo de teste vazio");
     expect(findService(catalog, first.categorySlug, first.slug)?.slug).toBe(first.slug);
     expect(findService(catalog, "labios", first.slug)).toBeUndefined();
   });

@@ -9,6 +9,13 @@
 - Falha de envio nunca derruba o fluxo principal; o status fica registrado (`sent`, `failed`, `skipped`).
 - Sem marketing automático. Mensagens em `src/server/integrations/uazapi/messages.ts`.
 
+### Como ligar com dados reais
+1. No painel da Uazapi, crie/conecte a instância (use um número dedicado ao Studio). Copie a **URL da instância** e o **token da instância** (não o admintoken).
+2. No provedor de hospedagem, defina `UAZAPI_BASE_URL` (https), `UAZAPI_TOKEN` e `UAZAPI_STUDIO_PHONE` (`55DDDNUMERO`) e reimplante.
+3. Entre como admin em `/admin/integracoes`: o cartão da Uazapi deve ficar **Configurado**. Clique em **Enviar mensagem de teste**; a mensagem chega no WhatsApp do Studio.
+4. Se der erro, a tela diz o motivo (URL, tempo esgotado, erro HTTP). Avisos que falharam podem ser reenviados no mesmo painel (até 10 por vez, com limite de uso).
+5. Se a resposta da Uazapi for diferente do esperado (ex.: 200 com erro no corpo), ajuste `src/server/integrations/uazapi/client.ts` (só o status HTTP é lido hoje).
+
 ## Google Places API (New)
 - Chamada somente no servidor: `GET https://places.googleapis.com/v1/places/{PLACE_ID}` com `X-Goog-Api-Key` e `X-Goog-FieldMask`.
 - A API devolve **no máximo 5 avaliações** (as mais relevantes); a página direciona ao Google para ver todas e para escrever uma avaliação.

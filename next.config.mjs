@@ -8,7 +8,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
-  "img-src 'self' data: blob: https://*.supabase.co",
+  "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com",
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co${isDev ? " ws:" : ""}`,
   "frame-src https://www.google.com https://maps.google.com",
   "object-src 'none'",
@@ -34,7 +34,7 @@ const nextConfig = {
   reactStrictMode: true,
   // Envio de imagens pelo painel admin (limite de 4 MB por arquivo é validado na ação).
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
-    images: {
+  images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       ...(supabaseHost
@@ -70,8 +70,16 @@ const nextConfig = {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains",
           },
+          // Isola a janela de outras origens (sem popups cruzados) e bloqueia políticas legadas de Flash/PDF.
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
         ],
       },
+      // Áreas autenticadas e APIs: nunca ficam em cache de navegador, proxy ou CDN.
+      ...["/admin/:path*", "/conta/:path*", "/api/:path*", "/auth/:path*", "/entrar", "/cadastro", "/recuperar-senha", "/redefinir-senha"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }],
+      })),
     ];
   },
 };

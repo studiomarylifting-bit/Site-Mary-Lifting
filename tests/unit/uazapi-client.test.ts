@@ -49,7 +49,9 @@ describe("sendTextToStudio", () => {
     const r = await sendTextToStudio("Mary Lifting · aviso");
     expect(r).toEqual({ ok: true, status: 200 });
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0];
+    const call = fetchMock.mock.calls[0];
+    if (!call) throw new Error("fetch não foi chamado");
+    const [url, init] = call;
     expect(url).toBe("https://studio.uazapi.example/send/text");
     expect(init.method).toBe("POST");
     expect(init.headers.token).toBe(ENV.UAZAPI_TOKEN);
