@@ -15,8 +15,14 @@ const adminSupabase = publicSupabase.extend({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
 });
 
+const isProd = () => process.env.NODE_ENV === "production";
+
 const uazapi = z.object({
-  UAZAPI_BASE_URL: z.string().url(),
+  // Em produção o token só trafega por HTTPS (nunca http://).
+  UAZAPI_BASE_URL: z
+    .string()
+    .url()
+    .refine((u) => !isProd() || u.startsWith("https://"), "UAZAPI_BASE_URL deve usar https em produção"),
   UAZAPI_TOKEN: z.string().min(8),
   UAZAPI_STUDIO_PHONE: z.string().regex(/^55\d{10,11}$/, "formato 55DDDNUMERO"),
 });

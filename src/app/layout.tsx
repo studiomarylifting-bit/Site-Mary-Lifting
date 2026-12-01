@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s · ${studio.name}`,
     },
     description: t("meta.description"),
-    openGraph: { type: "website", locale: localeMeta[t.locale].og, siteName: studio.fullName },
+    openGraph: { type: "website", locale: localeMeta[t.locale].og, siteName: studio.fullName, images: [{ url: images.heroPhoto }] },
     robots: { index: true, follow: true },
     // Favicon que acompanha o tema do navegador (aba clara ou escura).
     icons: {
