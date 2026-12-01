@@ -24,6 +24,8 @@
     "check:images": "tsx scripts/check-images.ts"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/jost": "^5.0.0",
     "@hookform/resolvers": "^3.9.0",
     "@supabase/ssr": "^0.6.0",
     "@supabase/supabase-js": "^2.50.0",
