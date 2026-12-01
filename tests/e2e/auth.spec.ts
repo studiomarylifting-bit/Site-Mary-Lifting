@@ -24,14 +24,14 @@ test.describe("login e cadastro", () => {
     await page.goto("/entrar");
     await expect(page.getByLabel("E-mail")).toBeVisible();
     await expect(page.getByLabel("Senha")).toBeVisible();
-    await page.getByRole("link", { name: "Criar conta" }).click();
+    await page.locator("#conteudo").getByRole("link", { name: "Criar conta" }).click();
     await expect(page).toHaveURL(/\/cadastro$/);
   });
 
   test("cadastro exige aceite e mostra campos obrigatórios", async ({ page }) => {
     await page.goto("/cadastro");
     for (const label of ["Nome completo", "Celular com DDD", "E-mail", "Senha", "Confirmar senha"]) {
-      await expect(page.getByLabel(label, { exact: true })).toBeVisible();
+      await expect(page.getByLabel(new RegExp(`^${label}`))).toBeVisible();
     }
     await expect(page.getByRole("link", { name: "Política de Privacidade" })).toBeVisible();
   });

@@ -1,4 +1,16 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Abre o seletor de idioma: no celular ele fica dentro do menu (que só responde depois de hidratar). */
+async function openLanguageMenu(page: Page) {
+  const language = page.getByRole("button", { name: /idioma|language|lingua/i }).first();
+  const openMenu = page.getByRole("button", { name: /abrir menu|open menu|abrir menú|apri il menu/i });
+  await expect(async () => {
+    if (!(await language.isVisible()) && (await openMenu.isVisible())) await openMenu.click();
+    await expect(language).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+  await language.click();
+}
+
 
 test.describe("idioma", () => {
   test("troca para inglês, espanhol e italiano e lembra a escolha", async ({ page }) => {
@@ -11,9 +23,7 @@ test.describe("idioma", () => {
     ];
     for (const [value, text, lang] of expectations) {
       // O seletor existe no cabeçalho (desktop) ou dentro do menu (celular).
-      const menu = page.getByRole("button", { name: /abrir menu|open menu|abrir menú|apri il menu|fechar menu|close menu/i });
-      if (await menu.isVisible()) await menu.click();
-      await page.getByRole("button", { name: /idioma|language|lingua/i }).first().click();
+      await openLanguageMenu(page);
       await page.getByRole("menuitem", { name: new RegExp(`^${{ pt: "Português", en: "English", es: "Español", it: "Italiano" }[value]}`) }).click();
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.getByRole("link", { name: text }).first()).toBeVisible();
@@ -56,9 +66,7 @@ test.describe("marca", () => {
 
   test("bandeiras no seletor de idioma", async ({ page }) => {
     await page.goto("/");
-    const menu = page.getByRole("button", { name: /abrir menu/i });
-    if (await menu.isVisible()) await menu.click();
-    await page.getByRole("button", { name: /idioma/i }).first().click();
+    await openLanguageMenu(page);
     await expect(page.getByRole("menuitem")).toHaveCount(3); // só as outras bandeiras
     await expect(page.getByRole("menuitem").first().locator("svg")).toBeVisible();
   });

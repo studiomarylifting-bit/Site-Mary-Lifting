@@ -5,7 +5,6 @@ import { ticketTypeLabels } from "@/lib/validation/schemas";
 import { TicketStatusBadge } from "@/features/sac/TicketStatusBadge";
 import { getAdminCatalog } from "@/features/catalog-admin/queries";
 import { getT } from "@/i18n/server";
-import { formatDate } from "@/i18n/format";
 
 async function count(table: string, filter?: [string, string]) {
   const supabase = await createSupabaseServerClient();
