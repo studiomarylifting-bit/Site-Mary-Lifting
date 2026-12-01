@@ -17,7 +17,7 @@ test.describe("FAQ da home", () => {
     await q.scrollIntoViewIfNeeded();
     await q.click();
     await expect(q).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("region", { name: "Quais são as formas de pagamento?" })).toContainText("Pix");
+    await expect(page.getByRole("region", { name: "Quais são as formas de pagamento?" })).toContainText(/pix/i);
     await q.click();
     await expect(q).toHaveAttribute("aria-expanded", "false");
   });

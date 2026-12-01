@@ -12,6 +12,7 @@ test.describe("home e navegação", () => {
   });
 
   test("páginas públicas principais respondem e têm h1", async ({ page }) => {
+    test.setTimeout(120_000); // o servidor de desenvolvimento compila cada rota na primeira visita
     for (const path of ["/catalogo", "/studio", "/pagamentos", "/avaliacoes", "/feedback", "/sac", "/privacidade", "/termos", "/quem-sou"]) {
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(200);
