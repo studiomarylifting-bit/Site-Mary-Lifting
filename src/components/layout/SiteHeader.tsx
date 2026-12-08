@@ -92,7 +92,7 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
         <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-md leading-none sm:gap-3" aria-label={t("brand.homeAria")}>
           <BrandMark brand={brand} />
           <span className="min-w-0">
-            <span className="block truncate font-display text-lg tracking-normal text-espresso md:text-xl">{t("brand.name")}</span>
+            <span className="block truncate font-display text-xl tracking-normal text-espresso md:text-2xl">{t("brand.name")}</span>
             <span className="block truncate pt-1 text-xs font-medium uppercase tracking-[0.16em] text-rose-deep sm:tracking-[0.2em]">
               {t("brand.tagline")}
             </span>
