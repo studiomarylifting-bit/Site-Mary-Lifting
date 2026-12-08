@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Instagram, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { InstagramIcon } from "@/components/shared/InstagramIcon";
 import { getCategories } from "@/features/catalog/queries";
 import { studio } from "@/lib/studio";
 import { getT } from "@/i18n/server";
@@ -46,7 +47,7 @@ export async function SiteFooter() {
             <p className="flex gap-2"><MapPin size={16} className="mt-1 shrink-0" aria-hidden />{studio.address.display}</p>
             <p>
               <a className="inline-flex items-center gap-2 hover:text-ivory" href={studio.instagram.url} target="_blank" rel="noopener noreferrer">
-                <Instagram size={16} aria-hidden /> {studio.instagram.handle}
+                <InstagramIcon size={16} aria-hidden /> {studio.instagram.handle}
               </a>
             </p>
             <p>

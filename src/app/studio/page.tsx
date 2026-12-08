@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Instagram, MapPin, Navigation, Video } from "lucide-react";
+import { MapPin, Navigation, Video } from "lucide-react";
+import { InstagramIcon } from "@/components/shared/InstagramIcon";
 import { Container, PageHero } from "@/components/shared/PageHero";
 import { MediaSlot } from "@/components/shared/MediaSlot";
 import { LinkButton } from "@/components/ui/Button";
@@ -34,7 +35,7 @@ export default async function StudioPage() {
           </address>
           <div className="mt-8 flex flex-wrap gap-4">
             <LinkButton href={studio.maps.gps} external arrow><Navigation size={16} aria-hidden /> {t("home.studio.gps")}</LinkButton>
-            <LinkButton href={studio.instagram.url} external variant="outline"><Instagram size={16} aria-hidden /> {studio.instagram.handle}</LinkButton>
+            <LinkButton href={studio.instagram.url} external variant="outline"><InstagramIcon size={16} aria-hidden /> {studio.instagram.handle}</LinkButton>
           </div>
         </section>
 
