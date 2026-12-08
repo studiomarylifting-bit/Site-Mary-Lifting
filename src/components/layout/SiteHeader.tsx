@@ -92,8 +92,8 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
         <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-md leading-none sm:gap-3" aria-label={t("brand.homeAria")}>
           <BrandMark brand={brand} />
           <span className="min-w-0">
-            <span className="block truncate font-display text-2xl tracking-wide text-espresso md:text-3xl">{t("brand.name")}</span>
-            <span className="block truncate pt-1 text-xs font-medium uppercase tracking-[0.2em] text-rose-deep sm:tracking-[0.24em]">
+            <span className="block truncate font-display text-lg tracking-normal text-espresso md:text-xl">{t("brand.name")}</span>
+            <span className="block truncate pt-1 text-xs font-medium uppercase tracking-[0.16em] text-rose-deep sm:tracking-[0.2em]">
               {t("brand.tagline")}
             </span>
           </span>
@@ -165,7 +165,7 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="flex min-h-14 items-center rounded-card px-3 font-display text-3xl text-espresso sweep sweep-soft aria-[current=page]:text-rose-deep"
+                className="flex min-h-14 items-center rounded-card px-3 font-display text-2xl text-espresso sweep sweep-soft aria-[current=page]:text-rose-deep"
               >
                 {t(`nav.${item.key}`)}
               </Link>

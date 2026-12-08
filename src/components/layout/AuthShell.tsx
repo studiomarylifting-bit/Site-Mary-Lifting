@@ -7,7 +7,7 @@ export async function AuthShell({ title, lead, children }: { title: string; lead
     <Container className="grid min-h-[70dvh] items-center gap-8 py-10 sm:py-14 md:py-24 lg:grid-cols-2 lg:gap-12">
       <div className="hidden lg:block">
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-rose-deep">{t("brand.line")}</p>
-        <p className="mt-6 max-w-md font-display text-5xl leading-[1.08] text-espresso">{t("brand.sub")}</p>
+        <p className="mt-6 max-w-md font-display text-4xl leading-[1.12] text-espresso">{t("brand.sub")}</p>
       </div>
       <div className="mx-auto w-full max-w-md rounded-panel bg-ivory p-6 shadow-lift sm:p-8 md:p-10 lg:mx-0 lg:justify-self-end">
         <h1 className="text-3xl sm:text-4xl">{title}</h1>
