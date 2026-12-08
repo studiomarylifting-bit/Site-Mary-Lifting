@@ -19,7 +19,7 @@ const access = [
   { href: "/avaliacoes", key: "reviews", icon: Star },
   { href: "/feedback", key: "feedback", icon: MessageSquareQuote },
   { href: "/quem-sou", key: "about", icon: UserRound },
-  { href: studio.instagram.url, key: "instagram", icon: Instagram, external: true },
+  { href: studio.instagram.url, key: "instagram", icon: InstagramIcon, external: true },
   { href: "/sac", key: "sac", icon: LifeBuoy },
   { href: "/privacidade", key: "privacy", icon: ShieldCheck },
   { href: "/catalogo", key: "catalog", icon: BadgeCheck },
@@ -53,7 +53,7 @@ export default async function HomePage() {
             <p className="rise inline-flex rounded-full bg-blush px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-rose-deep">
               {t("brand.line")}
             </p>
-            <h1 className="rise rise-2 mt-8 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[5rem]">
+            <h1 className="rise rise-2 mt-8 text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
               {t("home.hero.title1")} <em className="font-normal text-rose-deep">{t("home.hero.titleEm")}</em>
             </h1>
             <p className="rise rise-3 mt-8 max-w-xl font-display text-xl font-medium leading-snug text-cocoa md:text-2xl">
@@ -139,7 +139,7 @@ export default async function HomePage() {
                         // Foto da categoria (image_path no Supabase). Sem foto, o card fica só tipográfico.
                         <MediaSlot src={c.imageUrl} alt={c.title} ratio="16/10" className="mb-6" />
                       )}
-                      <h3 className={`max-w-md text-3xl md:text-[2.6rem] md:leading-[1.02] ${tile.h}`}>{c.title}</h3>
+                      <h3 className={`max-w-md text-3xl md:text-4xl md:leading-[1.08] ${tile.h}`}>{c.title}</h3>
                       <p className={`mt-3 ${tile.sub}`}>{c.tagline}</p>
                       <p className={`mt-5 inline-flex rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] ${tile.pill}`}>
                         {t("home.care.options", { n: c.declaredOptionCount })}
