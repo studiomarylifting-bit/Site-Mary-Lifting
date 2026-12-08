@@ -33,7 +33,7 @@ test.describe("login e cadastro", () => {
     for (const label of ["Nome completo", "Celular com DDD", "E-mail", "Senha", "Confirmar senha"]) {
       await expect(page.getByLabel(new RegExp(`^${label}`))).toBeVisible();
     }
-    await expect(page.getByRole("link", { name: "Política de Privacidade" })).toBeVisible();
+    await expect(page.locator("#conteudo").getByRole("link", { name: "Política de Privacidade" })).toBeVisible();
   });
 
   test("login com open redirect em ?next não sai do domínio", async ({ page }) => {

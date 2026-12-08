@@ -105,8 +105,8 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm tracking-wide transition-colors ${
-                isActive(item.href) ? "bg-nude/80 text-espresso" : "text-cocoa hover:bg-nude/50 hover:text-espresso"
+              className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm tracking-wide sweep sweep-soft ${
+                isActive(item.href) ? "bg-nude/80 text-espresso" : "text-cocoa hover:text-espresso"
               }`}
             >
               {t(`nav.${item.key}`)}
@@ -119,17 +119,17 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
           <ThemeToggle />
           {viewer === "guest" ? (
             <>
-              <Link href="/entrar" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-espresso transition-colors hover:bg-nude/60">
+              <Link href="/entrar" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-espresso sweep sweep-soft">
                 {t("nav.signIn")}
               </Link>
-              <Link href="/cadastro" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-5 text-sm text-ivory transition-colors hover:bg-cocoa">
+              <Link href="/cadastro" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-5 text-sm text-ivory sweep">
                 <UserRound size={16} aria-hidden /> {t("nav.signUp")}
               </Link>
             </>
           ) : (
             <Link
               href={viewer === "admin" ? "/admin" : "/conta"}
-              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-5 text-sm text-ivory transition-colors hover:bg-cocoa"
+              className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-5 text-sm text-ivory sweep"
             >
               {viewer === "admin" ? <LayoutDashboard size={16} aria-hidden /> : <UserRound size={16} aria-hidden />}
               {viewer === "admin" ? t("nav.admin") : t("nav.account")}
@@ -142,7 +142,7 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full text-espresso transition-colors hover:bg-nude/60"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full text-espresso sweep sweep-soft"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={open}
             aria-controls="menu-mobile"
@@ -165,7 +165,7 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="flex min-h-14 items-center rounded-card px-3 font-display text-3xl text-espresso transition-colors hover:bg-nude/50 aria-[current=page]:text-rose-deep"
+                className="flex min-h-14 items-center rounded-card px-3 font-display text-3xl text-espresso sweep sweep-soft aria-[current=page]:text-rose-deep"
               >
                 {t(`nav.${item.key}`)}
               </Link>

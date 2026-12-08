@@ -32,12 +32,12 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <aside className="lg:col-span-3">
         <nav aria-label={t("account.eyebrow")} className="flex gap-1 overflow-x-auto pb-3 lg:flex-col lg:pb-0">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-cocoa transition-colors hover:bg-nude/70 hover:text-espresso motion-reduce:transition-none">
+            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-espresso">
               {t(`account.nav.${l.key}`)}
             </Link>
           ))}
           <form action="/auth/signout" method="post" className="lg:mt-6">
-            <button type="submit" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-rose-deep underline underline-offset-4 hover:bg-blush">{t("account.nav.signOut")}</button>
+            <button type="submit" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-rose-deep sweep sweep-blush underline underline-offset-4">{t("account.nav.signOut")}</button>
           </form>
         </nav>
       </aside>

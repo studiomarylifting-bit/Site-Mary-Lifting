@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ScrollEffects } from "@/components/layout/ScrollEffects";
 import { SiteHeader, type Viewer } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getSiteUrl } from "@/lib/env";
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteHeader viewer={viewer} brand={{ light: images.logoLight, dark: images.logoDark }} />
           <main id="conteudo" className="flex-1">{children}</main>
           <SiteFooter />
+          <ScrollEffects />
         </I18nProvider>
       </body>
     </html>

@@ -231,6 +231,80 @@
 }
 .check-control[aria-invalid="true"] { border-color: var(--color-rose-deep); }
 
+/* ---------- Efeitos de movimento ---------- */
+/* Hover horizontal: a cor entra pela esquerda e sai pela direita. Só em dispositivos com mouse. */
+@layer components {
+  .sweep {
+    --sweep: var(--color-cocoa);
+    background-image: linear-gradient(var(--sweep), var(--sweep));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    background-position: 100% 0;
+    transition:
+      background-size 0.5s var(--ease-soft),
+      background-position 0.5s var(--ease-soft),
+      color 0.3s ease 0.08s,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      scale 0.2s ease;
+  }
+  .sweep-espresso { --sweep: var(--color-espresso); }
+  .sweep-nude { --sweep: var(--color-nude); }
+  .sweep-sand { --sweep: var(--color-sand); }
+  .sweep-blush { --sweep: var(--color-blush); }
+  .sweep-soft { --sweep: color-mix(in srgb, var(--color-nude) 65%, transparent); }
+}
+@media (hover: hover) {
+  .sweep:hover:not(:disabled) {
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+}
+
+/* Revelação ao rolar: o bloco sobe e aparece quando chega perto da tela.
+   Só é aplicado a quem está abaixo da dobra e some com "reduzir movimento". */
+[data-rv="0"] {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+}
+[data-rv="1"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s var(--ease-soft), transform 0.8s var(--ease-soft);
+  transition-delay: var(--rv-d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-rv] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Névoa no pé da tela: desfoca de leve o que vem a seguir e se mistura ao fundo do tema.
+   A cor é a do próprio fundo (claro ou escuro) e o desfoque some gradualmente para cima. */
+.bottom-blur {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  height: calc(4.5rem + env(safe-area-inset-bottom));
+  pointer-events: none;
+  opacity: var(--blur-o, 1);
+  transition: opacity 0.2s linear;
+}
+.bottom-blur::before,
+.bottom-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bottom-blur::before {
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-cream) 80%, transparent), transparent);
+}
+.bottom-blur::after {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 100%);
+}
+@media print { .bottom-blur { display: none; } }
+
 /* Logo: a versão escura aparece no tema escuro, a clara no claro (segue data-theme e o sistema). */
 .brand-dark { display: none; }
 :root[data-theme="dark"] .brand-light { display: none; }
