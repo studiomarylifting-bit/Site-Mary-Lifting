@@ -26,7 +26,7 @@ export default async function AboutPage() {
           <MediaSlot alt={t("about.photoAlt")} caption={t("about.photoCaption")} ratio="4/5" />
         </div>
         <div className="space-y-6 lg:col-span-7 lg:pt-6">
-          <p className="font-display text-3xl italic text-cocoa md:text-4xl">{t("brand.slogan")}</p>
+          <p className="font-display text-2xl font-medium leading-snug text-cocoa md:text-3xl">{t("brand.slogan")}</p>
           <p className="text-cocoa">{t("about.pending")}</p>
           <div className="flex flex-wrap gap-4">
             <LinkButton href={studio.instagram.url} external arrow><Instagram size={16} aria-hidden /> {studio.instagram.handle}</LinkButton>

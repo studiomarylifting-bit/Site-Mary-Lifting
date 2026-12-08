@@ -1,6 +1,6 @@
 # Design system
 
-Direção: boutique de beleza editorial. Fundo creme, tipografia serifada de destaque (Cormorant Garamond), texto em Jost, sombras suaves e cantos arredondados com função.
+Direção: boutique de beleza editorial. Fundo creme, tipografia única em Manrope (sans moderna, premium), sombras suaves e cantos arredondados com função.
 
 ## Tokens (`src/app/globals.css`, bloco `@theme`)
 

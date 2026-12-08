@@ -106,7 +106,7 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm tracking-wide sweep sweep-soft ${
-                isActive(item.href) ? "bg-nude/80 text-espresso" : "text-cocoa hover:text-espresso"
+                isActive(item.href) ? "bg-nude/80 text-espresso" : "text-cocoa hover:text-ink"
               }`}
             >
               {t(`nav.${item.key}`)}
