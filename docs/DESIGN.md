@@ -1,6 +1,6 @@
 # Design system
 
-Direção: boutique de beleza editorial. Fundo creme, tipografia única em Manrope (sans moderna, premium), sombras suaves e cantos arredondados com função.
+Direção: boutique de beleza editorial. Fundo creme, títulos em Playfair Display e texto em Montserrat, sombras suaves e cantos arredondados com função.
 
 ## Tokens (`src/app/globals.css`, bloco `@theme`)
 

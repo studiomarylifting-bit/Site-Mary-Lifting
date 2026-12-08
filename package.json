@@ -24,7 +24,8 @@
     "check:images": "tsx scripts/check-images.ts"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.0.0",
+    "@fontsource-variable/montserrat": "^5.0.0",
+    "@fontsource-variable/playfair-display": "^5.0.0",
     "@hookform/resolvers": "^3.9.0",
     "@supabase/ssr": "^0.6.0",
     "@supabase/supabase-js": "^2.50.0",
