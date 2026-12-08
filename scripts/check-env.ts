@@ -36,7 +36,7 @@ const groups: { name: string; keys: string[]; without: string }[] = [
   },
   {
     name: "Google Places (avaliações)",
-    keys: ["GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID"],
+    keys: ["GOOGLE_MAPS_API_KEY", "GOOGLE_PLACE_ID"],
     without: "/avaliacoes mostra 'aguardando configuração'",
   },
 ];

@@ -8,7 +8,7 @@ describe("validação de ambiente com degradação segura", () => {
     clear([
       "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY",
       "UAZAPI_BASE_URL", "UAZAPI_TOKEN", "UAZAPI_STUDIO_PHONE",
-      "GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID",
+      "GOOGLE_MAPS_API_KEY", "GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID",
     ]);
     expect(getSupabasePublicEnv()).toBeNull();
     expect(getSupabaseAdminEnv()).toBeNull();
@@ -31,6 +31,18 @@ describe("validação de ambiente com degradação segura", () => {
     expect(getUazapiEnv()).toBeNull();
     vi.stubEnv("UAZAPI_STUDIO_PHONE", "5511999999999");
     expect(getUazapiEnv()?.baseUrl).toBe("https://x.uazapi.example");
+  });
+
+  it("Google: aceita GOOGLE_MAPS_API_KEY, aceita o nome antigo e ignora valores vazios", () => {
+    clear(["GOOGLE_MAPS_API_KEY", "GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID"]);
+    vi.stubEnv("GOOGLE_PLACE_ID", "ChIJxzWbbpNLzpQRGFR7knKaGqc");
+    expect(getGoogleEnv()).toBeNull(); // sem chave
+    vi.stubEnv("GOOGLE_PLACES_API_KEY", "k".repeat(20));
+    expect(getGoogleEnv()?.apiKey).toBe("k".repeat(20)); // nome antigo
+    vi.stubEnv("GOOGLE_MAPS_API_KEY", "n".repeat(20));
+    expect(getGoogleEnv()?.apiKey).toBe("n".repeat(20)); // o nome atual tem prioridade
+    vi.stubEnv("GOOGLE_PLACE_ID", "");
+    expect(getGoogleEnv()).toBeNull(); // sem Place ID
   });
 
   it("getSiteUrl remove barra final e tem padrão local", () => {

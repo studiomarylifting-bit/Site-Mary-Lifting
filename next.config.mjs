@@ -5,12 +5,12 @@ const isDev = process.env.NODE_ENV !== "production";
 // restringindo todo o resto (ver docs/SECURITY.md).
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://elfsightcdn.com https://*.elfsight.com${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com https://*.googleusercontent.com https://*.elfsight.com https://*.elfsightcdn.com",
-  `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.elfsight.com https://*.elfsightcdn.com${isDev ? " ws:" : ""}`,
-  "frame-src https://www.google.com https://maps.google.com https://*.elfsight.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com https://*.googleusercontent.com",
+  `connect-src 'self' https://*.supabase.co wss://*.supabase.co${isDev ? " ws:" : ""}`,
+  "frame-src https://www.google.com https://maps.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

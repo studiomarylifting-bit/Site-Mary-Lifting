@@ -19,7 +19,7 @@ export default async function IntegrationsPage() {
     { key: "supabase", ok: !!getSupabasePublicEnv(), vars: missing(["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]) },
     { key: "serviceRole", ok: !!getSupabaseAdminEnv(), vars: missing(["SUPABASE_SERVICE_ROLE_KEY"]) },
     { key: "uazapi", ok: !!getUazapiEnv(), vars: missing(["UAZAPI_BASE_URL", "UAZAPI_TOKEN", "UAZAPI_STUDIO_PHONE"]) },
-    { key: "google", ok: !!getGoogleEnv(), vars: missing(["GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID"]) },
+    { key: "google", ok: !!getGoogleEnv(), vars: missing(["GOOGLE_MAPS_API_KEY", "GOOGLE_PLACE_ID"]) },
     { key: "security", ok: (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32, vars: (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32 ? [] : ["RATE_LIMIT_SALT"] },
     { key: "legal", ok: missing(["NEXT_PUBLIC_LEGAL_CONTROLLER_NAME", "NEXT_PUBLIC_LEGAL_CONTROLLER_DOCUMENT", "NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL"]).length === 0, vars: missing(["NEXT_PUBLIC_LEGAL_CONTROLLER_NAME", "NEXT_PUBLIC_LEGAL_CONTROLLER_DOCUMENT", "NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL", "NEXT_PUBLIC_LEGAL_DPO_NAME", "NEXT_PUBLIC_LEGAL_RETENTION_INTAKE"]) },
   ];

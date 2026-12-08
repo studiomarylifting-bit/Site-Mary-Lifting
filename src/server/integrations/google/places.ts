@@ -38,7 +38,8 @@ export type GoogleReviewsResult =
     };
 
 const REVALIDATE_SECONDS = 6 * 60 * 60;
-const FIELD_MASK = "id,displayName,rating,userRatingCount,googleMapsUri,reviews";
+// Somente o necessário: nota, total, link do Maps e avaliações (o custo da chamada cresce com os campos pedidos).
+const FIELD_MASK = "rating,userRatingCount,googleMapsUri,reviews";
 
 interface PlacesApiReview {
   relativePublishTimeDescription?: string;
@@ -54,6 +55,11 @@ interface PlacesApiResponse {
   userRatingCount?: number;
   googleMapsUri?: string;
   reviews?: PlacesApiReview[];
+}
+
+/** Link da empresa no Google Maps quando a API não devolve googleMapsUri. */
+export function mapsPlaceUrl(placeId: string): string {
+  return `https://www.google.com/maps/place/?q=place_id:${encodeURIComponent(placeId)}`;
 }
 
 export function writeReviewUrl(placeId: string): string {
@@ -75,13 +81,13 @@ export function mapPlacesResponse(data: PlacesApiResponse, placeId: string): Goo
     .filter((r) => r.rating >= 1 && r.rating <= 5);
 
   if (reviews.length === 0) {
-    return { status: "empty", mapsUrl: data.googleMapsUri, writeReviewUrl: writeReviewUrl(placeId) };
+    return { status: "empty", mapsUrl: data.googleMapsUri ?? mapsPlaceUrl(placeId), writeReviewUrl: writeReviewUrl(placeId) };
   }
   return {
     status: "ok",
     rating: data.rating,
     ratingCount: data.userRatingCount,
-    mapsUrl: data.googleMapsUri,
+    mapsUrl: data.googleMapsUri ?? mapsPlaceUrl(placeId),
     writeReviewUrl: writeReviewUrl(placeId),
     reviews,
   };
