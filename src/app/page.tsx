@@ -75,7 +75,7 @@ export default async function HomePage() {
                   <li key={c.slug}>
                     <Link
                       href={`/catalogo/${c.slug}`}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ivory px-4 text-sm text-espresso shadow-soft transition hover:bg-nude motion-reduce:transition-none"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ivory px-4 text-sm text-espresso shadow-soft sweep sweep-nude"
                     >
                       <span className="font-display text-base text-rose-deep">{c.index}</span>
                       {c.title}
@@ -283,7 +283,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
             <LinkButton href="/sac" variant="light" arrow>{t("home.cta.main")}</LinkButton>
-            <LinkButton href={studio.instagram.url} variant="outline" external className="border-nude/50 text-nude hover:border-nude hover:bg-nude hover:text-espresso">
+            <LinkButton href={studio.instagram.url} variant="outline" external className="border-nude/50 text-nude hover:border-nude hover:text-espresso [--sweep:var(--color-nude)]">
               {t("home.cta.insta")}
             </LinkButton>
           </div>
