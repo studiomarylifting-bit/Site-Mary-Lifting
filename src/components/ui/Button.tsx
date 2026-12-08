@@ -8,7 +8,7 @@ const base =
   "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full text-sm font-medium tracking-wide active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:active:scale-100";
 const variants: Record<Variant, string> = {
   primary: "sweep bg-espresso px-7 py-3.5 text-ivory shadow-soft hover:shadow-lift",
-  outline: "sweep sweep-espresso border border-cocoa/35 px-7 py-3.5 text-espresso hover:border-espresso hover:text-ivory",
+  outline: "sweep sweep-nude border border-cocoa/35 px-7 py-3.5 text-espresso hover:border-espresso hover:text-ink",
   light: "sweep sweep-nude bg-ivory px-7 py-3.5 text-espresso",
   soft: "sweep sweep-sand bg-nude/70 px-7 py-3.5 text-espresso",
   text: "transition-colors duration-300 rounded-md px-1 text-espresso underline decoration-rose underline-offset-[6px] hover:text-rose-deep",

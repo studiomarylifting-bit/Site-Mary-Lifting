@@ -55,10 +55,10 @@ export default async function HomePage() {
             <p className="rise inline-flex rounded-full bg-blush px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-rose-deep">
               {t("brand.line")}
             </p>
-            <h1 className="rise rise-2 mt-8 text-[3.25rem] leading-[0.95] sm:text-7xl lg:text-[6.6rem]">
+            <h1 className="rise rise-2 mt-8 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[5rem]">
               {t("home.hero.title1")} <em className="font-normal text-rose-deep">{t("home.hero.titleEm")}</em>
             </h1>
-            <p className="rise rise-3 mt-8 max-w-xl font-display text-2xl italic leading-snug text-cocoa md:text-3xl">
+            <p className="rise rise-3 mt-8 max-w-xl font-display text-xl font-medium leading-snug text-cocoa md:text-2xl">
               {t("brand.sub")}
             </p>
             <p className="rise rise-3 mt-4 max-w-lg text-lg text-cocoa/90">
@@ -114,7 +114,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>{t("home.care.eyebrow")}</Eyebrow>
-              <h2 id="cuidados" className="mt-4 max-w-3xl text-4xl md:text-6xl">
+              <h2 id="cuidados" className="mt-4 max-w-3xl text-4xl md:text-5xl">
                 {t("home.care.title")}
               </h2>
             </div>
@@ -160,7 +160,7 @@ export default async function HomePage() {
         <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <Eyebrow>{t("home.studio.eyebrow")}</Eyebrow>
-            <h2 id="studio" className="mt-4 text-4xl md:text-6xl">{t("home.studio.title")}</h2>
+            <h2 id="studio" className="mt-4 text-4xl md:text-5xl">{t("home.studio.title")}</h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-cocoa">
               {t("home.studio.text")}
             </p>
@@ -220,7 +220,7 @@ export default async function HomePage() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Eyebrow>{t("home.faq.eyebrow")}</Eyebrow>
-              <h2 id="faq-titulo" className="mt-4 text-4xl md:text-6xl">{t("home.faq.title")}</h2>
+              <h2 id="faq-titulo" className="mt-4 text-4xl md:text-5xl">{t("home.faq.title")}</h2>
               <p className="mt-6 max-w-sm text-lg leading-relaxed text-cocoa">
                 {t("home.faq.text")}
               </p>
@@ -283,7 +283,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
             <LinkButton href="/sac" variant="light" arrow>{t("home.cta.main")}</LinkButton>
-            <LinkButton href={studio.instagram.url} variant="outline" external className="border-nude/50 text-nude hover:border-nude hover:text-espresso [--sweep:var(--color-nude)]">
+            <LinkButton href={studio.instagram.url} variant="outline" external className="border-nude/50 text-nude hover:border-nude hover:text-ink [--sweep:var(--color-nude)]">
               {t("home.cta.insta")}
             </LinkButton>
           </div>

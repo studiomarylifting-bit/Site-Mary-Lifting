@@ -1,14 +1,14 @@
 # Tipografia
 
-**Títulos:** Cormorant Garamond (serifada de alto contraste, estilo editorial). **Texto e interface:** Jost (sans geométrica, no espírito da Futura).
-É o par clássico de marcas de beleza, estética e moda: serifa elegante nos títulos + sans limpa no corpo, com sensação de luxo e leitura fácil.
-Ambas cobrem os acentos de português, espanhol e italiano (subconjunto latino). São **hospedadas por nós** (pacotes `@fontsource/cormorant-garamond` e `@fontsource/jost` + `next/font/local`): o build não baixa nada do Google (o carregador `next/font/google` falhou com `Cannot read properties of null` no build) e o visitante não faz requisição a terceiros (privacidade/LGPD). A CSP não libera mais `fonts.googleapis.com`/`fonts.gstatic.com`.
-
-## Decisão
-Mantida. O problema real não era a família e sim **tamanho**: havia 17 rótulos entre 9,3 px e 11,2 px (muito pequenos, ainda mais com caixa-alta e espaçamento largo).
-Todos passaram a **12 px no mínimo** (`text-xs`) e o espaçamento entre letras foi reduzido para não estourar a largura.
+**Fonte principal (todo o site):** Manrope — sans-serif geométrica moderna, de aparência atual e premium, ótima leitura em telas e em tamanhos pequenos.
+Usada em títulos, texto e interface, em fonte **variável** (um único arquivo, pesos 200–800), subconjunto latino (cobre os acentos de pt/es/it).
+É **hospedada por nós** (pacote `@fontsource-variable/manrope` + `next/font/local`): o build não baixa nada do Google e o visitante não faz requisição a terceiros (privacidade/LGPD). A CSP não libera `fonts.googleapis.com`/`fonts.gstatic.com`.
 
 ## Regras
-- Cormorant só em títulos (≥ 24 px) e em peso 500; abaixo disso use Jost. Traço fino de Cormorant perde legibilidade em tamanhos pequenos e no tema escuro.
-- Jost 400 no corpo, 500 em rótulos. Nada abaixo de 12 px.
-- Caixa-alta só em rótulos curtos, com `tracking` ≤ 0,24 em.
+- Títulos (`h1`–`h3`): peso 600, `letter-spacing` -0,03 em, entrelinha 1,08. Corpo: peso 400, rótulos: 500.
+- Manrope **não tem itálico**: não use `italic` (o navegador inventaria uma inclinação). Para destaque use peso ou cor.
+- Nada abaixo de 12 px. Caixa-alta só em rótulos curtos, com `tracking` ≤ 0,24 em.
+- Tokens: `--font-display` e `--font-sans` apontam para a mesma família (`--font-manrope`), em `globals.css`.
+
+## Histórico
+Antes: Cormorant Garamond (títulos) + Jost (texto). Trocadas por uma família única, mais atual.

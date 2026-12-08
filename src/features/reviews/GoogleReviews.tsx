@@ -33,7 +33,7 @@ function ReviewCard({ r, t, locale }: { r: GoogleReview; t: TFunction; locale: L
         </div>
       </header>
       <Stars value={r.rating} />
-      {r.text ? <p className="flex-1 text-sm leading-relaxed text-cocoa">{r.text}</p> : <p className="flex-1 text-sm italic text-cocoa/85">{t("reviews.noComment")}</p>}
+      {r.text ? <p className="flex-1 text-sm leading-relaxed text-cocoa">{r.text}</p> : <p className="flex-1 text-sm text-cocoa/85">{t("reviews.noComment")}</p>}
       {r.reviewUrl && (
         <a href={r.reviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-rose-deep hover:underline">
           {t("reviews.viewOnGoogle")} <ExternalLink size={12} aria-hidden />

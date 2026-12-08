@@ -14,28 +14,13 @@ import { themeInitScript } from "@/components/layout/theme-script";
 import { studio } from "@/lib/studio";
 import "./globals.css";
 
-// Fontes hospedadas por nós (pacotes @fontsource, subconjunto latino: cobre pt/es/it).
-// Não dependem de baixar nada do Google no build e o visitante não faz requisição a terceiros.
-const display = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
-    { path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2", weight: "600", style: "italic" },
-  ],
-  variable: "--font-cormorant",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
-});
+// Fonte única do site (Manrope, variável, subconjunto latino: cobre pt/es/it), hospedada por nós
+// via pacote @fontsource-variable. Não baixa nada do Google no build nem no navegador do visitante.
 const sans = localFont({
   src: [
-    { path: "../../node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "../../node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
   ],
-  variable: "--font-jost",
+  variable: "--font-manrope",
   display: "swap",
   fallback: ["system-ui", "sans-serif"],
 });
@@ -76,7 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const viewer: Viewer = !user ? "guest" : (await isAdminUser(user.id)) ? "admin" : "client";
   return (
     // suppressHydrationWarning: o script do tema altera data-theme antes da hidratação.
-    <html lang={localeMeta[locale].htmlLang} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang={localeMeta[locale].htmlLang} className={sans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

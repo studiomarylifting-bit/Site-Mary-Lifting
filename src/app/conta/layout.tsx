@@ -32,7 +32,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <aside className="lg:col-span-3">
         <nav aria-label={t("account.eyebrow")} className="flex gap-1 overflow-x-auto pb-3 lg:flex-col lg:pb-0">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-espresso">
+            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-ink">
               {t(`account.nav.${l.key}`)}
             </Link>
           ))}

@@ -81,7 +81,7 @@ export default async function AdminDashboard() {
                     <span className="block text-sm text-cocoa">{t("admin.dash.procedures", { n: adminCatalog.services.filter((s) => s.category_slug === c.slug && s.active).length })}</span>
                   </span>
                   <span className="flex flex-wrap gap-2 text-sm">
-                    <Link href={`/admin/catalogo/${c.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-stroke px-4 text-espresso sweep sweep-soft">{t("admin.dash.manageProcedures")}</Link>
+                    <Link href={`/admin/catalogo/${c.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-stroke px-4 text-espresso hover:text-ink sweep sweep-nude">{t("admin.dash.manageProcedures")}</Link>
                     <Link href={`/admin/catalogo/${c.slug}/novo`} className="inline-flex min-h-11 items-center rounded-full bg-espresso px-4 text-ivory sweep">{t("admin.dash.addProcedure")}</Link>
                   </span>
                 </li>

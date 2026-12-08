@@ -27,8 +27,8 @@
   --shadow-soft: 0 1px 2px rgba(42, 29, 24, 0.04), 0 14px 32px -18px rgba(42, 29, 24, 0.2);
   --shadow-lift: 0 2px 4px rgba(42, 29, 24, 0.04), 0 28px 48px -26px rgba(42, 29, 24, 0.32);
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -56,9 +56,9 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
     color: var(--color-espresso);
     text-wrap: balance;
     /* Palavras longas (it/es) não estouram a tela em celulares estreitos. */
@@ -283,7 +283,7 @@
   position: fixed;
   inset: auto 0 0 0;
   z-index: 30;
-  height: calc(4.5rem + env(safe-area-inset-bottom));
+  height: calc(var(--blur-h, 2.75rem) + env(safe-area-inset-bottom));
   pointer-events: none;
   opacity: var(--blur-o, 1);
   transition: opacity 0.2s linear;
@@ -295,13 +295,17 @@
   inset: 0;
 }
 .bottom-blur::before {
-  background: linear-gradient(to top, color-mix(in srgb, var(--color-cream) 80%, transparent), transparent);
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-cream) var(--blur-tint, 38%), transparent), transparent);
 }
 .bottom-blur::after {
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+  -webkit-X: blur(5px);
   -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%);
   mask-image: linear-gradient(to top, #000 10%, transparent 100%);
+}
+/* Tema escuro: um pouco mais alto e firme, porque o contraste com o fundo é menor. */
+:root[data-theme="dark"] .bottom-blur { --blur-h: 4rem; --blur-tint: 70%; --blur-px: 5px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bottom-blur { --blur-h: 4rem; --blur-tint: 70%; --blur-px: 5px; }
 }
 @media print { .bottom-blur { display: none; } }
 

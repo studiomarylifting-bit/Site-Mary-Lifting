@@ -21,12 +21,12 @@ export function AdminNav({ links, label, siteLabel, signOutLabel }: { links: Adm
           key={l.href}
           href={l.href}
           aria-current={active(l) ? "page" : undefined}
-          className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-espresso aria-[current=page]:bg-nude aria-[current=page]:text-espresso"
+          className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-ink aria-[current=page]:bg-nude aria-[current=page]:text-espresso"
         >
           {l.label}
         </Link>
       ))}
-      <Link href="/" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-espresso lg:mt-6">
+      <Link href="/" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm text-cocoa sweep sweep-soft hover:text-ink lg:mt-6">
         {siteLabel} <ExternalLink size={14} aria-hidden />
       </Link>
       <form action="/auth/signout" method="post">
