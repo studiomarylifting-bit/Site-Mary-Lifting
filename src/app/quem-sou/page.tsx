@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instagram } from "lucide-react";
+import { InstagramIcon } from "@/components/shared/InstagramIcon";
 import { Container, PageHero } from "@/components/shared/PageHero";
 import { MediaSlot } from "@/components/shared/MediaSlot";
 import { LinkButton } from "@/components/ui/Button";
@@ -29,7 +29,7 @@ export default async function AboutPage() {
           <p className="font-display text-2xl font-medium leading-snug text-cocoa md:text-3xl">{t("brand.slogan")}</p>
           <p className="text-cocoa">{t("about.pending")}</p>
           <div className="flex flex-wrap gap-4">
-            <LinkButton href={studio.instagram.url} external arrow><Instagram size={16} aria-hidden /> {studio.instagram.handle}</LinkButton>
+            <LinkButton href={studio.instagram.url} external arrow><InstagramIcon size={16} aria-hidden /> {studio.instagram.handle}</LinkButton>
             <LinkButton href="/catalogo" variant="outline">{t("about.seeCatalog")}</LinkButton>
           </div>
         </div>

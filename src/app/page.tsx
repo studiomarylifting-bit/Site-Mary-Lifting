@@ -1,8 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowRight, ArrowUpRight, BadgeCheck, CreditCard, FileHeart, Instagram, LifeBuoy, LogIn,
-  MapPin, MessageSquareQuote, Navigation, Quote, ShieldCheck, Sparkles, Star, UserPlus, UserRound,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, CreditCard, FileHeart, LifeBuoy, LogIn, MapPin, MessageSquareQuote, Navigation, Quote, ShieldCheck, Sparkles, Star, UserPlus, UserRound } from "lucide-react";
+import { InstagramIcon } from "@/components/shared/InstagramIcon";
 import { sortedCategories } from "@/features/catalog/catalog-core";
 import { getCatalog } from "@/features/catalog/queries";
 import { LinkButton } from "@/components/ui/Button";
@@ -203,7 +201,7 @@ export default async function HomePage() {
           </article>
           <article className="on-dark flex flex-col justify-between rounded-media bg-espresso p-8 text-ivory md:p-10">
             <div>
-              <Instagram size={30} strokeWidth={1.3} className="text-rose" aria-hidden />
+              <InstagramIcon size={30} strokeWidth={1.3} className="text-rose" aria-hidden />
               <h2 className="mt-6 text-3xl text-ivory md:text-4xl">{studio.instagram.handle}</h2>
               <p className="mt-4 max-w-md text-nude">{t("home.reviews.instaText")}</p>
             </div>
