@@ -66,7 +66,7 @@ export function Faq({ items, defaultOpenId }: { items: FaqItem[]; defaultOpenId?
                 onKeyDown={(e) => onKeyDown(e, index)}
                 className="flex w-full items-center justify-between gap-5 rounded-card px-5 py-5 text-left md:px-7 md:py-6"
               >
-                <span className="font-display text-[1.45rem] leading-snug text-espresso md:text-[1.7rem]">{item.question}</span>
+                <span className="font-display text-xl leading-snug text-espresso md:text-2xl">{item.question}</span>
                 <span
                   aria-hidden
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition duration-300 motion-reduce:transition-none ${

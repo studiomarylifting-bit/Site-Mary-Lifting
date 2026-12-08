@@ -14,13 +14,18 @@ import { themeInitScript } from "@/components/layout/theme-script";
 import { studio } from "@/lib/studio";
 import "./globals.css";
 
-// Fonte única do site (Manrope, variável, subconjunto latino: cobre pt/es/it), hospedada por nós
-// via pacote @fontsource-variable. Não baixa nada do Google no build nem no navegador do visitante.
+// Fontes do site, hospedadas por nós (pacotes @fontsource-variable, subconjunto latino: cobre pt/es/it).
+// Padrão das marcas de beleza premium: serifa de alto contraste nos títulos + sans geométrica limpa no texto.
+// Não baixam nada do Google no build nem no navegador do visitante.
+const display = localFont({
+  src: [{ path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
+  variable: "--font-playfair",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
 const sans = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
-  ],
-  variable: "--font-manrope",
+  src: [{ path: "../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-montserrat",
   display: "swap",
   fallback: ["system-ui", "sans-serif"],
 });
@@ -61,7 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const viewer: Viewer = !user ? "guest" : (await isAdminUser(user.id)) ? "admin" : "client";
   return (
     // suppressHydrationWarning: o script do tema altera data-theme antes da hidratação.
-    <html lang={localeMeta[locale].htmlLang} className={sans.variable} suppressHydrationWarning>
+    <html lang={localeMeta[locale].htmlLang} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
