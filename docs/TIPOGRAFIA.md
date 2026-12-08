@@ -2,7 +2,7 @@
 
 **Títulos:** Playfair Display — serifa de alto contraste (estilo Didone), a linguagem de marcas de beleza, moda e estética premium.
 **Texto e interface:** Montserrat — sans geométrica limpa e moderna (no espírito da Gotham, muito usada em marcas de beleza), ótima leitura em tamanhos pequenos.
-Ambas em **fonte variável** (um arquivo por família), subconjunto latino (acentos de pt/es/it), **hospedadas por nós** (`@fontsource-variable/playfair-display` e `@fontsource-variable/montserrat` + `next/font/local`): sem requisição ao Google no build nem no navegador do visitante (LGPD). A CSP não libera `fonts.googleapis.com`/`fonts.gstatic.com`.
+Ambas em **fonte variável** (um arquivo por família), subconjunto latino (acentos de pt/es/it), **hospedadas por nós** (`@fontsource-variable/playfair-display` e `@fontsource-variable/montserrat` + `next/font/local`): sem requisição ao Google no build nem no navegador do visitante (LGPD). Nossas fontes não dependem do Google (a CSP libera `fonts.googleapis.com`/`fonts.gstatic.com` apenas para o widget de avaliações).
 
 Para trocar de fonte: só `src/app/layout.tsx` (arquivos) e `--font-display`/`--font-sans` em `globals.css`.
 

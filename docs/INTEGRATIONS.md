@@ -23,3 +23,9 @@
 - Estados: não configurado, carregando, vazio, erro (limite, chave inválida, lugar inexistente, rede) e sucesso, com atribuição ao Google.
 - Para obter o `GOOGLE_PLACE_ID`: Google Maps Platform → Place ID Finder, buscando o Studio. Restrinja a chave por API (Places API New) e por origem de servidor no Google Cloud.
 - **Não validado:** nenhuma chamada real foi feita (faltam chave e Place ID).
+
+## Avaliações do Google (widget Elfsight) — em uso em /avaliacoes
+- A página `/avaliacoes` usa o widget da Elfsight (`src/features/reviews/ElfsightReviews.tsx`, ID público do widget no próprio arquivo). Carregamento preguiçoso.
+- **Terceiro:** o script e os dados vêm da Elfsight (`elfsightcdn.com`, `*.elfsight.com`), que pode usar cookies/identificadores. Cite a Elfsight na Política de Privacidade (revisão jurídica) e avalie um aviso de cookies.
+- A CSP (`next.config.mjs`) libera os domínios da Elfsight, `*.googleusercontent.com` (fotos de perfil) e, **só por causa do widget**, `fonts.googleapis.com`/`fonts.gstatic.com`. Se o widget mostrar algo cortado, abra o console do navegador e veja qual domínio a CSP bloqueou.
+- O caminho anterior (Google Places API, `GoogleReviews.tsx`) continua no código, mas **não é mais exibido**. Pode ser removido se o widget ficar definitivo.
