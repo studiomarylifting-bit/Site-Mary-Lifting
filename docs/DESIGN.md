@@ -1,6 +1,6 @@
 # Design system
 
-Direção: boutique de beleza editorial. Fundo creme, títulos em Playfair Display e texto em Montserrat, sombras suaves e cantos arredondados com função.
+Direção: boutique de beleza editorial. Fundo creme, títulos em Instrument Serif e texto em Manrope, sombras suaves e cantos arredondados com função.
 
 ## Tokens (`src/app/globals.css`, bloco `@theme`)
 
@@ -21,3 +21,16 @@ Direção: boutique de beleza editorial. Fundo creme, títulos em Playfair Displ
 
 ## Componentes base
 `components/ui` (Button/LinkButton, Field, Alert), `components/layout` (SiteHeader, SiteFooter, AuthShell), `components/shared` (PageHero, MediaSlot, ServiceCard, Stars) e `features/faq/Faq` (acordeão WAI-ARIA).
+
+
+## Luxury Beauty (redesign de 09/12/2026)
+
+Paleta (tokens em `src/app/globals.css`, mesmos nomes de antes, então todo o app a herda):
+Ivory Rose `#F8F1EF` (`cream`), Blush `#EAD5D3` (`nude`), Rosewood `#B77E82` (`rose`),
+Burgundy `#75464D` (`rose-deep`), Espresso `#302321`. Tema escuro derivado, com Espresso como base.
+
+Tokens novos: `--ease-out-expo`, `--duration-*`, `--space-section`, `--shadow-glow`.
+Movimento (todos respeitam `prefers-reduced-motion`): `.page-in` (transição de página, `app/template.tsx`),
+`.stagger`, `.rule-grow`, `.zoom-media`, `.pulse-dot`, `.modal-panel`/`.modal-scrim`, `.check-draw`,
+`.link-underline`, `.chip`, `.aura`. Fotos: containers com proporção e tratamento prontos; sem imagens fictícias.
+Apenas a camada visual foi alterada: actions, handlers, auth, consultas e regras ficam como estavam.

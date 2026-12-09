@@ -48,7 +48,7 @@ export function MediaImage({
 
   if (failed) return <MediaPlaceholder alt={alt} caption={caption} ratio={ratio} shape={shape} className={className} />;
   return (
-    <div ref={box} className={`relative overflow-hidden bg-nude ${mediaShapes[shape]} ${mediaAspects[ratio]} ${className}`}>
+    <div ref={box} className={`zoom-media relative overflow-hidden bg-nude ${mediaShapes[shape]} ${mediaAspects[ratio]} ${className}`}>
       <Image
         src={src}
         alt={alt}

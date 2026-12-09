@@ -47,7 +47,7 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO — composição editorial: texto à esquerda, arco e círculo de imagem à direita */}
-      <section className="relative overflow-x-clip">
+      <section className="aura relative overflow-x-clip">
         <Container className="grid items-center gap-14 pb-16 pt-10 md:pb-28 md:pt-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="rise inline-flex rounded-full bg-blush px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-rose-deep">
@@ -56,7 +56,7 @@ export default async function HomePage() {
             <h1 className="rise rise-2 mt-8 text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
               {t("home.hero.title1")} <em className="font-normal text-rose-deep">{t("home.hero.titleEm")}</em>
             </h1>
-            <p className="rise rise-3 mt-8 max-w-xl font-display text-xl font-medium leading-snug text-cocoa md:text-2xl">
+            <p className="rise rise-3 mt-8 max-w-xl font-display text-xl leading-snug text-cocoa md:text-2xl">
               {t("brand.sub")}
             </p>
             <p className="rise rise-3 mt-4 max-w-lg text-lg text-cocoa/90">

@@ -1,7 +1,7 @@
 # Tipografia
 
-**Títulos:** Playfair Display — serifa de alto contraste (estilo Didone), a linguagem de marcas de beleza, moda e estética premium.
-**Texto e interface:** Montserrat — sans geométrica limpa e moderna (no espírito da Gotham, muito usada em marcas de beleza), ótima leitura em tamanhos pequenos.
+**Títulos:** Instrument Serif — serifa de alto contraste (estilo Didone), a linguagem de marcas de beleza, moda e estética premium.
+**Texto e interface:** Manrope — sans geométrica limpa e moderna (no espírito da Gotham, muito usada em marcas de beleza), ótima leitura em tamanhos pequenos.
 Ambas em **fonte variável** (um arquivo por família), subconjunto latino (acentos de pt/es/it), **hospedadas por nós** (`@fontsource-variable/playfair-display` e `@fontsource-variable/montserrat` + `next/font/local`): sem requisição ao Google no build nem no navegador do visitante (LGPD). A CSP não libera `fonts.googleapis.com`/`fonts.gstatic.com`.
 
 Para trocar de fonte: só `src/app/layout.tsx` (arquivos) e `--font-display`/`--font-sans` em `globals.css`.
@@ -13,7 +13,7 @@ Definida em `@theme` no `globals.css` e usada pelas classes padrão do Tailwind 
 - **Não use** tamanhos soltos (`text-[2.6rem]`); escolha um degrau da escala. Para mudar o tamanho do site inteiro, ajuste os tokens.
 
 ## Regras
-- Títulos (`h1`–`h3`) em Playfair, peso 500, entrelinha 1,1. Corpo em Montserrat 400, rótulos 500.
-- Playfair só em títulos e números de destaque; abaixo de 20 px use Montserrat.
+- Títulos (`h1`–`h3`) em Playfair, peso 400 (a fonte só tem esse peso; não use font-medium/bold em títulos), entrelinha 1,1. Corpo em Manrope 400, rótulos 500.
+- Playfair só em títulos e números de destaque; abaixo de 20 px use Manrope.
 - Evite `italic` (a família carregada é a normal); para destaque use peso ou cor.
 - Caixa-alta só em rótulos curtos, com `tracking` ≤ 0,24 em.
