@@ -14,18 +14,21 @@ import { themeInitScript } from "@/components/layout/theme-script";
 import { studio } from "@/lib/studio";
 import "./globals.css";
 
-// Fontes do site, hospedadas por nós (pacotes @fontsource-variable, subconjunto latino: cobre pt/es/it).
-// Padrão das marcas de beleza premium: serifa de alto contraste nos títulos + sans geométrica limpa no texto.
+// Fontes do site, hospedadas por nós (pacotes @fontsource, subconjunto latino: cobre pt/es/it).
+// Luxury Beauty: Instrument Serif (títulos e destaques) + Manrope (interface e textos).
 // Não baixam nada do Google no build nem no navegador do visitante.
 const display = localFont({
-  src: [{ path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
-  variable: "--font-playfair",
+  src: [
+    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument",
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
 const sans = localFont({
-  src: [{ path: "../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
-  variable: "--font-montserrat",
+  src: [{ path: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
+  variable: "--font-manrope",
   display: "swap",
   fallback: ["system-ui", "sans-serif"],
 });
@@ -53,8 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf6f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#16100d" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f1ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1413" },
   ],
   width: "device-width",
   initialScale: 1,

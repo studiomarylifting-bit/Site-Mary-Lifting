@@ -16,6 +16,7 @@ const P = ({ children }: { children: React.ReactNode }) => <p className="leading
 const H = ({ id, children }: { id?: string; children: React.ReactNode }) => (
   <h2 id={id} className="mt-12 scroll-mt-28 text-3xl md:text-4xl">{children}</h2>
 );
+const H3 = ({ children }: { children: React.ReactNode }) => <h3 className="mt-8 text-xl md:text-2xl">{children}</h3>;
 const UL = ({ items }: { items: string[] }) => (
   <ul className="list-disc space-y-2 pl-5 text-cocoa marker:text-rose">{items.map((i) => <li key={i}>{i}</li>)}</ul>
 );
@@ -74,13 +75,45 @@ export default async function PrivacyPage() {
         <UL items={[
           "Supabase: banco de dados, autenticação e armazenamento (operador).",
           "Uazapi / WhatsApp: apenas avisos administrativos mínimos ao número do Studio (ex.: “nova solicitação recebida”). Não contêm dados de saúde, respostas de ficha, senhas ou o conteúdo do que você escreveu.",
-          "Google (Places API e Google Maps): exibição das avaliações do Google e do mapa. O mapa incorporado carrega recursos do Google.",
+          "Google Maps: mapa incorporado e links para o Google Maps. O mapa incorporado carrega recursos do Google.",
+          "Elfsight (widget das avaliações do Google, em /avaliacoes): só é carregada depois de uma ação sua. Detalhes na seção 6.1.",
           "Provedor de hospedagem do site, a ser informado: [provedor — a ser informado pelo Studio].",
         ]} />
         <P>Alguns desses prestadores podem processar dados fora do Brasil. As garantias aplicáveis devem ser confirmadas pelo Studio antes da publicação.</P>
 
-        <H>7. Cookies</H>
+        <H3>6.1 Exibição de avaliações do Google por meio da Elfsight</H3>
+        <P>Em nossa página de avaliações, disponibilizamos opiniões públicas de clientes publicadas no Google, com o objetivo de apresentar experiências e avaliações sobre os serviços do Studio Mary Lifting. Para exibir esse conteúdo, utilizamos a plataforma Elfsight, um serviço externo responsável pela apresentação das avaliações em nosso site.</P>
+
+        <H3>Carregamento mediante ação do visitante</H3>
+        <P>O conteúdo da Elfsight não é carregado automaticamente ao acessar a página. Inicialmente, apresentamos uma explicação sobre o funcionamento do serviço e um botão denominado “Mostrar avaliações do Google”. Somente após o acionamento desse botão o navegador estabelece conexão com os servidores da Elfsight para carregar o conteúdo externo. O conteúdo é exibido em um quadro isolado do restante do site, sem acesso à sua sessão.</P>
+        <P>O visitante pode optar por não carregar o widget e continuar utilizando o site normalmente. Também disponibilizamos uma alternativa para consultar as avaliações diretamente no Google Maps.</P>
+
+        <H3>Dados técnicos e cookies</H3>
+        <P>Após a solicitação de exibição do widget, poderão ser transmitidas à Elfsight informações técnicas relacionadas à conexão e ao dispositivo utilizado, incluindo:</P>
+        <UL items={[
+          "Endereço IP;",
+          "Informações sobre o navegador;",
+          "Sistema operacional;",
+          "Informações técnicas necessárias ao funcionamento do serviço.",
+        ]} />
+        <P>Segundo a política da Elfsight, endereço IP, sistema operacional e tipo de navegador de quem visualiza o widget são guardados por 7 dias e avaliados de forma anônima. A plataforma também informa a possibilidade de utilização de cookies próprios e de terceiros, incluindo tecnologias relacionadas à infraestrutura de segurança.</P>
+        <P>Entre os cookies documentados pela Elfsight está o <code>elfsight_viewed_recently</code>; ela também informa que os visitantes podem receber cookies de segurança da Cloudflare (<code>__cf_bm</code>, <code>_cfuvid</code> e <code>cf_clearance</code>). Outros cookies poderão ser utilizados conforme os serviços externos necessários ao funcionamento do widget. O tratamento dessas informações pela Elfsight está sujeito à sua própria Política de Privacidade: <a href="https://elfsight.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-rose-deep">https://elfsight.com/privacy-policy/</a>.</P>
+
+        <H3>Compartilhamento e serviços externos</H3>
+        <P>A Elfsight é uma fornecedora independente e não pertence ao Studio Mary Lifting. Ao solicitar a exibição das avaliações, o visitante permite o carregamento do conteúdo externo, que poderá envolver o tratamento de informações técnicas pela plataforma.</P>
+        <P>A Elfsight informa que não disponibiliza atualmente um contrato específico de tratamento de dados (DPA) e que seu local de processamento não é detalhado publicamente na documentação consultada. Por esse motivo, a utilização do serviço exige atenção às regras aplicáveis de proteção de dados e de transferência internacional. O clique em “Mostrar avaliações do Google” autoriza o carregamento do conteúdo externo, mas não representa, por si só, uma garantia de conformidade com as regras de transferência internacional de dados da LGPD: o mecanismo aplicável deve ser confirmado e documentado pelo Studio com apoio jurídico.</P>
+        <P>O Studio Mary Lifting não utiliza os dados públicos dos avaliadores para criar perfis, realizar publicidade direcionada ou comercializar essas informações. Também não mantém uma base própria de dados pessoais dos autores das avaliações por meio desse widget.</P>
+
+        <H3>Escolha do visitante</H3>
+        <P>A exibição do widget é opcional. O visitante pode escolher não carregar o conteúdo externo, sem prejuízo à navegação nas demais áreas do site. A escolha não é memorizada: a cada visita, o carregamento depende de novo clique. Ao sair da página ou ocultar o widget, o conteúdo incorporado é removido da página. Isso não significa necessariamente que cookies eventualmente gravados anteriormente sejam apagados automaticamente do navegador.</P>
+        <P>Fontes consultadas em 08/12/2026: política de privacidade e central de ajuda da Elfsight.</P>
+
+        <H id="cookies">7. Cookies e tecnologias semelhantes</H>
         <P>Usamos apenas cookies estritamente necessários para manter sua sessão e a segurança. Não usamos cookies de publicidade. O mapa incorporado do Google pode definir seus próprios cookies.</P>
+        <P>Além das tecnologias utilizadas diretamente pelo Studio Mary Lifting, determinados serviços externos incorporados ao site poderão utilizar cookies ou tecnologias semelhantes.</P>
+        <P>Na página de avaliações, o widget da Elfsight somente é carregado após uma ação expressa do visitante. A partir desse momento, poderão ser utilizados cookies e tecnologias necessários ao funcionamento, à segurança e à entrega do conteúdo externo.</P>
+        <P>A utilização desses recursos por terceiros está sujeita às respectivas políticas e configurações de privacidade.</P>
+        <P>O visitante poderá consultar e gerenciar os cookies armazenados em seu navegador por meio das configurações do próprio navegador. A remoção de cookies já armazenados não ocorre automaticamente quando o widget é ocultado.</P>
 
         <H>8. Retenção e exclusão</H>
         <P>Mantemos os dados enquanto sua conta estiver ativa ou pelo tempo necessário para as finalidades acima. Prazo de retenção da ficha: {pending(legal.retentionIntake, "Prazo de retenção da ficha")}. Você pode excluir sua ficha em Minha conta &gt; Ficha de atendimento e solicitar a exclusão da conta abaixo. Alguns registros podem ser mantidos quando houver obrigação legal.</P>

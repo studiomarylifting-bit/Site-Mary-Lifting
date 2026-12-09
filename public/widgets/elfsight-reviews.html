@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Avaliações do Google (conteúdo externo da Elfsight)</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; }
+    #ml-root { margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <!--
+    Documento isolado: a página /avaliacoes o abre num <iframe sandbox> SEM allow-same-origin
+    (origem opaca), então o script da Elfsight não alcança cookies, DOM nem rotas do site.
+    A CSP deste arquivo é definida em next.config.mjs (a única que libera domínios da Elfsight).
+    Código de incorporação da Elfsight (o ID do widget é público), sem o atributo "lazy":
+    o clique do visitante já é o gatilho de carregamento.
+  -->
+  <div id="ml-root">
+    <div class="elfsight-app-f375ab75-8c3a-49a9-92c9-e1d76e8835f1"></div>
+  </div>
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <script src="/widgets/elfsight-reviews-frame.js" defer></script>
+</body>
+</html>

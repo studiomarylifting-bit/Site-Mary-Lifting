@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #faf6f0;
-  --color-ivory: #fffdf9;
-  --color-nude: #eadfd0;
-  --color-sand: #d9c6ae;
-  --color-rose: #c99c91;
-  /* Escurecido de #9d6a5f: 5,3:1 sobre o creme (antes 4,2:1, abaixo do mínimo AA). */
-  --color-rose-deep: #8a5a50;
-  --color-cocoa: #5b4136;
-  --color-espresso: #2a1d18;
-  --color-ink: #1c1411;
-  --color-line: #e3d6c5;
-  --color-blush: #f4e7e1;
-  --color-taupe: #7a6657;
+  --color-cream: #f8f1ef;
+  --color-ivory: #fdf9f8;
+  --color-nude: #ead5d3;
+  --color-sand: #d9b9b8;
+  --color-rose: #b77e82;
+  /* Burgundy da marca: contraste alto sobre o Ivory Rose. */
+  --color-rose-deep: #75464d;
+  --color-cocoa: #5c3f43;
+  --color-espresso: #302321;
+  --color-ink: #241a18;
+  --color-line: #e6d3d0;
+  --color-blush: #f3e4e1;
+  --color-taupe: #7a5c60;
   /* Contorno de campos de formulário: 3:1 sobre o marfim (WCAG 1.4.11). */
-  --color-stroke: #a39080;
+  --color-stroke: #a08285;
 
   /* Raios com função: campo < card < painel; botões usam pill (rounded-full). */
   --radius-field: 0.875rem;
@@ -24,11 +24,11 @@
   --radius-panel: 2.5rem;
 
   /* Sombras sutis, de baixa opacidade e longo desfoque. */
-  --shadow-soft: 0 1px 2px rgba(42, 29, 24, 0.04), 0 14px 32px -18px rgba(42, 29, 24, 0.2);
-  --shadow-lift: 0 2px 4px rgba(42, 29, 24, 0.04), 0 28px 48px -26px rgba(42, 29, 24, 0.32);
+  --shadow-soft: 0 1px 2px rgba(48, 35, 33, 0.04), 0 14px 32px -18px rgba(48, 35, 33, 0.2);
+  --shadow-lift: 0 2px 4px rgba(48, 35, 33, 0.04), 0 28px 48px -26px rgba(48, 35, 33, 0.32);
 
-  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --font-display: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
   /* Escala tipográfica única do site: tamanhos fluidos com piso e teto, para nada ficar
      pequeno demais no celular nem enorme em telas largas. Use SEMPRE estes degraus (text-sm, text-4xl...),
@@ -45,20 +45,27 @@
   --text-xl--line-height: 1.45;
   --text-2xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-2xl--line-height: 1.3;
-  --text-3xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+  --text-3xl: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
   --text-3xl--line-height: 1.2;
-  --text-4xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --text-4xl: clamp(2rem, 1.5rem + 1.6vw, 2.625rem);
   --text-4xl--line-height: 1.15;
-  --text-5xl: clamp(2rem, 1.5rem + 2vw, 2.875rem);
+  --text-5xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.375rem);
   --text-5xl--line-height: 1.1;
-  --text-6xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.375rem);
+  --text-6xl: clamp(2.625rem, 1.8rem + 3vw, 4rem);
   --text-6xl--line-height: 1.08;
-  --text-7xl: clamp(2.5rem, 1.7rem + 3.2vw, 3.875rem);
+  --text-7xl: clamp(3rem, 1.9rem + 3.8vw, 4.75rem);
   --text-7xl--line-height: 1.05;
-  --text-8xl: clamp(3.5rem, 2.8rem + 3vw, 5rem);
+  --text-8xl: clamp(3.75rem, 2.9rem + 4vw, 5.75rem);
   --text-8xl--line-height: 1;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 800ms;
+  /* Espaçamento de seção e elevações da marca */
+  --space-section: clamp(4rem, 3rem + 5vw, 8rem);
+  --shadow-glow: 0 0 0 1px rgba(183, 126, 130, 0.25), 0 24px 60px -28px rgba(117, 70, 77, 0.45);
 }
 
 /* Base em @layer: CSS sem camada vence qualquer utilitário do Tailwind 4
@@ -86,9 +93,9 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.08;
     color: var(--color-espresso);
     text-wrap: balance;
     /* Palavras longas (it/es) não estouram a tela em celulares estreitos. */
@@ -116,67 +123,67 @@
    Escolha manual: <html data-theme="dark|light">; sem escolha, segue o sistema. */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-cream: #16100d;
-    --color-ivory: #201813;
-    --color-nude: #2d221b;
-    --color-blush: #281d18;
-    --color-sand: #7d6857;
-    --color-rose: #c99c91;
-    --color-rose-deep: #e3b4a8;
-    --color-cocoa: #d9c8b8;
-    --color-espresso: #f5ece2;
-    --color-ink: #f2e9df;
-    --color-line: #3a2d25;
-    --color-taupe: #b9a595;
-    --color-stroke: #8d7a6a;
+    --color-cream: #1c1413;
+    --color-ivory: #271c1b;
+    --color-nude: #352725;
+    --color-blush: #2e2120;
+    --color-sand: #85686a;
+    --color-rose: #c48f93;
+    --color-rose-deep: #e6b9bc;
+    --color-cocoa: #e0cbca;
+    --color-espresso: #f8efed;
+    --color-ink: #f4eae8;
+    --color-line: #43322f;
+    --color-taupe: #bba3a3;
+    --color-stroke: #957b7c;
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 48px -26px rgba(0, 0, 0, 0.8);
 }
-:root[data-theme="dark"] .on-dark { --color-espresso: #3b2b24; }
+:root[data-theme="dark"] .on-dark { --color-espresso: #3a2a29; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-cream: #16100d;
-    --color-ivory: #201813;
-    --color-nude: #2d221b;
-    --color-blush: #281d18;
-    --color-sand: #7d6857;
-    --color-rose: #c99c91;
-    --color-rose-deep: #e3b4a8;
-    --color-cocoa: #d9c8b8;
-    --color-espresso: #f5ece2;
-    --color-ink: #f2e9df;
-    --color-line: #3a2d25;
-    --color-taupe: #b9a595;
-    --color-stroke: #8d7a6a;
+    --color-cream: #1c1413;
+    --color-ivory: #271c1b;
+    --color-nude: #352725;
+    --color-blush: #2e2120;
+    --color-sand: #85686a;
+    --color-rose: #c48f93;
+    --color-rose-deep: #e6b9bc;
+    --color-cocoa: #e0cbca;
+    --color-espresso: #f8efed;
+    --color-ink: #f4eae8;
+    --color-line: #43322f;
+    --color-taupe: #bba3a3;
+    --color-stroke: #957b7c;
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 48px -26px rgba(0, 0, 0, 0.8);
   }
-  :root:not([data-theme="light"]) .on-dark { --color-espresso: #3b2b24; }
+  :root:not([data-theme="light"]) .on-dark { --color-espresso: #3a2a29; }
 }
-:root[data-theme="dark"] .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23b9a595' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-:root[data-theme="dark"] .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23201813' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23bba3a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23271c1b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23b9a595' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-  :root:not([data-theme="light"]) .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23201813' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  :root:not([data-theme="light"]) .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23bba3a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+  :root:not([data-theme="light"]) .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23271c1b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
 }
 
 /* Faixas escuras (rodapé, painéis, cartões escuros) mantêm a paleta marrom nos dois temas:
    os tokens são fixados aqui, então o texto claro sobre elas continua legível. */
 .on-dark {
-  --color-cream: #faf6f0;
-  --color-ivory: #fffdf9;
-  --color-nude: #eadfd0;
-  --color-blush: #f4e7e1;
-  --color-sand: #d9c6ae;
-  --color-rose: #c99c91;
-  --color-rose-deep: #8a5a50;
-  --color-cocoa: #5b4136;
-  --color-espresso: #2a1d18;
-  --color-ink: #1c1411;
-  --color-line: #e3d6c5;
-  --color-taupe: #7a6657;
-  --color-stroke: #a39080;
+  --color-cream: #f8f1ef;
+  --color-ivory: #fdf9f8;
+  --color-nude: #ead5d3;
+  --color-blush: #f3e4e1;
+  --color-sand: #d9b9b8;
+  --color-rose: #b77e82;
+  --color-rose-deep: #75464d;
+  --color-cocoa: #5c3f43;
+  --color-espresso: #302321;
+  --color-ink: #241a18;
+  --color-line: #e6d3d0;
+  --color-taupe: #7a5c60;
+  --color-stroke: #a08285;
 }
 
 /* Fundos escuros: contorno de foco claro (o rosé-escuro dá só ~2:1 sobre o marrom). */
@@ -233,7 +240,7 @@
 /* Select com seta própria (data URI liberado por img-src 'self' data:). */
 .select-control {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237a6657' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237a5c60' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   padding-right: 2.75rem;
@@ -257,7 +264,7 @@
 .check-control:checked {
   background-color: var(--color-espresso);
   border-color: var(--color-espresso);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fffdf9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fdf9f8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 .check-control[aria-invalid="true"] { border-color: var(--color-rose-deep); }
 
@@ -328,7 +335,8 @@
   background: linear-gradient(to top, color-mix(in srgb, var(--color-cream) var(--blur-tint, 38%), transparent), transparent);
 }
 .bottom-blur::after {
-  -webkit-X: blur(5px);
+  -webkit-backdrop-filter: blur(var(--blur-px, 3px));
+  backdrop-filter: blur(var(--blur-px, 3px));
   -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%);
   mask-image: linear-gradient(to top, #000 10%, transparent 100%);
 }
@@ -347,3 +355,52 @@
   :root:not([data-theme="light"]) .brand-light { display: none; }
   :root:not([data-theme="light"]) .brand-dark { display: block; }
 }
+
+/* ---------- Luxury Beauty: acabamentos ---------- */
+/* Entrada de página: cada rota abre com um fade curto (ver src/app/template.tsx). */
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 0.55s var(--ease-out-expo) both; }
+
+/* Entradas em sequência: filhos diretos de .stagger sobem um após o outro. */
+.stagger > * { animation: rise 0.8s var(--ease-out-expo) both; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.16s; }
+.stagger > *:nth-child(4) { animation-delay: 0.24s; }
+.stagger > *:nth-child(5) { animation-delay: 0.32s; }
+.stagger > *:nth-child(n+6) { animation-delay: 0.4s; }
+
+/* Fio dourado-rosé que "desenha" sob títulos e indicadores. */
+@keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rule-grow { height: 1px; transform-origin: left; background: linear-gradient(90deg, var(--color-rose), transparent); animation: line-grow 1.1s var(--ease-out-expo) 0.3s both; }
+
+/* Imagens: zoom lento e contido ao passar o mouse no card. */
+.zoom-media { overflow: hidden; }
+.zoom-media > * { transition: transform 1.2s var(--ease-out-expo); }
+@media (hover: hover) { .group:hover .zoom-media > * { transform: scale(1.045); } }
+
+/* Indicador pulsante (status, "ao vivo", carregando). */
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(183, 126, 130, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(183, 126, 130, 0); } }
+.pulse-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-rose); animation: pulse-ring 1.8s ease-out infinite; }
+
+/* Modais e painéis: entrada e saída suaves (elementos <dialog> e [data-state]). */
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes modal-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-panel[data-state="open"], dialog[open].modal-panel { animation: modal-in 0.35s var(--ease-out-expo) both; }
+.modal-panel[data-state="closed"] { animation: modal-out 0.2s ease-in both; }
+.modal-scrim { animation: scrim-in 0.3s ease both; backdrop-filter: blur(6px); background: color-mix(in srgb, var(--color-espresso) 45%, transparent); }
+
+/* Conclusão de ação: o check "desenha" quando a ação termina com sucesso. */
+@keyframes check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.check-draw path { stroke-dasharray: 24; animation: check-draw 0.5s var(--ease-out-expo) both; }
+
+/* Sublinhado animado em links de navegação. */
+.link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s var(--ease-out-expo); }
+@media (hover: hover) { .link-underline:hover, .link-underline[aria-current="page"] { background-size: 100% 1px; } }
+.link-underline[aria-current="page"] { background-size: 100% 1px; }
+
+/* Pílulas de selo/etiqueta. */
+.chip { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid var(--color-line); background: var(--color-ivory); padding: 0.375rem 0.875rem; font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-rose-deep); }
+
+/* Brilho suave de marca sobre faixas claras. */
+.aura { background-image: radial-gradient(60rem 28rem at 85% -10%, color-mix(in srgb, var(--color-rose) 22%, transparent), transparent 70%), radial-gradient(40rem 24rem at 0% 110%, color-mix(in srgb, var(--color-nude) 80%, transparent), transparent 70%); }

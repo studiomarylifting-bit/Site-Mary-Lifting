@@ -22,3 +22,6 @@
 **Decisão sobre CSP:** `script-src` e `style-src` usam `'unsafe-inline'` porque o Next.js injeta scripts inline e um CSP com nonce forçaria renderização dinâmica em todas as páginas. Todo o resto é restrito. Endurecer com nonce é uma melhoria possível.
 
 **Limitações conhecidas:** não houve pentest nem auditoria externa; `npm audit` não pôde ser executado no ambiente de desenvolvimento (sem rede) e roda no CI. Veja [PRODUCAO.md](PRODUCAO.md).
+
+## Conteúdo de terceiros em /avaliacoes (Elfsight)
+JavaScript de terceiros não roda na origem do site: o widget vive em um iframe `sandbox` sem `allow-same-origin` (`/widgets/elfsight-reviews.html`), só depois do clique do visitante, com CSP própria e mensagem de altura validada por `event.source`, origem opaca (`"null"`) e formato/limites estritos. Detalhes e pendências de validação: `docs/INTEGRATIONS.md`.

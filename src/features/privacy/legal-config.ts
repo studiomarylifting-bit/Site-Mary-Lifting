@@ -11,8 +11,8 @@ export const legal = {
   dpoName: process.env.NEXT_PUBLIC_LEGAL_DPO_NAME ?? "",
   /** Prazos de retenção a definir pelo Studio (ver docs/PRIVACY.md). */
   retentionIntake: process.env.NEXT_PUBLIC_LEGAL_RETENTION_INTAKE ?? "",
-  lastUpdated: "2026-11-21",
-  version: "2026-11-v1",
+  lastUpdated: "2026-12-09",
+  version: "2026-12-v1",
 } as const;
 
 export function pending(value: string, label: string): string {
