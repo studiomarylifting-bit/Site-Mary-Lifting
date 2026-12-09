@@ -17,9 +17,15 @@
 5. Se a resposta da Uazapi for diferente do esperado (ex.: 200 com erro no corpo), ajuste `src/server/integrations/uazapi/client.ts` (só o status HTTP é lido hoje).
 
 ## Google Places API (New)
-- Chamada somente no servidor: `GET https://places.googleapis.com/v1/places/{PLACE_ID}` com `X-Goog-Api-Key` e `X-Goog-FieldMask`.
+- Chamada somente no servidor: `GET https://places.googleapis.com/v1/places/{PLACE_ID}` com `X-Goog-Api-Key` e `X-Goog-FieldMask` (`rating,userRatingCount,googleMapsUri,reviews`).
 - A API devolve **no máximo 5 avaliações** (as mais relevantes); a página direciona ao Google para ver todas e para escrever uma avaliação.
 - Cache de 6 h (data cache do Next). Avaliações **não** são gravadas no nosso banco.
 - Estados: não configurado, carregando, vazio, erro (limite, chave inválida, lugar inexistente, rede) e sucesso, com atribuição ao Google.
 - Para obter o `GOOGLE_PLACE_ID`: Google Maps Platform → Place ID Finder, buscando o Studio. Restrinja a chave por API (Places API New) e por origem de servidor no Google Cloud.
 - **Não validado:** nenhuma chamada real foi feita (faltam chave e Place ID).
+
+### Variáveis e teste (avaliações)
+- `GOOGLE_MAPS_API_KEY` (só servidor; o nome antigo `GOOGLE_PLACES_API_KEY` ainda funciona) e `GOOGLE_PLACE_ID`.
+- No Google Cloud: ative **Places API (New)** e **billing**; em Credenciais, restrinja a chave a "Places API (New)". Restrição por IP não serve na Vercel (IPs dinâmicos): use a restrição por API e um orçamento/alerta de cobrança.
+- Teste: defina as variáveis no `.env.local`, rode `npm run dev` e abra `/avaliacoes`; confira em `/admin/integracoes` que o cartão do Google está "Configurado".
+- Atribuição: nome e foto do autor com link para o perfil, link "ver no Google" por avaliação e botão para a empresa no Google Maps. Texto exibido exatamente como a API devolve. Foto do autor vem de `*.googleusercontent.com` (liberado na CSP).

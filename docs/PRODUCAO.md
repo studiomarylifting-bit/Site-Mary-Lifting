@@ -10,7 +10,7 @@ Rode `npm run check:prod` com as variáveis do ambiente final: ele lista o que f
 | 2 | **Usuários** | Editar e rodar `supabase/create_users.sql` (admin Marina Silva e um cliente). Trocar as senhas no primeiro acesso. |
 | 3 | **Variáveis de ambiente** | No provedor de hospedagem (nunca no git). Lista abaixo. |
 | 4 | **Uazapi** | `UAZAPI_BASE_URL`, `UAZAPI_TOKEN` (token da instância), `UAZAPI_STUDIO_PHONE`. Depois abrir `/admin/integracoes` e clicar em **Enviar mensagem de teste**. |
-| 5 | **Google Places** | `GOOGLE_PLACES_API_KEY` e `GOOGLE_PLACE_ID`; restringir a chave por API e IP no Google Cloud. |
+| 5 | **Google Places** | `GOOGLE_MAPS_API_KEY` e `GOOGLE_PLACE_ID`; restringir a chave à "Places API (New)" no Google Cloud. |
 | 6 | **Dados legais (LGPD)** | `NEXT_PUBLIC_LEGAL_*`. A página mostra "a definir" enquanto estiver vazio. **Revisão jurídica** de Privacidade, Termos e textos de consentimento (e das traduções). |
 | 7 | **Domínio e HTTPS** | Apontar o domínio, definir `NEXT_PUBLIC_SITE_URL=https://seudominio`. |
 | 8 | **Supabase Auth** | Authentication > URL Configuration: *Site URL* e *Redirect URLs* (`https://seudominio/auth/callback`). Ativar confirmação de e-mail. Senha mínima 8+ e, se o plano permitir, bloqueio de senhas vazadas. Ligar **CAPTCHA** (Turnstile/hCaptcha) no cadastro. Ativar **MFA (TOTP)** para a conta admin. |
@@ -30,7 +30,7 @@ Rode `npm run check:prod` com as variáveis do ambiente final: ele lista o que f
 | `RATE_LIMIT_SALT` (32+ caracteres) | só servidor | sim |
 | `RATE_LIMIT_IP_HEADER` | só servidor | recomendado |
 | `UAZAPI_BASE_URL`, `UAZAPI_TOKEN`, `UAZAPI_STUDIO_PHONE` | só servidor | para os avisos |
-| `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID` | só servidor | para avaliações |
+| `GOOGLE_MAPS_API_KEY`, `GOOGLE_PLACE_ID` | só servidor | para avaliações |
 | `NEXT_PUBLIC_LEGAL_CONTROLLER_NAME/DOCUMENT/PRIVACY_EMAIL` (+ `DPO_NAME`, `RETENTION_INTAKE`) | público por natureza | sim (LGPD) |
 
 ## 2. O que já está pronto (feito e testado onde foi possível)

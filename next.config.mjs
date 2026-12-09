@@ -8,7 +8,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com",
+  "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com https://*.googleusercontent.com",
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co${isDev ? " ws:" : ""}`,
   "frame-src https://www.google.com https://maps.google.com",
   "object-src 'none'",

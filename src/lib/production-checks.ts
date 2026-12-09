@@ -70,8 +70,8 @@ export function runProductionChecks(env: Env): Check[] {
   }
 
   // --- Google
-  const g = ["GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID"];
-  add("google", g.every((k) => has(env, k)), "Google Places configurado (avaliações)", "Preencha GOOGLE_PLACES_API_KEY e GOOGLE_PLACE_ID e restrinja a chave no Google Cloud.", "warn");
+  const googleKey = has(env, "GOOGLE_MAPS_API_KEY") || has(env, "GOOGLE_PLACES_API_KEY"); // o segundo é o nome antigo
+  add("google", googleKey && has(env, "GOOGLE_PLACE_ID"), "Google Places configurado (avaliações)", "Preencha GOOGLE_MAPS_API_KEY e GOOGLE_PLACE_ID e restrinja a chave no Google Cloud.", "warn");
 
   // --- Dados legais (a página mostra "a definir" se faltar: inaceitável em produção)
   for (const [k, label, level] of [

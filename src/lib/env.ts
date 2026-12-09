@@ -27,11 +27,6 @@ const uazapi = z.object({
   UAZAPI_STUDIO_PHONE: z.string().regex(/^55\d{10,11}$/, "formato 55DDDNUMERO"),
 });
 
-const google = z.object({
-  GOOGLE_PLACES_API_KEY: z.string().min(10),
-  GOOGLE_PLACE_ID: z.string().min(10),
-});
-
 export interface SupabasePublicEnv {
   url: string;
   anonKey: string;
@@ -82,11 +77,19 @@ export function getUazapiEnv(): UazapiEnv | null {
     : null;
 }
 
+/**
+ * Chave: GOOGLE_MAPS_API_KEY (nome atual). GOOGLE_PLACES_API_KEY continua aceita como nome antigo.
+ * Valores vazios contam como ausentes. A chave só existe no servidor (sem prefixo NEXT_PUBLIC).
+ */
 export function getGoogleEnv(): GoogleEnv | null {
-  const r = google.safeParse(process.env);
-  return r.success
-    ? { apiKey: r.data.GOOGLE_PLACES_API_KEY, placeId: r.data.GOOGLE_PLACE_ID }
-    : null;
+  const pick = (name: string) => {
+    const v = process.env[name]?.trim();
+    return v ? v : undefined;
+  };
+  const apiKey = pick("GOOGLE_MAPS_API_KEY") ?? pick("GOOGLE_PLACES_API_KEY");
+  const placeId = pick("GOOGLE_PLACE_ID");
+  if (!apiKey || apiKey.length < 10 || !placeId || placeId.length < 10) return null;
+  return { apiKey, placeId };
 }
 
 export function getSiteUrl(): string {
