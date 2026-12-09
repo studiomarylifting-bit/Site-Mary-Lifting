@@ -10,12 +10,31 @@ const csp = [
   "font-src 'self' data:",
   "img-src 'self' data: blob: https://*.supabase.co https://res.cloudinary.com https://*.googleusercontent.com",
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co${isDev ? " ws:" : ""}`,
-  "frame-src https://www.google.com https://maps.google.com",
+  "frame-src 'self' https://www.google.com https://maps.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+/**
+ * CSP só do documento isolado do widget de avaliações (public/widgets/elfsight-reviews.html), aberto num
+ * iframe sandbox sem allow-same-origin. É o ÚNICO lugar que libera domínios da Elfsight: as demais páginas
+ * (inclusive /avaliacoes) seguem com a CSP estrita acima. Começa com os domínios que a Elfsight documenta
+ * (https://help.elfsight.com/article/1581) e deve ser restringido a hosts exatos depois de testar com o widget real.
+ * Sem Google Fonts: se o widget pedir fonte do Google, mude a tipografia dele no editor da Elfsight.
+ */
+const widgetCsp = [
+  "default-src 'none'",
+  "script-src 'self' https://elfsightcdn.com https://*.elfsightcdn.com https://*.elfsight.com",
+  "style-src 'unsafe-inline' https://*.elfsightcdn.com",
+  "connect-src https://*.elfsight.com https://*.elfsightcdn.com",
+  "img-src data: blob: https://*.googleusercontent.com https://*.elfsight.com https://*.elfsightcdn.com",
+  "font-src data:",
+  "frame-ancestors 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
 ].join("; ");
 
 // Imagens do Supabase Storage (bucket público site-media): libera só o host do
@@ -73,6 +92,15 @@ const nextConfig = {
           // Isola a janela de outras origens (sem popups cruzados) e bloqueia políticas legadas de Flash/PDF.
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+        ],
+      },
+      // Documento isolado do widget: vem DEPOIS da regra geral para sobrescrever CSP e X-Frame-Options
+      // (se duas regras definem o mesmo cabeçalho, a última vence). Só pode ser embutido por páginas do próprio site.
+      {
+        source: "/widgets/elfsight-reviews.html",
+        headers: [
+          { key: "Content-Security-Policy", value: widgetCsp },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
       // Áreas autenticadas e APIs: nunca ficam em cache de navegador, proxy ou CDN.

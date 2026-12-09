@@ -42,13 +42,11 @@ test.describe("catálogo", () => {
   });
 });
 
-test.describe("avaliações do Google sem configuração", () => {
-  test("não exibe dados falsos e indica aguardando configuração", async ({ page }) => {
-    // Só é determinístico quando GOOGLE_PLACES_API_KEY/GOOGLE_PLACE_ID não estão definidos.
-    test.skip(Boolean(process.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_PLACES_API_KEY), "chave real configurada");
+test.describe("avaliações do Google (widget sob demanda)", () => {
+  test("mostra o aviso e o botão, sem inventar avaliações", async ({ page }) => {
     await page.goto("/avaliacoes");
-    await expect(page.getByRole("heading", { name: "Avaliações do Google" })).toBeVisible();
-    await expect(page.getByText(/configura/i).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Avaliações do Google", exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Mostrar avaliações do Google" })).toBeVisible();
   });
 });
 

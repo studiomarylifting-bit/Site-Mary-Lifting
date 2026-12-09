@@ -74,13 +74,16 @@ export default async function PrivacyPage() {
         <UL items={[
           "Supabase: banco de dados, autenticação e armazenamento (operador).",
           "Uazapi / WhatsApp: apenas avisos administrativos mínimos ao número do Studio (ex.: “nova solicitação recebida”). Não contêm dados de saúde, respostas de ficha, senhas ou o conteúdo do que você escreveu.",
-          "Google (Places API e Google Maps): exibição das avaliações do Google e do mapa. O mapa incorporado carrega recursos do Google.",
+          "Google Maps: mapa incorporado e links para o Google Maps. O mapa incorporado carrega recursos do Google.",
+          "Elfsight (widget das avaliações do Google em /avaliacoes): só é carregada depois que você clica em “Mostrar avaliações do Google”. Ao clicar, seu navegador se conecta a servidores da Elfsight. Segundo a própria Elfsight, ela coleta endereço IP, sistema operacional e tipo de navegador de quem vê o widget, guarda esses dados por 7 dias e os avalia de forma anônima. A Elfsight informa que não oferece contrato de tratamento de dados (DPA) e não informa em quais países processa os dados. Fontes: política de privacidade e central de ajuda da Elfsight, consultadas em 08/12/2026.",
           "Provedor de hospedagem do site, a ser informado: [provedor — a ser informado pelo Studio].",
         ]} />
         <P>Alguns desses prestadores podem processar dados fora do Brasil. As garantias aplicáveis devem ser confirmadas pelo Studio antes da publicação.</P>
+        <P>O clique em “Mostrar avaliações do Google” autoriza o carregamento do conteúdo externo, mas não representa, por si só, uma garantia de conformidade com as regras de transferência internacional de dados da LGPD. O mecanismo aplicável (por exemplo, cláusulas contratuais ou outra hipótese legal) deve ser confirmado e documentado pelo Studio com apoio jurídico.</P>
 
-        <H>7. Cookies</H>
+        <H id="cookies">7. Cookies</H>
         <P>Usamos apenas cookies estritamente necessários para manter sua sessão e a segurança. Não usamos cookies de publicidade. O mapa incorporado do Google pode definir seus próprios cookies.</P>
+        <P>Exceção, somente se você clicar em “Mostrar avaliações do Google”: a Elfsight pode gravar o cookie elfsight_viewed_recently, que, segundo ela, evita contar várias visualizações do mesmo visitante em um curto intervalo, e a Cloudflare, que protege os serviços da Elfsight, pode gravar cookies de segurança (__cf_bm, _cfuvid e cf_clearance). São cookies de terceiros, definidos por esses serviços; a lista é a que a Elfsight documenta e pode não ser completa. O conteúdo roda dentro de um quadro isolado, sem acesso à sua sessão neste site. Sem o clique, nada disso é carregado. A escolha não é memorizada: ao sair da página ou clicar em “Ocultar avaliações”, o conteúdo deixa de ser carregado. Para apagar cookies já gravados, use as configurações do seu navegador.</P>
 
         <H>8. Retenção e exclusão</H>
         <P>Mantemos os dados enquanto sua conta estiver ativa ou pelo tempo necessário para as finalidades acima. Prazo de retenção da ficha: {pending(legal.retentionIntake, "Prazo de retenção da ficha")}. Você pode excluir sua ficha em Minha conta &gt; Ficha de atendimento e solicitar a exclusão da conta abaixo. Alguns registros podem ser mantidos quando houver obrigação legal.</P>
