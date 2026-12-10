@@ -15,7 +15,8 @@ const FRAME_SRC = "/widgets/elfsight-reviews.html";
  */
 const FRAME_SANDBOX = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
 const LOAD_TIMEOUT_MS = 10_000;
-const INITIAL_HEIGHT = 160;
+// Altura inicial próxima à do widget carregado (ele informa a altura real depois), para a página não "pular".
+const INITIAL_HEIGHT = 560;
 
 type Phase = "gate" | "loading" | "ready" | "failed";
 
@@ -57,19 +58,39 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
     };
   }, [phase, attempt]);
 
-  // Casca visual comum: fundo e borda seguem os tokens do tema (claro: off-white; escuro: grafite).
-  const shell = "rounded-media border border-line bg-ivory";
-
   if (phase === "gate" || phase === "failed") {
     const failed = phase === "failed";
     return (
-      <section aria-labelledby="reviews-gate-title" className={`${shell} rise mx-auto max-w-5xl px-6 py-10 sm:px-10 md:px-16 md:py-16`}>
-        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+      <section
+        aria-labelledby="reviews-gate-title"
+        className="rise relative isolate mx-auto grid min-h-[36rem] w-full place-items-center overflow-hidden rounded-media border border-rose/40 bg-blush md:min-h-[40rem]"
+      >
+        {/* Prévia desfocada: só formas decorativas (nenhuma avaliação, nome ou nota inventados) e nada de rede.
+            O widget real só é carregado depois do clique. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid select-none grid-cols-1 gap-4 p-4 opacity-80 blur-md sm:grid-cols-2 lg:grid-cols-4 md:p-6">
+          {Array.from({ length: 8 }).map((_, n) => (
+            <div key={n} className="space-y-4 rounded-card bg-ivory p-5">
+              <div className="flex gap-1">{Array.from({ length: 5 }).map((__, k) => <span key={k} className="h-4 w-4 rounded-sm bg-rose" />)}</div>
+              <div className="space-y-2">
+                <span className="block h-3 w-full rounded-full bg-nude" />
+                <span className="block h-3 w-5/6 rounded-full bg-nude" />
+                <span className="block h-3 w-2/3 rounded-full bg-nude" />
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="h-9 w-9 rounded-full bg-sand" />
+                <span className="block h-3 w-24 rounded-full bg-nude" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-cream/40 backdrop-blur-sm" />
+
+        <div className="relative mx-4 my-8 flex max-w-2xl flex-col items-center rounded-media border border-line bg-ivory/80 px-6 py-9 text-center shadow-lift backdrop-blur-xl sm:px-10 md:py-12">
           <p className="chip">{t("reviews.gateBadge")}</p>
-          <h2 id="reviews-gate-title" className="mt-6 text-3xl md:text-4xl">
+          <h2 id="reviews-gate-title" className="mt-5 text-3xl md:text-4xl">
             {failed ? t("reviews.gateFailedTitle") : t("reviews.gateTitle")}
           </h2>
-          <p className="mt-5 leading-relaxed text-cocoa" role={failed ? "alert" : undefined}>
+          <p className="mt-4 leading-relaxed text-cocoa" role={failed ? "alert" : undefined}>
             {failed ? t("reviews.gateFailedText") : t("reviews.gateText")}{" "}
             {!failed && (
               <Link href="/privacidade#cookies" className="underline underline-offset-4 hover:text-rose-deep">
@@ -77,17 +98,13 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
               </Link>
             )}
           </p>
-          <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
             <button type="button" onClick={start} className={buttonClass("primary")}>
               {failed ? t("reviews.gateRetry") : t("reviews.gateShow")}
             </button>
-            <LinkButton href={mapsUrl} external variant="outline" arrow>{t("reviews.gateMaps")}</LinkButton>
+            {/* Se o serviço falhar, o caminho alternativo (Google Maps) volta a aparecer. */}
+            {failed && <LinkButton href={mapsUrl} external variant="outline" arrow>{t("reviews.gateMaps")}</LinkButton>}
           </div>
-          {!failed && (
-            <div className="mt-5">
-              <LinkButton href="/" variant="text">{t("reviews.gateContinue")}</LinkButton>
-            </div>
-          )}
         </div>
       </section>
     );

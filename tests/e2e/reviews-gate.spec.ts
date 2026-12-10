@@ -28,8 +28,8 @@ test.describe("avaliações: carregamento só após o clique", () => {
     await page.goto("/avaliacoes");
     await expect(page.getByRole("button", { name: SHOW })).toBeVisible();
     await expect(page.getByText(/Elfsight/).first()).toBeVisible(); // o aviso nomeia o fornecedor
-    await expect(page.getByRole("link", { name: "Ver o Studio no Google Maps" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Continuar sem carregar" })).toBeVisible();
+    // o aviso desfocado não traz mais os atalhos; o caminho alternativo (Maps) aparece quando o serviço falha
+    await expect(page.getByRole("link", { name: "Continuar sem carregar" })).toHaveCount(0);
     await page.waitForTimeout(600);
     expect(hits).toEqual([]);
     await expect(page.locator("iframe")).toHaveCount(0);
