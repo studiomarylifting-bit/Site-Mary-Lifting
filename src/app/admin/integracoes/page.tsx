@@ -3,6 +3,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getGoogleEnv, getSupabaseAdminEnv, getSupabasePublicEnv, getUazapiEnv } from "@/lib/env";
 import { requireAdmin } from "@/server/policies/authz";
 import { RetryButton, UazapiTestButton } from "@/features/integrations/IntegrationButtons";
+import { ReviewsSourceForm } from "@/features/site-settings/ReviewsSourceForm";
+import { getReviewsSource } from "@/features/site-settings/queries";
 import { formatDate } from "@/i18n/format";
 import { getT } from "@/i18n/server";
 import { notFound } from "next/navigation";
@@ -23,6 +25,7 @@ export default async function IntegrationsPage() {
     { key: "security", ok: (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32, vars: (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32 ? [] : ["RATE_LIMIT_SALT"] },
     { key: "legal", ok: missing(["NEXT_PUBLIC_LEGAL_CONTROLLER_NAME", "NEXT_PUBLIC_LEGAL_CONTROLLER_DOCUMENT", "NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL"]).length === 0, vars: missing(["NEXT_PUBLIC_LEGAL_CONTROLLER_NAME", "NEXT_PUBLIC_LEGAL_CONTROLLER_DOCUMENT", "NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL", "NEXT_PUBLIC_LEGAL_DPO_NAME", "NEXT_PUBLIC_LEGAL_RETENTION_INTAKE"]) },
   ];
+  const reviewsSource = await getReviewsSource();
   const uazapiOk = groups.find((g) => g.key === "uazapi")!.ok;
 
   const supabase = await createSupabaseServerClient();
@@ -54,6 +57,11 @@ export default async function IntegrationsPage() {
           ))}
         </ul>
         <p className="text-sm text-taupe">{t("admin.integrations.envNote")}</p>
+      </section>
+
+      <section aria-labelledby="reviews-src" className="space-y-4">
+        <h2 id="reviews-src" className="text-3xl">{t("reviews.srcTitle")}</h2>
+        <ReviewsSourceForm current={reviewsSource} />
       </section>
 
       <section aria-labelledby="uazapi" className="space-y-4">

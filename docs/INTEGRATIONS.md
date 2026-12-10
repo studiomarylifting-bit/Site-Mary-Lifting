@@ -30,7 +30,7 @@
 - Teste: defina as variáveis no `.env.local`, rode `npm run dev` e abra `/avaliacoes`; confira em `/admin/integracoes` que o cartão do Google está "Configurado".
 - Atribuição: nome e foto do autor com link para o perfil, link "ver no Google" por avaliação e botão para a empresa no Google Maps. Texto exibido exatamente como a API devolve. Foto do autor vem de `*.googleusercontent.com` (liberado na CSP).
 
-> **Atualização (09/12/2026):** `/avaliacoes` voltou a usar a Google Places API (`GoogleReviews`, servidor). O widget abaixo continua no repositório, mas não é usado na página.
+> **Atualização (10/12/2026):** a origem das avaliações em `/avaliacoes` é escolhida pelo admin em **/admin/integracoes** ("Elfsight" = padrão, widget sob clique; "Google Places API" = só nota e total, pois o Google não envia os textos desta ficha). A escolha fica em `public.site_settings` (migration `20261210000001_site_settings.sql`, aditiva; sem a tabela o site usa o padrão). A fonte e as cores internas do widget se configuram no painel da Elfsight (o iframe é isolado).
 
 ## Avaliações do Google em /avaliacoes: widget da Elfsight, sob demanda e isolado
 Decisão: a página mostra um aviso e o botão **“Mostrar avaliações do Google”**. Nada da Elfsight é carregado antes do clique, e a escolha **não é memorizada** (sair da página ou “Ocultar avaliações” destrói o iframe; cada visita pede novo clique).
