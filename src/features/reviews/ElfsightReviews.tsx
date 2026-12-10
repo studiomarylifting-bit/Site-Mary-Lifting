@@ -95,10 +95,10 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
 
   return (
     <section aria-label={t("reviews.title")} className="space-y-4">
-      {/* Sem fundo, borda nem margem própria: só o widget, ocupando a largura disponível. O fundo branco que
-          aparecer é o do próprio widget (configurado no painel da Elfsight), dentro do iframe isolado. */}
-      <div className="rise relative overflow-hidden rounded-media shadow-lift">
-        {phase === "loading" && <div aria-hidden className="skeleton absolute inset-0 z-10 rounded-media" />}
+      {/* Moldura na cor do tema (Blush + borda Rosewood). O iframe é transparente: se aparecer branco, é o fundo do
+          próprio widget (painel da Elfsight > Background), que o site não alcança por estar isolado. */}
+      <div className="rise relative overflow-hidden rounded-media border border-rose/40 bg-blush p-1.5 shadow-lift sm:p-2">
+        {phase === "loading" && <div aria-hidden className="skeleton absolute inset-1.5 z-10 rounded-card sm:inset-2" />}
         <iframe
           key={attempt}
           ref={frameRef}
@@ -106,7 +106,7 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
           title={t("reviews.gateFrameTitle")}
           sandbox={FRAME_SANDBOX}
           referrerPolicy="strict-origin-when-cross-origin"
-          className="block w-full border-0 transition-opacity duration-700"
+          className="block w-full rounded-card border-0 transition-opacity duration-700"
           style={{ height, opacity: phase === "ready" ? 1 : 0 }}
         />
       </div>
