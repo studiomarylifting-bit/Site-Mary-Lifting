@@ -1,4 +1,4 @@
-import { allowRequest, RULES } from "@/lib/security/rate-limit";
+import { rateLimitStatus, RULES } from "@/lib/security/rate-limit";
 import { looksLikeSpam } from "@/lib/security/anti-spam";
 import { sacSchema } from "@/lib/validation/schemas";
 import { assertSameOrigin, jsonError, jsonOk, parseJson } from "@/server/http";
@@ -16,9 +16,9 @@ export async function POST(request: Request) {
   if (looksLikeSpam({ honeypot: input.website, renderedAt: input.renderedAt, text: input.message })) {
     return jsonOk({ protocol: "SAC-PENDENTE" });
   }
-  if (!(await allowRequest(request.headers, RULES.sac))) {
-    return jsonError(429, "rate_limited", "Muitas solicitações. Tente novamente mais tarde.");
-  }
+  const limit = await rateLimitStatus(request.headers, RULES.sac);
+  if (limit === "limited") return jsonError(429, "rate_limited", "Muitas solicitações. Tente novamente mais tarde.");
+  if (limit === "unavailable") return jsonError(503, "unavailable", "Serviço indisponível no momento. Tente novamente em instantes.");
 
   const user = await getSessionUser(); // opcional: associa à cliente logada
   const result = await createSacTicket(input, user?.id ?? null);

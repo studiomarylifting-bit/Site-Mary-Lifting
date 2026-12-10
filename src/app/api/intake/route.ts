@@ -1,4 +1,4 @@
-import { allowRequest, RULES } from "@/lib/security/rate-limit";
+import { rateLimitStatus, RULES } from "@/lib/security/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { intakeSchema } from "@/lib/validation/schemas";
 import { assertSameOrigin, jsonError, jsonOk, parseJson } from "@/server/http";
@@ -11,9 +11,9 @@ export async function POST(request: Request) {
   const user = await getSessionUser();
   if (!user) return jsonError(401, "unauthenticated", "Entre na sua conta para enviar a ficha.");
 
-  if (!(await allowRequest(request.headers, RULES.intake, user.id))) {
-    return jsonError(429, "rate_limited", "Muitas tentativas. Aguarde alguns minutos.");
-  }
+  const limit = await rateLimitStatus(request.headers, RULES.intake, user.id);
+  if (limit === "limited") return jsonError(429, "rate_limited", "Muitas tentativas. Aguarde alguns minutos.");
+  if (limit === "unavailable") return jsonError(503, "unavailable", "Serviço indisponível no momento. Tente novamente em instantes.");
   const parsed = await parseJson(request, intakeSchema);
   if (!parsed.ok) return parsed.response;
 

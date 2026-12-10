@@ -43,25 +43,41 @@ export const RULES = {
   adminIntegration: { scope: "admin-integration", windowSeconds: 600, max: 6 },
 } satisfies Record<string, RateLimitRule>;
 
+export type RateLimitStatus = "ok" | "limited" | "unavailable";
+
 /**
- * true = permitido. FAIL-CLOSED: se o backend de limites falhar, bloqueia
- * (preferimos negar um formulário a abrir a porta para abuso).
+ * FAIL-CLOSED: se o backend de limites falhar, bloqueia (preferimos negar um formulário a abrir a porta
+ * para abuso). Mas distingue os dois casos, para a tela não dizer "muitas tentativas" quando na verdade
+ * falta SUPABASE_SERVICE_ROLE_KEY ou a função rate_limit_hit (migrations) no banco:
+ *  - "limited":     o visitante passou do limite;
+ *  - "unavailable": o mecanismo de limite não respondeu (configuração/banco), registrado no log do servidor.
  */
-export async function allowRequest(
+export async function rateLimitStatus(
   headers: Headers,
   rule: RateLimitRule,
   extraKey?: string,
-): Promise<boolean> {
+): Promise<RateLimitStatus> {
   const admin = createSupabaseAdminClient();
-  if (!admin) return false;
+  if (!admin) {
+    console.error("[rate-limit] indisponível: SUPABASE_SERVICE_ROLE_KEY/URL ausentes no ambiente");
+    return "unavailable";
+  }
   const id = hashIdentifier(extraKey ?? getClientIp(headers));
   const { data, error } = await admin.rpc("rate_limit_hit", {
     p_key: `${rule.scope}:${id}`,
     p_window_seconds: rule.windowSeconds,
     p_max: rule.max,
   });
-  if (error) return false;
+  if (error) {
+    console.error(`[rate-limit] rpc rate_limit_hit falhou: code=${error.code ?? "?"} msg=${error.message} (migrations aplicadas?)`);
+    return "unavailable";
+  }
   // Poda ocasional (~1%) das janelas antigas, sem esperar nem falhar a requisição.
   if (Math.random() < 0.01) void admin.rpc("purge_rate_limits").then(() => undefined, () => undefined);
-  return data === true;
+  return data === true ? "ok" : "limited";
+}
+
+/** true = permitido (fail-closed). */
+export async function allowRequest(headers: Headers, rule: RateLimitRule, extraKey?: string): Promise<boolean> {
+  return (await rateLimitStatus(headers, rule, extraKey)) === "ok";
 }
