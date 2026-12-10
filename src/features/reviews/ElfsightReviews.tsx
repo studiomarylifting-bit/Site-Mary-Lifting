@@ -83,9 +83,9 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
             </div>
           ))}
         </div>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-cream/40 backdrop-blur-sm" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-cream/60 backdrop-blur-sm" />
 
-        <div className="relative mx-4 my-8 flex max-w-2xl flex-col items-center rounded-media border border-line bg-ivory/80 px-6 py-9 text-center shadow-lift backdrop-blur-xl sm:px-10 md:py-12">
+        <div className="relative mx-4 my-10 flex max-w-2xl flex-col items-center px-2 text-center sm:px-6">
           <p className="chip">{t("reviews.gateBadge")}</p>
           <h2 id="reviews-gate-title" className="mt-5 text-3xl md:text-4xl">
             {failed ? t("reviews.gateFailedTitle") : t("reviews.gateTitle")}

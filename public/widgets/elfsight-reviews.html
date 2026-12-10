@@ -7,8 +7,12 @@
   <title>Avaliações do Google (conteúdo externo da Elfsight)</title>
   <style>
     html, body { margin: 0; padding: 0; background: transparent; }
-    /* Fonte sem serifa por padrão no que herdar dela; a fonte real do widget é escolhida no painel da Elfsight. */
-    #ml-root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    /* Fonte corporativa sem serifa (pilha do sistema: Segoe UI no Windows, San Francisco no Mac, Roboto no Android).
+       Só troca a família tipográfica do texto; não altera tamanhos, cores nem nenhum elemento da Elfsight.
+       Fontes externas ficam bloqueadas pela CSP deste documento, então sem isto o widget cairia numa serifa padrão. */
+    #ml-root, #ml-root *:not(svg):not(svg *) {
+      font-family: "Segoe UI", system-ui, -apple-system, "SF Pro Text", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    }
     #ml-root { margin: 0; padding: 0; }
   </style>
 </head>
