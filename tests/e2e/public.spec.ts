@@ -46,7 +46,7 @@ test.describe("avaliações do Google (widget sob demanda)", () => {
   test("mostra o aviso e o botão, sem inventar avaliações", async ({ page }) => {
     await page.goto("/avaliacoes");
     await expect(page.getByRole("heading", { name: "Avaliações do Google", exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: "Mostrar avaliações do Google" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Aceitar e visualizar avaliações" })).toBeVisible();
   });
 });
 

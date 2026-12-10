@@ -57,26 +57,37 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
     };
   }, [phase, attempt]);
 
+  // Casca visual comum: fundo e borda seguem os tokens do tema (claro: off-white; escuro: grafite).
+  const shell = "rounded-media border border-line bg-ivory";
+
   if (phase === "gate" || phase === "failed") {
     const failed = phase === "failed";
     return (
-      <section aria-labelledby="reviews-gate-title" className="rounded-media bg-ivory p-6 shadow-soft md:p-10">
-        <h2 id="reviews-gate-title" className="text-2xl">
-          {failed ? t("reviews.gateFailedTitle") : t("reviews.gateTitle")}
-        </h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-cocoa" role={failed ? "alert" : undefined}>
-          {failed ? t("reviews.gateFailedText") : t("reviews.gateText")}{" "}
+      <section aria-labelledby="reviews-gate-title" className={`${shell} px-6 py-10 sm:px-10 md:px-16 md:py-16`}>
+        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <p className="chip">{t("reviews.gateBadge")}</p>
+          <h2 id="reviews-gate-title" className="mt-6 text-3xl md:text-4xl">
+            {failed ? t("reviews.gateFailedTitle") : t("reviews.gateTitle")}
+          </h2>
+          <p className="mt-5 leading-relaxed text-cocoa" role={failed ? "alert" : undefined}>
+            {failed ? t("reviews.gateFailedText") : t("reviews.gateText")}{" "}
+            {!failed && (
+              <Link href="/privacidade#cookies" className="underline underline-offset-4 hover:text-rose-deep">
+                {t("reviews.gatePolicy")}
+              </Link>
+            )}
+          </p>
+          <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <button type="button" onClick={start} className={buttonClass("primary")}>
+              {failed ? t("reviews.gateRetry") : t("reviews.gateShow")}
+            </button>
+            <LinkButton href={mapsUrl} external variant="outline" arrow>{t("reviews.gateMaps")}</LinkButton>
+          </div>
           {!failed && (
-            <Link href="/privacidade#cookies" className="underline underline-offset-4 hover:text-rose-deep">
-              {t("reviews.gatePolicy")}
-            </Link>
+            <div className="mt-5">
+              <LinkButton href="/" variant="text">{t("reviews.gateContinue")}</LinkButton>
+            </div>
           )}
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button type="button" onClick={start} className={buttonClass("primary")}>
-            {failed ? t("reviews.gateRetry") : t("reviews.gateShow")}
-          </button>
-          <LinkButton href={mapsUrl} external variant="outline" arrow>{t("reviews.gateMaps")}</LinkButton>
         </div>
       </section>
     );
@@ -84,7 +95,7 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
 
   return (
     <section aria-label={t("reviews.title")} className="space-y-4">
-      <div className="overflow-hidden rounded-media bg-ivory shadow-soft">
+      <div className={`${shell} overflow-hidden p-2 sm:p-3 md:p-4`}>
         <iframe
           key={attempt}
           ref={frameRef}
@@ -96,12 +107,14 @@ export function ElfsightReviews({ mapsUrl }: { mapsUrl: string }) {
           style={{ height }}
         />
       </div>
-      <p aria-live="polite" className="text-xs text-cocoa/85">
-        {phase === "loading" ? t("reviews.gateLoading") : t("reviews.gateLoaded")}
-      </p>
-      <button type="button" onClick={() => setPhase("gate")} className={buttonClass("outline")}>
-        {t("reviews.gateHide")}
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p aria-live="polite" className="text-xs text-taupe">
+          {phase === "loading" ? t("reviews.gateLoading") : t("reviews.gateLoaded")}
+        </p>
+        <button type="button" onClick={() => setPhase("gate")} className={buttonClass("outline", "min-h-11 px-5 py-2.5")}>
+          {t("reviews.gateHide")}
+        </button>
+      </div>
     </section>
   );
 }

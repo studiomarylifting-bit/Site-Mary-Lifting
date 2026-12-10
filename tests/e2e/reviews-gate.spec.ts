@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 // O que depende do widget real (domínios, cookies, localStorage, links) está em docs/INTEGRATIONS.md.
 const ELFSIGHT = /(^|\.)elfsight(cdn)?\.com$/;
 const PLATFORM = "https://elfsightcdn.com/platform.js";
-const SHOW = "Mostrar avaliações do Google";
+const SHOW = "Aceitar e visualizar avaliações";
 
 const stubWidget = (page: Page, heightPx = 333) =>
   page.route(PLATFORM, (route) =>
@@ -29,6 +29,7 @@ test.describe("avaliações: carregamento só após o clique", () => {
     await expect(page.getByRole("button", { name: SHOW })).toBeVisible();
     await expect(page.getByText(/Elfsight/).first()).toBeVisible(); // o aviso nomeia o fornecedor
     await expect(page.getByRole("link", { name: "Ver o Studio no Google Maps" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Continuar sem carregar" })).toBeVisible();
     await page.waitForTimeout(600);
     expect(hits).toEqual([]);
     await expect(page.locator("iframe")).toHaveCount(0);
