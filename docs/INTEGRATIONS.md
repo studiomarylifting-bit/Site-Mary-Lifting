@@ -30,6 +30,8 @@
 - Teste: defina as variáveis no `.env.local`, rode `npm run dev` e abra `/avaliacoes`; confira em `/admin/integracoes` que o cartão do Google está "Configurado".
 - Atribuição: nome e foto do autor com link para o perfil, link "ver no Google" por avaliação e botão para a empresa no Google Maps. Texto exibido exatamente como a API devolve. Foto do autor vem de `*.googleusercontent.com` (liberado na CSP).
 
+> **Atualização (09/12/2026):** `/avaliacoes` voltou a usar a Google Places API (`GoogleReviews`, servidor). O widget abaixo continua no repositório, mas não é usado na página.
+
 ## Avaliações do Google em /avaliacoes: widget da Elfsight, sob demanda e isolado
 Decisão: a página mostra um aviso e o botão **“Mostrar avaliações do Google”**. Nada da Elfsight é carregado antes do clique, e a escolha **não é memorizada** (sair da página ou “Ocultar avaliações” destrói o iframe; cada visita pede novo clique).
 - **Isolamento:** o widget roda em `/widgets/elfsight-reviews.html` dentro de `<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox">`, **sem `allow-same-origin`**. Em origem opaca, o script de terceiros não lê cookies, DOM nem rotas do site (cookies de sessão do Supabase incluídos). `allow-popups` + `allow-popups-to-escape-sandbox` existem só para os links do widget (perfil do autor, “ver no Google”) abrirem em nova aba; não adicione outras permissões sem necessidade.
