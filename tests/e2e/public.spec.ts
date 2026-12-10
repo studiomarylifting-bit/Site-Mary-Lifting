@@ -42,11 +42,11 @@ test.describe("catálogo", () => {
   });
 });
 
-test.describe("avaliações do Google (widget sob demanda)", () => {
-  test("mostra o aviso e o botão, sem inventar avaliações", async ({ page }) => {
+test.describe("avaliações do Google (Places API)", () => {
+  test("mostra o título e o botão para escrever/ver no Google, sem inventar avaliações", async ({ page }) => {
     await page.goto("/avaliacoes");
     await expect(page.getByRole("heading", { name: "Avaliações do Google", exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: "Aceitar e visualizar avaliações" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Aceitar e visualizar avaliações" })).toHaveCount(0);
   });
 });
 

@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Estes testes NÃO falam com a Elfsight: o pedido ao script é interceptado e respondido por um script de teste.
 // O que depende do widget real (domínios, cookies, localStorage, links) está em docs/INTEGRATIONS.md.
+// Pausado: /avaliacoes voltou à Google Places API. Reative removendo a linha abaixo se o widget voltar à página.
+test.skip(true, "widget da Elfsight não é usado em /avaliacoes");
+
 const ELFSIGHT = /(^|\.)elfsight(cdn)?\.com$/;
 const PLATFORM = "https://elfsightcdn.com/platform.js";
 const SHOW = "Aceitar e visualizar avaliações";
