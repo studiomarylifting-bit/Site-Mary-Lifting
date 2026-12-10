@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSiteUrl } from "@/lib/env";
-import { allowRequest } from "@/lib/security/rate-limit";
+import { rateLimitStatus, type RateLimitStatus } from "@/lib/security/rate-limit";
 import {
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -55,8 +55,27 @@ function logAuthError(where: string, e: AuthErrorLike) {
 
 const AUTH_RULE = { scope: "auth", windowSeconds: 600, max: 20 };
 
-async function authAllowed(): Promise<boolean> {
-  return allowRequest(await headers(), AUTH_RULE);
+async function authLimit(): Promise<RateLimitStatus> {
+  return rateLimitStatus(await headers(), AUTH_RULE);
+}
+
+/** Mensagem para quando o limite barra a requisição (ou o mecanismo de limite está fora do ar). */
+async function limitMessage(status: RateLimitStatus, unavailable: string): Promise<string> {
+  return status === "limited" ? tr("Muitas tentativas. Aguarde alguns minutos.") : tr(unavailable);
+}
+
+/**
+ * Endereço público do site para os links dos e-mails (confirmação e recuperação de senha).
+ * Usa NEXT_PUBLIC_SITE_URL; se não estiver definido em produção, deduz pelo host da requisição
+ * (o Supabase só aceita destinos que estejam em Authentication > URL Configuration > Redirect URLs).
+ */
+async function siteOrigin(): Promise<string> {
+  if (process.env.NEXT_PUBLIC_SITE_URL?.trim()) return getSiteUrl();
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host || !/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return getSiteUrl();
+  const proto = h.get("x-forwarded-proto") === "http" || /^localhost|^127\./.test(host) ? "http" : "https";
+  return `${proto}://${host}`;
 }
 
 export async function signInAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -65,7 +84,8 @@ export async function signInAction(_prev: FormState, formData: FormData): Promis
     password: formData.get("password"),
   });
   if (!parsed.success) return { fields: fieldErrors(parsed.error.issues, await getLocale()) };
-  if (!(await authAllowed())) return { message: await tr("Muitas tentativas. Aguarde alguns minutos.") };
+  const limit = await authLimit();
+  if (limit !== "ok") return { message: await limitMessage(limit, "Autenticação indisponível no momento.") };
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { message: await tr("Autenticação indisponível no momento.") };
@@ -94,7 +114,9 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
     acceptTerms: formData.get("acceptTerms") === "on",
   });
   if (!parsed.success) return { fields: fieldErrors(parsed.error.issues, await getLocale()) };
-  if (!(await authAllowed())) return { message: await tr("Muitas tentativas. Aguarde alguns minutos.") };
+  const limit = await authLimit();
+  if (limit !== "ok") return { message: await limitMessage(limit, "Cadastro indisponível no momento.") };
+  
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { message: await tr("Cadastro indisponível no momento.") };
@@ -105,7 +127,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
     options: {
       // Apenas dados de perfil. Papéis NUNCA são definidos aqui.
       data: { full_name: parsed.data.fullName, phone: parsed.data.phone },
-      emailRedirectTo: `${getSiteUrl()}/auth/callback?next=/conta`,
+      emailRedirectTo: `${await siteOrigin()}/auth/callback?next=/conta`,
     },
   });
   if (error) {
@@ -143,13 +165,17 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
 export async function forgotPasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = forgotPasswordSchema.safeParse({ email: formData.get("email") });
   if (!parsed.success) return { fields: fieldErrors(parsed.error.issues, await getLocale()) };
-  if (!(await authAllowed())) return { message: await tr("Muitas tentativas. Aguarde alguns minutos.") };
+  const limit = await authLimit();
+  if (limit !== "ok") return { message: await limitMessage(limit, "Serviço indisponível no momento.") };
+  
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { message: await tr("Serviço indisponível no momento.") };
-  await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${getSiteUrl()}/auth/callback?next=/redefinir-senha`,
+  const { error: resetError } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    redirectTo: `${await siteOrigin()}/auth/callback?next=/redefinir-senha`,
   });
+  // A resposta ao visitante é sempre a mesma; o motivo real (SMTP, limite de e-mails, URL fora da lista) fica no log.
+  if (resetError) logAuthError("resetPassword", resetError);
   // Resposta idêntica exista ou não a conta (evita enumeração de usuários).
   return { ok: true, message: await tr("Se houver uma conta com esse e-mail, enviaremos as instruções.") };
 }
