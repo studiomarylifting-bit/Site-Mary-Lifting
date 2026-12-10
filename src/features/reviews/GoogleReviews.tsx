@@ -68,7 +68,17 @@ export async function GoogleReviews() {
     return (
       <div className="space-y-6">
         <p className="text-cocoa">{t("reviews.empty")}</p>
+        {result.rating !== undefined && (
+          <div className="flex items-center gap-4">
+            <p className="font-display text-5xl text-espresso">{result.rating.toLocaleString(localeMeta[t.locale].intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</p>
+            <div>
+              <Stars value={result.rating} size={20} />
+              {result.ratingCount !== undefined && <p className="mt-1 text-sm text-cocoa">{t("reviews.count", { n: result.ratingCount })}</p>}
+            </div>
+          </div>
+        )}
         <div className="flex flex-wrap gap-4">
+          {result.mapsUrl && <LinkButton external href={result.mapsUrl} variant="outline" arrow>{t("reviews.seeAll")}</LinkButton>}
           <LinkButton external href={result.writeReviewUrl}><PenLine size={16} aria-hidden /> {t("reviews.writeLong")}</LinkButton>
         </div>
       </div>

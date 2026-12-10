@@ -27,7 +27,7 @@ export interface GoogleReview {
 export type GoogleReviewsResult =
   | { status: "not_configured" }
   | { status: "error"; reason: "rate_limited" | "unauthorized" | "not_found" | "upstream" | "network" }
-  | { status: "empty"; mapsUrl?: string; writeReviewUrl: string }
+  | { status: "empty"; rating?: number; ratingCount?: number; mapsUrl?: string; writeReviewUrl: string }
   | {
       status: "ok";
       rating?: number;
@@ -81,7 +81,15 @@ export function mapPlacesResponse(data: PlacesApiResponse, placeId: string): Goo
     .filter((r) => r.rating >= 1 && r.rating <= 5);
 
   if (reviews.length === 0) {
-    return { status: "empty", mapsUrl: data.googleMapsUri ?? mapsPlaceUrl(placeId), writeReviewUrl: writeReviewUrl(placeId) };
+    // A API respondeu 200 mas sem avaliações utilizáveis: deixa rastro (sem chave) para diagnóstico.
+    console.warn(`[places] resposta sem avaliações: rating=${data.rating ?? "-"} total=${data.userRatingCount ?? "-"} reviews=${data.reviews?.length ?? 0}`);
+    return {
+      status: "empty",
+      rating: data.rating,
+      ratingCount: data.userRatingCount,
+      mapsUrl: data.googleMapsUri ?? mapsPlaceUrl(placeId),
+      writeReviewUrl: writeReviewUrl(placeId),
+    };
   }
   return {
     status: "ok",
