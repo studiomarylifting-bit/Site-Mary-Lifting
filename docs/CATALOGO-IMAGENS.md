@@ -115,7 +115,7 @@ Se você já enviou várias fotos, não precisa preencher uma por uma. A ferrame
 - Os testes (`npm run test:db`) cobrem esses bloqueios (ver [TESTING.md](TESTING.md)).
 
 ## 6. Como o painel gerenciará imagens no futuro
-A base já está pronta, sem reconstruir o catálogo: o bucket, as políticas de envio/troca/remoção só para admin, o grant que permite à administradora atualizar apenas `image_path`, as constantes de validação (`MAX_IMAGE_BYTES`, `ALLOWED_IMAGE_MIME`, `IMAGE_FOLDERS` e `isValidImagePath` em `src/features/catalog/storage.ts`) e a revalidação automática. Falta apenas a tela: escolher arquivo com preview, validar formato/tamanho no navegador, enviar ao Storage (`supabase.storage.from("site-media").upload`), gravar o `image_path` e remover o arquivo antigo.
+A base já está pronta, sem reconstruir o catálogo: o bucket, as políticas de envio/troca/remoção só para admin, o grant que permite à administradora atualizar apenas `image_path`, as constantes de validação (`MAX_IMAGE_BYTES`, `ALLOWED_IMAGE_MIME` e `isValidImagePath` em `src/features/catalog/storage.ts`) e a revalidação automática. Falta apenas a tela: escolher arquivo com preview, validar formato/tamanho no navegador, enviar ao Storage (`supabase.storage.from("site-media").upload`), gravar o `image_path` e remover o arquivo antigo.
 
 ## 7. As fotos não aparecem no site? Diagnóstico
 

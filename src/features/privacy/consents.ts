@@ -69,6 +69,3 @@ export const sacConsent: ConsentDefinition = {
 export function getConsentDefinition(kind: ConsentKind): ConsentDefinition | undefined {
   return [...intakeConsents, signupConsent, sacConsent].find((c) => c.kind === kind);
 }
-
-export const INTAKE_INSTRUCTIONS =
-  "Responda com suas próprias palavras. Preencha todos os campos. Quando não se aplicar ou não souber, você pode escrever “não”, “não sei” ou “prefiro conversar na avaliação”. A ficha será revisada e não substitui a avaliação do atendimento.";

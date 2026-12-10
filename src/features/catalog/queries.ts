@@ -2,8 +2,6 @@ import type { Catalog } from "./catalog-core";
 import {
   findCategory,
   findService,
-  findServiceBySlug,
-  missingOptions,
   relatedOf,
   servicesOfCategory,
   sortedCategories,
@@ -38,12 +36,6 @@ export async function getServicesByCategory(slug: CategorySlug): Promise<Service
 export async function getService(categorySlug: string, slug: string): Promise<Service | undefined> {
   return findService(await getCatalog(), categorySlug, slug);
 }
-export async function getServiceBySlug(slug: string): Promise<Service | undefined> {
-  return findServiceBySlug(await getCatalog(), slug);
-}
 export async function getRelatedServices(service: Service): Promise<Service[]> {
   return relatedOf(await getCatalog(), service);
-}
-export async function getMissingOptionCount(slug: CategorySlug): Promise<number> {
-  return missingOptions(await getCatalog(), slug);
 }
