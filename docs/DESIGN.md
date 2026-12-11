@@ -1,6 +1,6 @@
 # Design system
 
-Direção: boutique de beleza editorial. Fundo creme, títulos em Instrument Serif e texto em Manrope, sombras suaves e cantos arredondados com função.
+Direção: boutique de beleza premium e minimalista. Títulos em Plus Jakarta Sans, texto em Manrope, efeitos em CSS (aurora, vidro, spotlight, marquee, dock no celular). Claro: creme e rosé. Escuro: noir azulado (#0c0c10) com dourado champanhe (#d4b48a), sem marrom.
 
 ## Tokens (`src/app/globals.css`, bloco `@theme`)
 

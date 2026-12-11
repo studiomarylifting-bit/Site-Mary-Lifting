@@ -13,7 +13,7 @@ function apply(choice: ThemeChoice) {
   if (choice === "system") root.removeAttribute("data-theme");
   else root.setAttribute("data-theme", choice);
   const dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#1c1413" : "#f8f1ef");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0c0c10" : "#f8f1ef");
 }
 
 function readStored(): ThemeChoice {

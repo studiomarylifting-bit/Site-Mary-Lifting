@@ -14,7 +14,7 @@ const initial: ImageFormState = {};
 // A prévia usa as cores reais de cada tema (não os tokens), para o admin ver como a imagem fica.
 const SURFACE: Record<string, string> = {
   light: "bg-[#f8f1ef]",
-  dark: "bg-[#1c1413]",
+  dark: "bg-[#0c0c10]",
   photo: "bg-nude",
 };
 

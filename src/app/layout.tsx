@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ScrollEffects } from "@/components/layout/ScrollEffects";
 import { SiteHeader, type Viewer } from "@/components/layout/SiteHeader";
+import { MobileDock } from "@/components/layout/MobileDock";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getSiteUrl } from "@/lib/env";
 import { I18nProvider } from "@/i18n/client";
@@ -15,16 +16,13 @@ import { studio } from "@/lib/studio";
 import "./globals.css";
 
 // Fontes do site, hospedadas por nós (pacotes @fontsource, subconjunto latino: cobre pt/es/it).
-// Luxury Beauty: Instrument Serif (títulos e destaques) + Manrope (interface e textos).
+// Premium sem serifa: Plus Jakarta Sans (títulos e destaques) + Manrope (interface e textos).
 // Não baixam nada do Google no build nem no navegador do visitante.
 const display = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-instrument",
+  src: [{ path: "../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
+  variable: "--font-jakarta",
   display: "swap",
-  fallback: ["Georgia", "serif"],
+  fallback: ["system-ui", "sans-serif"],
 });
 const sans = localFont({
   src: [{ path: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
@@ -57,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f8f1ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1413" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c10" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -80,6 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="conteudo" className="flex-1">{children}</main>
           <SiteFooter />
           <ScrollEffects />
+          <MobileDock viewer={viewer} />
         </I18nProvider>
       </body>
     </html>

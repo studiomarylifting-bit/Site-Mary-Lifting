@@ -5,9 +5,9 @@ type Variant = "primary" | "outline" | "light" | "soft" | "text";
 
 /** Botões em pill: a forma é o sinal de "ação"; campos e cards usam raios menores. */
 const base =
-  "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full text-sm font-medium tracking-[0.04em] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:active:scale-100";
+  "group inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full text-sm font-medium tracking-[0.04em] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:active:scale-100";
 const variants: Record<Variant, string> = {
-  primary: "sweep bg-espresso px-7 py-3.5 text-ivory shadow-soft hover:shadow-glow",
+  primary: "sweep btn-shine bg-espresso px-7 py-3.5 text-ivory shadow-soft hover:shadow-glow",
   outline: "sweep sweep-nude border border-cocoa/35 px-7 py-3.5 text-espresso hover:border-espresso hover:text-ink",
   light: "sweep sweep-nude bg-ivory px-7 py-3.5 text-espresso",
   soft: "sweep sweep-sand bg-nude/70 px-7 py-3.5 text-espresso",
