@@ -81,5 +81,4 @@ export function localizeCatalog(catalog: Catalog, locale: Locale): Catalog {
   };
 }
 
-export const catalogTranslationSlugs = { services: Object.keys(services), categories: Object.keys(categories) };
 export const catalogOriginalPt = { services, categories };

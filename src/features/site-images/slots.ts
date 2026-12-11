@@ -31,7 +31,6 @@ export const SITE_IMAGE_SLOTS = [
 ] as const satisfies readonly SiteImageSlot[];
 
 export type SiteImageKey = (typeof SITE_IMAGE_SLOTS)[number]["key"];
-export const SLOT_KEYS = SITE_IMAGE_SLOTS.map((s) => s.key) as SiteImageKey[];
 
 export function getSlot(key: unknown): SiteImageSlot | undefined {
   return SITE_IMAGE_SLOTS.find((s) => s.key === key);

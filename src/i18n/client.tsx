@@ -32,4 +32,3 @@ export function useI18n(): Ctx {
   return ctx;
 }
 export const useT = () => useI18n().t;
-export const useLocale = () => useI18n().locale;

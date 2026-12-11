@@ -31,6 +31,5 @@ Burgundy `#75464D` (`rose-deep`), Espresso `#302321`. Tema escuro derivado, com 
 
 Tokens novos: `--ease-out-expo`, `--duration-*`, `--space-section`, `--shadow-glow`.
 Movimento (todos respeitam `prefers-reduced-motion`): `.page-in` (transição de página, `app/template.tsx`),
-`.stagger`, `.rule-grow`, `.zoom-media`, `.pulse-dot`, `.modal-panel`/`.modal-scrim`, `.check-draw`,
-`.link-underline`, `.chip`, `.aura`. Fotos: containers com proporção e tratamento prontos; sem imagens fictícias.
+`.rule-grow`, `.zoom-media`, `.chip`, `.aura`. Fotos: containers com proporção e tratamento prontos; sem imagens fictícias.
 Apenas a camada visual foi alterada: actions, handlers, auth, consultas e regras ficam como estavam.

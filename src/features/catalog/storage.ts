@@ -7,7 +7,6 @@
  * Este módulo é puro (sem env, sem rede) para ser testável e usável em qualquer lado.
  */
 export const CATALOG_BUCKET = "site-media";
-export const IMAGE_FOLDERS = ["servicos", "categorias", "studio", "home", "brand"] as const;
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const ALLOWED_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
 
