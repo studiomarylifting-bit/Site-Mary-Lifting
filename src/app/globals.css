@@ -382,7 +382,7 @@
 /* ---------- Luxury Beauty: acabamentos ---------- */
 /* Entrada de página: cada rota abre com um fade curto (ver src/app/template.tsx). */
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.page-in { animation: page-in 0.55s var(--ease-out-expo) both; }
+.page-in { animation: page-in 0.25s var(--ease-out-expo) both; }
 
 /* Fio dourado-rosé que "desenha" sob títulos e indicadores. */
 @keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -484,3 +484,13 @@ h1 em, h2 em, h3 em { font-style: normal; }
 
 /* Cantos "premium" em imagens: moldura de 1px e zoom suave. */
 .frame { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-line) 85%, transparent); }
+
+/* Desempenho no celular: sem camadas borradas animadas, sem mistura de ruído e sem névoa fixa (o dock já cobre o pé da tela). */
+@media (max-width: 1023px) {
+  .aurora > span { filter: blur(48px); animation: none; will-change: auto; }
+  .grain::after { display: none; }
+}
+@media (max-width: 1279px) { body[data-dock] .bottom-blur { display: none; } }
+.skeleton { background: linear-gradient(100deg, var(--color-nude) 30%, var(--color-blush) 50%, var(--color-nude) 70%); background-size: 200% 100%; animation: skeleton 1.4s linear infinite; border-radius: 1rem; }
+@keyframes skeleton { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
