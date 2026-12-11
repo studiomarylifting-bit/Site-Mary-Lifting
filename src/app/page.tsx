@@ -6,6 +6,8 @@ import { getCatalog } from "@/features/catalog/queries";
 import { LinkButton } from "@/components/ui/Button";
 import { Container, Eyebrow } from "@/components/shared/PageHero";
 import { MediaSlot } from "@/components/shared/MediaSlot";
+import { Marquee } from "@/components/shared/Marquee";
+import { Words } from "@/components/shared/Words";
 import { Faq } from "@/features/faq/Faq";
 import { buildFaqItems, buildFaqJsonLd, serializeJsonLd } from "@/features/faq/data";
 import { studio } from "@/lib/studio";
@@ -46,36 +48,42 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO — composição editorial: texto à esquerda, arco e círculo de imagem à direita */}
-      <section className="aura relative overflow-x-clip">
-        <Container className="grid items-center gap-14 pb-16 pt-10 md:pb-28 md:pt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <p className="rise inline-flex rounded-full bg-blush px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-rose-deep">
+      {/* HERO — aurora animada, título palavra a palavra, atalhos em carrossel no celular */}
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden className="aurora grain"><span /><span /><span /></div>
+        <Container className="grid grid-cols-1 items-center gap-12 pb-14 pt-8 md:pb-28 md:pt-16 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="rise chip">
+              <span aria-hidden className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-rose" />
+              </span>
               {t("brand.line")}
             </p>
-            <h1 className="rise rise-2 mt-8 text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
-              {t("home.hero.title1")} <em className="font-normal text-rose-deep">{t("home.hero.titleEm")}</em>
+            <h1 className="mt-7 text-6xl sm:text-7xl lg:text-8xl">
+              <Words text={t("home.hero.title1")} />{" "}
+              <em><Words text={t("home.hero.titleEm")} className="words-gradient" /></em>
             </h1>
-            <p className="rise rise-3 mt-8 max-w-xl font-display text-xl leading-snug text-cocoa md:text-2xl">
+            <p className="rise rise-3 mt-7 max-w-xl text-lg font-medium leading-snug text-espresso md:text-xl">
               {t("brand.sub")}
             </p>
-            <p className="rise rise-3 mt-4 max-w-lg text-lg text-cocoa/90">
+            <p className="rise rise-3 mt-3 max-w-lg text-base text-cocoa md:text-lg">
               {t("home.hero.lead")}
             </p>
-            <div className="rise rise-3 mt-10 flex flex-wrap gap-3 sm:gap-4">
-              <LinkButton href="/catalogo" arrow>{t("home.hero.ctaCatalog")}</LinkButton>
-              <LinkButton href="/sac" variant="outline">{t("home.hero.ctaTalk")}</LinkButton>
+            <div className="rise rise-3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              <LinkButton href="/catalogo" arrow className="w-full sm:w-auto">{t("home.hero.ctaCatalog")}</LinkButton>
+              <LinkButton href="/sac" variant="outline" className="w-full sm:w-auto">{t("home.hero.ctaTalk")}</LinkButton>
             </div>
 
-            <nav aria-label={t("home.hero.shortcuts")} className="rise rise-3 mt-12">
-              <ul className="flex flex-wrap gap-2">
+            <nav aria-label={t("home.hero.shortcuts")} className="rise rise-3 mt-10">
+              <ul className="snap-row -mx-5 px-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
                 {categories.map((c) => (
                   <li key={c.slug}>
                     <Link
                       href={`/catalogo/${c.slug}`}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ivory px-4 text-sm text-espresso shadow-soft sweep sweep-nude"
+                      className="glass inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm text-espresso shadow-soft sweep sweep-nude"
                     >
-                      <span className="font-display text-base text-rose-deep">{c.index}</span>
+                      <span className="font-display text-base font-semibold text-rose-deep">{c.index}</span>
                       {c.title}
                     </Link>
                   </li>
@@ -85,25 +93,30 @@ export default async function HomePage() {
           </div>
 
           <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-            <div aria-hidden className="absolute -right-10 top-10 h-64 w-64 rounded-full bg-blush md:h-80 md:w-80" />
-           <MediaSlot
+            <div aria-hidden data-parallax="0.08" className="absolute -right-6 top-6 h-56 w-56 rounded-full bg-rose/25 blur-2xl md:-right-10 md:h-80 md:w-80" />
+            <MediaSlot
               src={images.heroPhoto}
               alt={t("home.hero.photoAlt")}
               caption={t("home.hero.photoCaption")}
               ratio="3/4"
               shape="arch"
               priority
-              className="relative lg:ml-auto lg:max-w-md"
+              className="frame relative lg:ml-auto lg:max-w-md"
             />
-             <div className="absolute -bottom-8 -left-2 w-32 rounded-full ring-8 ring-cream md:w-44 lg:-left-10">
+            <div data-parallax="-0.05" className="absolute -bottom-8 -left-2 w-28 rounded-full ring-8 ring-cream md:w-44 lg:-left-10">
               <MediaSlot src={images.heroDetail} alt={t("home.hero.detailAlt")} caption={t("home.hero.detailCaption")} ratio="1/1" shape="circle" />
             </div>
-            <p className="absolute -right-1 bottom-10 flex items-center gap-2 rounded-full bg-ivory px-4 py-2.5 text-sm text-espresso shadow-lift md:right-2 lg:-right-2">
+            <p className="glass absolute -right-1 bottom-10 flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-espresso shadow-lift md:right-2 lg:-right-2">
               <MapPin size={16} className="text-rose-deep" aria-hidden />
               {studio.address.city} · {studio.address.state}
             </p>
           </div>
         </Container>
+      </section>
+
+      {/* FAIXA — categorias reais do catálogo, em movimento */}
+      <section aria-label={t("home.hero.shortcuts")} className="border-y border-line/60 bg-ivory/40 py-5 md:py-7">
+        <Marquee items={categories.map((c) => c.title)} label={t("home.hero.shortcuts")} />
       </section>
 
       {/* CUIDADOS — grade editorial (bento), cada categoria é um link inteiro */}
@@ -112,7 +125,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>{t("home.care.eyebrow")}</Eyebrow>
-              <h2 id="cuidados" className="mt-4 max-w-3xl text-4xl md:text-5xl">
+              <h2 id="cuidados" className="mt-4 max-w-3xl text-4xl md:text-6xl">
                 {t("home.care.title")}
               </h2>
             </div>
@@ -126,10 +139,10 @@ export default async function HomePage() {
                 <li key={c.slug} className={tile.span}>
                   <Link
                     href={`/catalogo/${c.slug}`}
-                    className={`group relative flex h-full min-h-[17rem] flex-col justify-between overflow-hidden rounded-media p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-[21rem] md:p-9 ${tile.tone}`}
+                    className={`group spot frame relative flex h-full min-h-[15rem] flex-col justify-between overflow-hidden rounded-media p-6 transition duration-500 hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-[21rem] md:p-9 ${tile.tone}`}
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <span className="font-display text-6xl leading-none opacity-90 md:text-7xl">{c.index}</span>
+                      <span className="font-display text-6xl font-semibold leading-none tracking-tighter opacity-90 md:text-7xl">{c.index}</span>
                       <span className={`grid h-12 w-12 place-items-center rounded-full transition duration-300 group-hover:rotate-45 motion-reduce:transition-none ${tile.dot}`}>
                         <ArrowUpRight size={20} aria-hidden />
                       </span>
@@ -155,7 +168,7 @@ export default async function HomePage() {
 
       {/* O STUDIO + LOCALIZAÇÃO */}
       <section aria-labelledby="studio" className="mx-3 rounded-panel bg-ivory py-16 shadow-soft md:mx-6 md:py-24">
-        <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <Eyebrow>{t("home.studio.eyebrow")}</Eyebrow>
             <h2 id="studio" className="mt-4 text-4xl md:text-5xl">{t("home.studio.title")}</h2>
@@ -257,7 +270,7 @@ export default async function HomePage() {
                   <ArrowRight size={18} className="shrink-0 text-taupe transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
                 </>
               );
-              const cls = "group flex min-h-[4.5rem] items-center gap-4 rounded-card bg-ivory px-5 py-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+              const cls = "group spot frame flex min-h-[4.5rem] items-center gap-4 rounded-card bg-ivory px-5 py-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0";
               return (
                 <li key={a.key}>
                   {"external" in a && a.external ? (
@@ -273,14 +286,15 @@ export default async function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="on-dark mx-3 mt-16 rounded-panel bg-espresso py-20 text-center md:mx-6 md:mt-24 md:py-28">
+      <section className="on-dark relative isolate mx-3 mt-16 overflow-hidden rounded-panel bg-espresso py-20 text-center md:mx-6 md:mt-24 md:py-28">
+        <div aria-hidden className="aurora grain"><span /><span /><span /></div>
         <Container>
           <h2 className="mx-auto max-w-2xl text-4xl text-ivory md:text-6xl">{t("home.cta.title")}</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-nude">
             {t("home.cta.text")}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
-            <LinkButton href="/sac" variant="light" arrow>{t("home.cta.main")}</LinkButton>
+            <LinkButton href="/sac" variant="light" arrow className="w-full sm:w-auto">{t("home.cta.main")}</LinkButton>
             <LinkButton href={studio.instagram.url} variant="outline" external className="border-nude/50 text-nude hover:border-nude hover:text-ink [--sweep:var(--color-nude)]">
               {t("home.cta.insta")}
             </LinkButton>

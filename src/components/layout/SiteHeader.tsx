@@ -87,12 +87,12 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
     // O desfoque fica numa camada irmã (não no <header>): backdrop-filter cria um bloco de
     // contenção e prenderia o menu "fixed" dentro da altura do cabeçalho.
     <header className={`sticky top-0 z-50 transition-shadow duration-300 ${scrolled || open ? "shadow-soft" : ""}`}>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-cream/90 backdrop-blur-md" />
+      <div aria-hidden className="absolute inset-0 -z-10 border-b border-line/60 bg-cream/80 backdrop-blur-xl backdrop-saturate-150" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-5 md:h-20 md:px-10">
         <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-md leading-none sm:gap-3" aria-label={t("brand.homeAria")}>
           <BrandMark brand={brand} />
           <span className="min-w-0">
-            <span className="block truncate font-display text-xl tracking-normal text-espresso md:text-2xl">{t("brand.name")}</span>
+            <span className="block truncate font-display text-xl font-semibold tracking-tight text-espresso md:text-2xl">{t("brand.name")}</span>
             <span className="block truncate pt-1 text-xs font-medium uppercase tracking-[0.16em] text-rose-deep sm:tracking-[0.2em]">
               {t("brand.tagline")}
             </span>
@@ -160,12 +160,13 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
           className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto overscroll-contain bg-cream px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-4 md:top-20 md:px-10 xl:hidden"
         >
           <nav aria-label={t("nav.mobile")} className="mx-auto flex max-w-xl flex-col">
-            {nav.map((item) => (
+            {nav.map((item, i) => (
               <Link
                 key={item.href}
                 href={item.href}
+                style={{ ["--i" as string]: i }}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="flex min-h-14 items-center rounded-card px-3 font-display text-2xl text-espresso sweep sweep-soft aria-[current=page]:text-rose-deep"
+                className="menu-item flex min-h-16 items-center justify-between rounded-card border-b border-line/50 px-3 font-display text-3xl font-semibold tracking-tight text-espresso sweep sweep-soft aria-[current=page]:text-rose-deep"
               >
                 {t(`nav.${item.key}`)}
               </Link>

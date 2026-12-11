@@ -30,7 +30,7 @@ export const common = ns(
       admin: "Painel",
       signIn: "Entrar",
       signUp: "Criar conta",
-      openMenu: "Abrir menu",
+      openMenu: "Abrir menu", home: "Início", more: "Menu",
       closeMenu: "Fechar menu",
     },
     footer: {
@@ -85,7 +85,7 @@ export const common = ns(
         admin: "Dashboard",
         signIn: "Sign in",
         signUp: "Create account",
-        openMenu: "Open menu",
+        openMenu: "Open menu", home: "Home", more: "Menu",
         closeMenu: "Close menu",
       },
       footer: {
@@ -139,7 +139,7 @@ export const common = ns(
         admin: "Panel",
         signIn: "Entrar",
         signUp: "Crear cuenta",
-        openMenu: "Abrir menú",
+        openMenu: "Abrir menú", home: "Inicio", more: "Menú",
         closeMenu: "Cerrar menú",
       },
       footer: {
@@ -193,7 +193,7 @@ export const common = ns(
         admin: "Pannello",
         signIn: "Accedi",
         signUp: "Crea account",
-        openMenu: "Apri il menu",
+        openMenu: "Apri il menu", home: "Home", more: "Menu",
         closeMenu: "Chiudi il menu",
       },
       footer: {

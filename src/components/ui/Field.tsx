@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 
 const control =
-  "w-full rounded-field border border-stroke bg-ivory px-4 py-3.5 text-base text-ink placeholder:text-taupe transition duration-200 hover:border-taupe focus:border-rose-deep focus:outline-none focus:ring-4 focus:ring-rose/25 focus-visible:outline-none aria-[invalid=true]:border-rose-deep aria-[invalid=true]:bg-rose/5";
+  "min-h-[3.25rem] w-full rounded-field border border-stroke bg-ivory px-4 py-3.5 text-base shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] text-ink placeholder:text-taupe transition duration-200 hover:border-taupe focus:border-rose-deep focus:outline-none focus:ring-4 focus:ring-rose/25 focus-visible:outline-none aria-[invalid=true]:border-rose-deep aria-[invalid=true]:bg-rose/5";
 
 interface FieldShellProps {
   id: string;

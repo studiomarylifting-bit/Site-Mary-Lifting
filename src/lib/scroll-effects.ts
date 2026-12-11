@@ -88,3 +88,85 @@ export function startBottomBlur(el: HTMLElement): () => void {
     if (frame) cancelAnimationFrame(frame);
   };
 }
+
+/** Brilho que segue o ponteiro nos elementos .spot (mouse e toque). Uma escuta só, delegada ao documento. */
+export function startSpotlight(): () => void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  let active: HTMLElement | null = null;
+  const move = (e: PointerEvent) => {
+    const el = (e.target as Element | null)?.closest<HTMLElement>(".spot");
+    if (active && active !== el) active.removeAttribute("data-spot");
+    active = el ?? null;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    if (e.pointerType !== "mouse") el.setAttribute("data-spot", "on");
+  };
+  const end = () => {
+    active?.removeAttribute("data-spot");
+    active = null;
+  };
+  document.addEventListener("pointermove", move, { passive: true });
+  document.addEventListener("pointerdown", move, { passive: true });
+  document.addEventListener("pointerup", end, { passive: true });
+  document.addEventListener("pointercancel", end, { passive: true });
+  return () => {
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerdown", move);
+    document.removeEventListener("pointerup", end);
+    document.removeEventListener("pointercancel", end);
+  };
+}
+
+/** Parallax leve: [data-parallax="0.12"] desloca o elemento na vertical conforme a rolagem. Só dentro da tela. */
+export function startParallax(root: ParentNode = document): () => void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  const items = Array.from(root.querySelectorAll<HTMLElement>("[data-parallax]"));
+  if (!items.length) return () => {};
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const vh = window.innerHeight;
+    for (const el of items) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      const rate = Number(el.dataset.parallax) || 0;
+      const offset = (r.top + r.height / 2 - vh / 2) * rate * -1;
+      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+    }
+  };
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+    if (frame) cancelAnimationFrame(frame);
+    items.forEach((el) => el.style.removeProperty("transform"));
+  };
+}
+
+/** Barra de progresso de leitura (0 a 1) no elemento dado. */
+export function startProgress(el: HTMLElement): () => void {
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    el.style.setProperty("--p", String(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0));
+  };
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+    if (frame) cancelAnimationFrame(frame);
+  };
+}

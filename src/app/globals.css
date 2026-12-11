@@ -27,7 +27,7 @@
   --shadow-soft: 0 1px 2px rgba(48, 35, 33, 0.04), 0 14px 32px -18px rgba(48, 35, 33, 0.2);
   --shadow-lift: 0 2px 4px rgba(48, 35, 33, 0.04), 0 28px 48px -26px rgba(48, 35, 33, 0.32);
 
-  --font-display: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
   /* Escala tipográfica única do site: tamanhos fluidos com piso e teto, para nada ficar
@@ -45,17 +45,17 @@
   --text-xl--line-height: 1.45;
   --text-2xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-2xl--line-height: 1.3;
-  --text-3xl: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --text-3xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
   --text-3xl--line-height: 1.2;
-  --text-4xl: clamp(2rem, 1.5rem + 1.6vw, 2.625rem);
+  --text-4xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
   --text-4xl--line-height: 1.15;
-  --text-5xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.375rem);
+  --text-5xl: clamp(2rem, 1.5rem + 2vw, 2.875rem);
   --text-5xl--line-height: 1.1;
-  --text-6xl: clamp(2.625rem, 1.8rem + 3vw, 4rem);
+  --text-6xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.375rem);
   --text-6xl--line-height: 1.08;
-  --text-7xl: clamp(3rem, 1.9rem + 3.8vw, 4.75rem);
+  --text-7xl: clamp(2.5rem, 1.7rem + 3.2vw, 3.875rem);
   --text-7xl--line-height: 1.05;
-  --text-8xl: clamp(3.75rem, 2.9rem + 4vw, 5.75rem);
+  --text-8xl: clamp(3.25rem, 2.6rem + 3vw, 4.75rem);
   --text-8xl--line-height: 1;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -93,9 +93,9 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.005em;
-    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
     color: var(--color-espresso);
     text-wrap: balance;
     /* Palavras longas (it/es) não estouram a tela em celulares estreitos. */
@@ -123,52 +123,76 @@
    Escolha manual: <html data-theme="dark|light">; sem escolha, segue o sistema. */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-cream: #1c1413;
-    --color-ivory: #271c1b;
-    --color-nude: #352725;
-    --color-blush: #2e2120;
-    --color-sand: #85686a;
-    --color-rose: #c48f93;
-    --color-rose-deep: #e6b9bc;
-    --color-cocoa: #e0cbca;
-    --color-espresso: #f8efed;
-    --color-ink: #f4eae8;
-    --color-line: #43322f;
-    --color-taupe: #bba3a3;
-    --color-stroke: #957b7c;
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
-    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 48px -26px rgba(0, 0, 0, 0.8);
+    --color-cream: #0c0c10;
+    --color-ivory: #15151b;
+    --color-nude: #1f1f28;
+    --color-blush: #181820;
+    --color-sand: #6f6a7a;
+    --color-rose: #d4b48a;
+    --color-rose-deep: #ebd3ab;
+    --color-cocoa: #c9c4d2;
+    --color-espresso: #f4f1ec;
+    --color-ink: #f4f1ec;
+    --color-line: #272730;
+    --color-taupe: #9d98a8;
+    --color-stroke: #6b6779;
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 32px -18px rgba(0, 0, 0, 0.85);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 28px 48px -26px rgba(0, 0, 0, 0.9);
+    --shadow-glow: 0 0 0 1px rgba(212, 180, 138, 0.35), 0 24px 60px -28px rgba(212, 180, 138, 0.35);
 }
-:root[data-theme="dark"] .on-dark { --color-espresso: #3a2a29; }
+:root[data-theme="dark"] .on-dark {
+  --color-espresso: #1b1b24;
+  --color-ivory: #f4f1ec;
+  --color-nude: #dcd7e3;
+  --color-sand: #aba6b8;
+  --color-rose: #d4b48a;
+  --color-rose-deep: #6b5230;
+  --color-cocoa: #5a5468;
+  --color-ink: #15151b;
+  --color-blush: #26262f;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-cream: #1c1413;
-    --color-ivory: #271c1b;
-    --color-nude: #352725;
-    --color-blush: #2e2120;
-    --color-sand: #85686a;
-    --color-rose: #c48f93;
-    --color-rose-deep: #e6b9bc;
-    --color-cocoa: #e0cbca;
-    --color-espresso: #f8efed;
-    --color-ink: #f4eae8;
-    --color-line: #43322f;
-    --color-taupe: #bba3a3;
-    --color-stroke: #957b7c;
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
-    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 48px -26px rgba(0, 0, 0, 0.8);
+    --color-cream: #0c0c10;
+    --color-ivory: #15151b;
+    --color-nude: #1f1f28;
+    --color-blush: #181820;
+    --color-sand: #6f6a7a;
+    --color-rose: #d4b48a;
+    --color-rose-deep: #ebd3ab;
+    --color-cocoa: #c9c4d2;
+    --color-espresso: #f4f1ec;
+    --color-ink: #f4f1ec;
+    --color-line: #272730;
+    --color-taupe: #9d98a8;
+    --color-stroke: #6b6779;
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 32px -18px rgba(0, 0, 0, 0.85);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 28px 48px -26px rgba(0, 0, 0, 0.9);
+    --shadow-glow: 0 0 0 1px rgba(212, 180, 138, 0.35), 0 24px 60px -28px rgba(212, 180, 138, 0.35);
   }
-  :root:not([data-theme="light"]) .on-dark { --color-espresso: #3a2a29; }
+  :root:not([data-theme="light"]) .on-dark {
+  --color-espresso: #1b1b24;
+  --color-ivory: #f4f1ec;
+  --color-nude: #dcd7e3;
+  --color-sand: #aba6b8;
+  --color-rose: #d4b48a;
+  --color-rose-deep: #6b5230;
+  --color-cocoa: #5a5468;
+  --color-ink: #15151b;
+  --color-blush: #26262f;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
 }
-:root[data-theme="dark"] .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23bba3a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-:root[data-theme="dark"] .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23271c1b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+}
+:root[data-theme="dark"] .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239d98a8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2315151b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23bba3a3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-  :root:not([data-theme="light"]) .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23271c1b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  :root:not([data-theme="light"]) .select-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239d98a8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+  :root:not([data-theme="light"]) .check-control:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2315151b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
 }
 
-/* Faixas escuras (rodapé, painéis, cartões escuros) mantêm a paleta marrom nos dois temas:
+/* Faixas escuras (rodapé, painéis, cartões escuros): no claro, espresso da marca; no escuro, grafite (ver acima);
    os tokens são fixados aqui, então o texto claro sobre elas continua legível. */
 .on-dark {
   --color-cream: #f8f1ef;
@@ -374,3 +398,89 @@
 
 /* Brilho suave de marca sobre faixas claras. */
 .aura { background-image: radial-gradient(60rem 28rem at 85% -10%, color-mix(in srgb, var(--color-rose) 22%, transparent), transparent 70%), radial-gradient(40rem 24rem at 0% 110%, color-mix(in srgb, var(--color-nude) 80%, transparent), transparent 70%); }
+
+/* ================= Premium v2 ================= */
+:root { --accent: var(--color-rose); --accent-soft: color-mix(in srgb, var(--color-rose) 22%, transparent); }
+
+/* Texto com gradiente de marca (sem serifa: o destaque vem da cor, não do desenho da letra). */
+.text-gradient, .words-gradient .w {
+  background-image: linear-gradient(100deg, var(--color-rose-deep) 0%, var(--color-rose) 55%, var(--color-rose-deep) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite alternate;
+}
+h1 em, h2 em, h3 em { font-style: normal; }
+@keyframes gradient-pan { to { background-position: 100% 0; } }
+
+/* Aurora: manchas de cor desfocadas e lentas atrás do hero. Só transform/opacity: barato para a GPU. */
+.aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora > span {
+  position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.55;
+  animation: aurora-drift 22s ease-in-out infinite alternate; will-change: transform;
+}
+.aurora > span:nth-child(1) { width: 26rem; height: 26rem; left: -8rem; top: -6rem; background: var(--color-rose); opacity: 0.32; }
+.aurora > span:nth-child(2) { width: 22rem; height: 22rem; right: -6rem; top: 8rem; background: color-mix(in srgb, var(--color-rose-deep) 70%, var(--color-nude)); opacity: 0.28; animation-duration: 28s; animation-delay: -6s; }
+.aurora > span:nth-child(3) { width: 20rem; height: 20rem; left: 30%; bottom: -8rem; background: var(--color-nude); opacity: 0.7; animation-duration: 34s; animation-delay: -12s; }
+@keyframes aurora-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(3rem, 2.5rem, 0) scale(1.15); } }
+
+/* Ruído fino por cima da aurora: dá textura de papel/cetim e evita degradê "chapado". */
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Título do hero: palavra por palavra. */
+.words .w { display: inline-block; animation: word-in 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.6em) rotate(1.5deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Vidro: superfície translúcida com borda de luz. */
+.glass {
+  background: color-mix(in srgb, var(--color-ivory) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent);
+}
+
+/* Brilho que segue o mouse/dedo dentro do cartão (posição vem de scroll-effects.ts). */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--color-rose) 30%, transparent), transparent 62%);
+  transition: opacity 0.4s ease;
+}
+.spot:hover::before, .spot[data-spot="on"]::before { opacity: 1; }
+
+/* Botão primário: reflexo diagonal que cruza ao passar o mouse. */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent); width: 45%;
+}
+@media (hover: hover) { .btn-shine:hover::after { transition: transform 0.9s var(--ease-out-expo); transform: translateX(260%) skewX(-18deg); } }
+
+/* Faixa rolante (categorias reais do catálogo). Pausa no hover; parada com "reduzir movimento". */
+.marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; flex-shrink: 0; align-items: center; gap: 2.5rem; padding-right: 2.5rem; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { flex-wrap: wrap; mask-image: none; -webkit-mask-image: none; } .marquee__track[aria-hidden="true"] { display: none; } .marquee__track { animation: none; flex-wrap: wrap; } }
+
+/* Barra de progresso de leitura no topo. */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; pointer-events: none; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--color-rose), var(--color-rose-deep)); }
+
+/* Carrossel horizontal com "snap" (atalhos no celular), sem barra de rolagem. */
+.snap-row { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* Dock inferior do celular: navegação ao alcance do polegar. */
+.dock { padding-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 1279px) { body[data-dock] { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); } }
+
+/* Menu em tela cheia: itens entram em cascata. */
+.menu-item { animation: rise 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 55ms + 60ms); }
+
+/* Cantos "premium" em imagens: moldura de 1px e zoom suave. */
+.frame { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-line) 85%, transparent); }
