@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export interface SessionUser {
@@ -7,19 +8,38 @@ export interface SessionUser {
 }
 
 /** Usuário autenticado validado no servidor do Supabase (não confia em cookie cru). */
-export async function getSessionUser(): Promise<SessionUser | null> {
+export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return null;
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
   return { id: data.user.id, email: data.user.email };
-}
+});
+
+/**
+ * Só para ROTULAR a navegação (Entrar / Conta / Painel): lê o usuário do cookie sem chamar a rede.
+ * Não é prova de identidade e nunca deve proteger nada; autorização usa getSessionUser/requireAdmin.
+ */
+export const getViewerHint = cache(async (): Promise<SessionUser | null> => {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) return null;
+  try {
+    // Lê só o "sub" do JWT (sem validar): evita o aviso do Supabase ao tocar em session.user.
+    const payload = JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString("utf8")) as { sub?: string; email?: string };
+    return payload.sub ? { id: payload.sub, email: payload.email } : null;
+  } catch {
+    return null;
+  }
+});
 
 /**
  * Papel admin consultado no banco (user_roles) via RLS do próprio usuário.
  * Nunca derivado de metadata, cookie ou claim controlável pelo cliente.
  */
-export async function isAdminUser(userId: string): Promise<boolean> {
+export const isAdminUser = cache(async (userId: string): Promise<boolean> => {
   const supabase = await createSupabaseServerClient();
   if (!supabase) return false;
   const { data } = await supabase
@@ -29,7 +49,7 @@ export async function isAdminUser(userId: string): Promise<boolean> {
     .eq("role", "admin")
     .maybeSingle();
   return data?.role === "admin";
-}
+});
 
 export async function requireAdmin(): Promise<SessionUser | null> {
   const user = await getSessionUser();

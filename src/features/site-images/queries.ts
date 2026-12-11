@@ -1,7 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getSupabasePublicEnv } from "@/lib/env";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { publicImageUrl } from "@/features/catalog/storage";
 import { SITE_IMAGE_SLOTS, type SiteImageKey } from "./slots";
 
@@ -19,9 +18,11 @@ export const getSiteImageStates = cache(async (): Promise<Record<SiteImageKey, S
     SITE_IMAGE_SLOTS.map((s) => [s.key, { url: s.fallback, path: null }]),
   ) as Record<SiteImageKey, SiteImageState>;
   try {
-    const supabase = await createSupabaseServerClient();
-    const base = getSupabasePublicEnv()?.url;
-    if (!supabase || !base) return out;
+    // Leitura pública (RLS: select para todos) e cacheada por 60 s; o painel admin força renovação via revalidatePath.
+    const pub = createSupabasePublicClient(60);
+    if (!pub) return out;
+    const supabase = pub.client;
+    const base = pub.baseUrl;
     const { data, error } = await supabase.from("site_images").select("slot, image_path");
     if (error || !data) return out;
     for (const row of data) {

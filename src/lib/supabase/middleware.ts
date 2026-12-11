@@ -43,12 +43,21 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // getUser() valida o JWT no servidor do Supabase (getSession não valida).
+  if (!isProtected) {
+    // Página pública: sem chamada de rede. Visitante sem cookie de login passa direto; quem tem cookie
+    // só renova o token localmente (getSession refaz o login apenas se o token expirou). A validação
+    // forte (getUser) fica para rotas protegidas e para as ações/handlers.
+    const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-"));
+    if (hasAuthCookie) await supabase.auth.getSession();
+    return response;
+  }
+
+  // Rotas protegidas: getUser() valida o JWT no servidor do Supabase (getSession não valida).
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (isProtected && !user) {
+  if (!user) {
     const url = request.nextUrl.clone();
     url.pathname = "/entrar";
     url.search = "";
