@@ -293,21 +293,25 @@
 .check-control[aria-invalid="true"] { border-color: var(--color-rose-deep); }
 
 /* ---------- Efeitos de movimento ---------- */
-/* Hover horizontal: a cor entra pela esquerda e sai pela direita. Só em dispositivos com mouse. */
+/* Hover premium dos botões e links de ação: o botão sobe, ganha um halo de luz e um anel fino da cor de marca.
+   O .sweep-* escolhe a cor do brilho. Só em dispositivos com mouse; no toque fica o feedback de pressionar. */
 @layer components {
   .sweep {
     --sweep: var(--color-cocoa);
-    background-image: linear-gradient(var(--sweep), var(--sweep));
-    background-repeat: no-repeat;
-    background-size: 0% 100%;
-    background-position: 100% 0;
+    position: relative;
+    isolation: isolate;
     transition:
-      background-size 0.5s var(--ease-soft),
-      background-position 0.5s var(--ease-soft),
-      color 0.3s ease 0.08s,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease,
-      scale 0.2s ease;
+      transform 0.45s var(--ease-out-expo),
+      box-shadow 0.45s var(--ease-out-expo),
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.3s ease;
+  }
+  /* Halo: luz suave que nasce no topo do botão. */
+  .sweep::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(120% 140% at 50% -30%, color-mix(in srgb, var(--sweep) 85%, transparent), transparent 70%);
+    transition: opacity 0.45s ease;
   }
   .sweep-nude { --sweep: var(--color-nude); }
   .sweep-sand { --sweep: var(--color-sand); }
@@ -316,10 +320,44 @@
 }
 @media (hover: hover) {
   .sweep:hover:not(:disabled) {
-    background-size: 100% 100%;
-    background-position: 0 0;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-rose) 55%, transparent), 0 12px 28px -10px color-mix(in srgb, var(--color-rose) 55%, transparent);
   }
+  .sweep:hover:not(:disabled)::before { opacity: 1; }
+  .sweep:active:not(:disabled) { transform: translateY(0) scale(0.97); }
 }
+
+/* Links da barra superior: fio de cor que cresce do centro e pílula de vidro que aparece suave. */
+.nav-link { position: relative; isolation: isolate; transition: color 0.3s ease; }
+.nav-link::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 9999px; opacity: 0; transform: scale(0.9);
+  background: color-mix(in srgb, var(--color-nude) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-rose) 25%, transparent);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease-out-expo);
+}
+.nav-link::after {
+  content: ""; position: absolute; left: 50%; bottom: 0.3rem; height: 2px; width: 1.25rem; border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-rose), var(--color-rose-deep));
+  transform: translateX(-50%) scaleX(0); transform-origin: center; transition: transform 0.45s var(--ease-out-expo);
+}
+.nav-link[aria-current="page"]::before { opacity: 1; transform: none; }
+.nav-link[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); }
+@media (hover: hover) {
+  .nav-link:hover { color: var(--color-ink); }
+  .nav-link:hover::before { opacity: 1; transform: none; }
+  .nav-link:hover::after { transform: translateX(-50%) scaleX(1); }
+}
+
+/* Barra de rolagem da página: acompanha o tema (claro/escuro) pelos mesmos tokens de cor. */
+html { scrollbar-width: thin; scrollbar-color: var(--color-rose) var(--color-cream); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose); border-radius: 9999px;
+  border: 3px solid var(--color-cream); background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-rose-deep); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: var(--color-cream); }
 
 /* Revelação ao rolar: o bloco sobe e aparece quando chega perto da tela.
    Só é aplicado a quem está abaixo da dobra e some com "reduzir movimento". */
