@@ -82,12 +82,12 @@ function ImageCard({
           // eslint-disable-next-line @next/next/no-img-element -- prévia de arquivo local (blob:) e de URL externa
           <img src={shown} alt={preview ? t("admin.images.preview") : title} className={surface === "photo" ? "h-full w-full object-cover" : "max-h-full max-w-full object-contain p-3"} />
         ) : (
-          <span className="text-sm text-taupe">{noPhoto ? t("admin.images.noPhoto") : ""}</span>
+          <span className="text-sm text-taupe">{t("admin.images.noPhoto")}</span>
         )}
       </div>
-      {!preview && (
+      {!preview && custom && (
         <p className="-mt-2 text-xs uppercase tracking-[0.14em] text-rose-deep">
-          {custom ? t("admin.images.inUseCustom") : t("admin.images.inUseDefault")}
+          {t("admin.images.inUseCustom")}
         </p>
       )}
       {preview && <p className="-mt-2 text-xs uppercase tracking-[0.14em] text-rose-deep">{t("admin.images.preview")}</p>}

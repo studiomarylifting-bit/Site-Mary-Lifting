@@ -40,13 +40,14 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s · ${studio.name}`,
     },
     description: t("meta.description"),
-    openGraph: { type: "website", locale: localeMeta[t.locale].og, siteName: studio.fullName, images: [{ url: images.heroPhoto }] },
+    openGraph: { type: "website", locale: localeMeta[t.locale].og, siteName: studio.fullName, ...(images.heroPhoto ? { images: [{ url: images.heroPhoto }] } : {}) },
     robots: { index: true, follow: true },
     // Favicon que acompanha o tema do navegador (aba clara ou escura).
+    // Sem ícone cadastrado, o navegador usa o padrão (src/app/icon, se existir) em vez de um arquivo fixo.
     icons: {
       icon: [
-        { url: images.faviconLight, media: "(prefers-color-scheme: light)" },
-        { url: images.faviconDark, media: "(prefers-color-scheme: dark)" },
+        ...(images.faviconLight ? [{ url: images.faviconLight, media: "(prefers-color-scheme: light)" }] : []),
+        ...(images.faviconDark ? [{ url: images.faviconDark, media: "(prefers-color-scheme: dark)" }] : []),
       ],
     },
   };

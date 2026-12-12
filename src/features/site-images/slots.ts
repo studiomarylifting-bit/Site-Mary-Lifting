@@ -1,15 +1,15 @@
 /**
  * Imagens do site que o admin pode trocar. Módulo PURO (sem env/rede): testável e usável
- * em qualquer lado. O banco guarda só o caminho no bucket `site-media`; sem linha, vale o `fallback`.
+ * em qualquer lado. O banco guarda só o caminho no bucket `site-media`; sem linha, NÃO há imagem (fallback vazio):
+ * nada de foto ou logo fixo no código, o site mostra um placeholder neutro até o admin enviar a imagem.
  */
-export const HERO_FALLBACK =
-  "https://res.cloudinary.com/izm2j4iu/image/upload/v1795401027/Studio_Mary_Lifting_Balloon-Decorated_Salon.png";
 
 export interface SiteImageSlot {
   key: string;
   group: "brand" | "home";
   /** Pasta no bucket. */
   folder: "brand" | "home";
+  /** Sempre "" (sem imagem padrão no código). */
   fallback: string;
   /** Fundo sobre o qual a imagem aparece (a prévia usa o mesmo). */
   surface: "light" | "dark" | "photo";
@@ -20,14 +20,14 @@ export interface SiteImageSlot {
 }
 
 export const SITE_IMAGE_SLOTS = [
-  { key: "logoLight", group: "brand", folder: "brand", fallback: "/brand/logo-light.png", surface: "light", ratio: "2:3", transparent: true },
-  { key: "logoDark", group: "brand", folder: "brand", fallback: "/brand/logo-dark.png", surface: "dark", ratio: "2:3", transparent: true },
-  { key: "faviconLight", group: "brand", folder: "brand", fallback: "/brand/icon-light.png", surface: "light", ratio: "1:1", transparent: true },
-  { key: "faviconDark", group: "brand", folder: "brand", fallback: "/brand/icon-dark.png", surface: "dark", ratio: "1:1", transparent: true },
-  { key: "heroPhoto", group: "home", folder: "home", fallback: HERO_FALLBACK, surface: "photo", ratio: "4:5", transparent: false },
-  { key: "heroDetail", group: "home", folder: "home", fallback: HERO_FALLBACK, surface: "photo", ratio: "1:1", transparent: false },
-  { key: "studioAmbience", group: "home", folder: "home", fallback: HERO_FALLBACK, surface: "photo", ratio: "4:5", transparent: false },
-  { key: "studioDetail", group: "home", folder: "home", fallback: HERO_FALLBACK, surface: "photo", ratio: "3:4", transparent: false },
+  { key: "logoLight", group: "brand", folder: "brand", fallback: "", surface: "light", ratio: "2:3", transparent: true },
+  { key: "logoDark", group: "brand", folder: "brand", fallback: "", surface: "dark", ratio: "2:3", transparent: true },
+  { key: "faviconLight", group: "brand", folder: "brand", fallback: "", surface: "light", ratio: "1:1", transparent: true },
+  { key: "faviconDark", group: "brand", folder: "brand", fallback: "", surface: "dark", ratio: "1:1", transparent: true },
+  { key: "heroPhoto", group: "home", folder: "home", fallback: "", surface: "photo", ratio: "4:5", transparent: false },
+  { key: "heroDetail", group: "home", folder: "home", fallback: "", surface: "photo", ratio: "1:1", transparent: false },
+  { key: "studioAmbience", group: "home", folder: "home", fallback: "", surface: "photo", ratio: "4:5", transparent: false },
+  { key: "studioDetail", group: "home", folder: "home", fallback: "", surface: "photo", ratio: "3:4", transparent: false },
 ] as const satisfies readonly SiteImageSlot[];
 
 export type SiteImageKey = (typeof SITE_IMAGE_SLOTS)[number]["key"];
