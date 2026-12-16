@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getGoogleEnv, getSupabaseAdminEnv, getSupabasePublicEnv, getUazapiEnv } from "@/lib/env";
+import { getGoogleEnv, getResendEnv, getSupabaseAdminEnv, getSupabasePublicEnv, getUazapiEnv } from "@/lib/env";
 import { requireAdmin } from "@/server/policies/authz";
-import { RetryButton, UazapiTestButton } from "@/features/integrations/IntegrationButtons";
+import { EmailTestButton, RetryButton, UazapiTestButton } from "@/features/integrations/IntegrationButtons";
 import { ReviewsSourceForm } from "@/features/site-settings/ReviewsSourceForm";
 import { getReviewsSource } from "@/features/site-settings/queries";
 import { formatDate } from "@/i18n/format";
@@ -21,12 +21,14 @@ export default async function IntegrationsPage() {
     { key: "supabase", ok: !!getSupabasePublicEnv(), vars: missing(["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]) },
     { key: "serviceRole", ok: !!getSupabaseAdminEnv(), vars: missing(["SUPABASE_SERVICE_ROLE_KEY"]) },
     { key: "uazapi", ok: !!getUazapiEnv(), vars: missing(["UAZAPI_BASE_URL", "UAZAPI_TOKEN", "UAZAPI_STUDIO_PHONE"]) },
+    { key: "resend", ok: !!getResendEnv(), vars: missing(["RESEND_API_KEY", "EMAIL_FROM", "EMAIL_STUDIO_TO"]) },
     { key: "google", ok: !!getGoogleEnv(), vars: missing(["GOOGLE_MAPS_API_KEY", "GOOGLE_PLACE_ID"]) },
     { key: "security", ok: (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32, vars: (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32 ? [] : ["RATE_LIMIT_SALT"] },
     { key: "legal", ok: missing(["NEXT_PUBLIC_LEGAL_CONTROLLER_NAME", "NEXT_PUBLIC_LEGAL_CONTROLLER_DOCUMENT", "NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL"]).length === 0, vars: missing(["NEXT_PUBLIC_LEGAL_CONTROLLER_NAME", "NEXT_PUBLIC_LEGAL_CONTROLLER_DOCUMENT", "NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL", "NEXT_PUBLIC_LEGAL_DPO_NAME", "NEXT_PUBLIC_LEGAL_RETENTION_INTAKE"]) },
   ];
   const reviewsSource = await getReviewsSource();
   const uazapiOk = groups.find((g) => g.key === "uazapi")!.ok;
+  const emailOk = (getResendEnv()?.studioTo.length ?? 0) > 0;
 
   const supabase = await createSupabaseServerClient();
   const { data: events } = supabase
@@ -71,6 +73,12 @@ export default async function IntegrationsPage() {
           <UazapiTestButton disabled={!uazapiOk} />
           <RetryButton disabled={!(uazapiOk && failedCount > 0)} />
         </div>
+      </section>
+
+      <section aria-labelledby="email" className="space-y-4">
+        <h2 id="email" className="text-3xl">{t("admin.integrations.emailTitle")}</h2>
+        <p className="max-w-2xl text-sm text-cocoa">{emailOk ? t("admin.integrations.emailText") : t("admin.integrations.emailDisabled")}</p>
+        <EmailTestButton disabled={!emailOk} />
       </section>
 
       <section aria-labelledby="events" className="space-y-4">

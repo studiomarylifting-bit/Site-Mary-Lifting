@@ -27,6 +27,14 @@ const uazapi = z.object({
   UAZAPI_STUDIO_PHONE: z.string().regex(/^55\d{10,11}$/, "formato 55DDDNUMERO"),
 });
 
+// E-mail transacional pela Resend (https://resend.com). Tudo opcional: sem chave, nenhum e-mail sai e o site segue normal.
+const emailAddress = z.string().email();
+const resend = z.object({
+  RESEND_API_KEY: z.string().regex(/^re_[A-Za-z0-9_-]{8,}$/, "chave da Resend começa com re_"),
+  // "Studio Mary Lifting <contato@seudominio.com.br>" ou só o endereço. O domínio precisa estar verificado na Resend.
+  EMAIL_FROM: z.string().min(5).max(200).refine((v) => emailAddress.safeParse(v.includes("<") ? v.slice(v.indexOf("<") + 1, v.indexOf(">")).trim() : v.trim()).success, "EMAIL_FROM inválido"),
+});
+
 export interface SupabasePublicEnv {
   url: string;
   anonKey: string;
@@ -38,6 +46,13 @@ export interface UazapiEnv {
   baseUrl: string;
   token: string;
   studioPhone: string;
+}
+export interface ResendEnv {
+  apiKey: string;
+  from: string;
+  /** Destinatários dos avisos internos (EMAIL_STUDIO_TO, separados por vírgula). Vazio = sem aviso por e-mail ao Studio. */
+  studioTo: string[];
+  replyTo?: string;
 }
 export interface GoogleEnv {
   apiKey: string;
@@ -75,6 +90,20 @@ export function getUazapiEnv(): UazapiEnv | null {
         studioPhone: r.data.UAZAPI_STUDIO_PHONE,
       }
     : null;
+}
+
+/** Somente servidor. null = Resend não configurada (RESEND_API_KEY + EMAIL_FROM). */
+export function getResendEnv(): ResendEnv | null {
+  const r = resend.safeParse({ RESEND_API_KEY: process.env.RESEND_API_KEY?.trim(), EMAIL_FROM: process.env.EMAIL_FROM?.trim() });
+  if (!r.success) return null;
+  const list = (process.env.EMAIL_STUDIO_TO ?? "").split(",").map((x) => x.trim()).filter((x) => emailAddress.safeParse(x).success);
+  const reply = process.env.EMAIL_REPLY_TO?.trim();
+  return {
+    apiKey: r.data.RESEND_API_KEY,
+    from: r.data.EMAIL_FROM,
+    studioTo: list.slice(0, 5),
+    replyTo: reply && emailAddress.safeParse(reply).success ? reply : undefined,
+  };
 }
 
 /**

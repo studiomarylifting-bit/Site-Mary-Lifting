@@ -2,6 +2,8 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSiteUrl } from "@/lib/env";
 import { sendTextToStudio } from "@/server/integrations/uazapi/client";
+import { sendEmailToStudio, type EmailResult } from "@/server/integrations/resend/client";
+import { buildStudioEmail, type StudioNoticeKind } from "@/server/integrations/resend/templates";
 import {
   buildNotificationText,
   type NotificationContext,
@@ -13,6 +15,15 @@ export interface NotifyParams {
   refTable: string;
   refId: string;
   context?: Omit<NotificationContext, "adminUrl">;
+}
+
+/** SAC fica só no WhatsApp (decisão do Studio). Os demais avisos também vão por e-mail (Resend), sempre minimizados. */
+const EMAIL_KINDS: ReadonlySet<NotificationKind> = new Set(["intake_submitted", "feedback_new", "privacy_request_new"]);
+
+async function emailChannel(kind: NotificationKind, idempotencyKey: string): Promise<EmailResult | null> {
+  if (!EMAIL_KINDS.has(kind)) return null;
+  const mail = buildStudioEmail(kind as StudioNoticeKind, getSiteUrl());
+  return sendEmailToStudio({ ...mail, idempotencyKey: `studio:${idempotencyKey}` });
 }
 
 /**
@@ -45,9 +56,10 @@ export async function notifyStudio(params: NotifyParams): Promise<void> {
     ...params.context,
     adminUrl: getSiteUrl(),
   });
-  const result = await sendTextToStudio(text);
+  // Os dois canais saem em paralelo e um não depende do outro; o evento conta como enviado se QUALQUER um entregou.
+  const [wa, mail] = await Promise.all([sendTextToStudio(text), emailChannel(params.kind, idempotencyKey)]);
 
-  if (result.ok) {
+  if (wa.ok || mail?.ok) {
     await admin
       .from("notification_events")
       .update({ status: "sent", attempts: 1, sent_at: new Date().toISOString() })
@@ -55,14 +67,15 @@ export async function notifyStudio(params: NotifyParams): Promise<void> {
     return;
   }
 
-  const skipped = result.reason === "not_configured";
+  // Nenhum canal entregou. "skipped" só quando nenhum estava configurado (nada a reenviar).
+  const mailOff = !mail || mail.reason === "not_configured" || mail.reason === "no_recipient";
+  const waOff = wa.reason === "not_configured";
+  const skipped = waOff && mailOff;
+  const why = !waOff ? wa : mail && !mailOff ? mail : wa;
+  const code = why.reason === "http_error" ? `http_${why.status}` : why.reason;
   await admin
     .from("notification_events")
-    .update({
-      status: skipped ? "skipped" : "failed",
-      attempts: skipped ? 0 : 1,
-      error_code: result.reason === "http_error" ? `http_${result.status}` : result.reason,
-    })
+    .update({ status: skipped ? "skipped" : "failed", attempts: skipped ? 0 : 1, error_code: code })
     .eq("id", created.id);
-  console.warn("[notify]", { kind: params.kind, status: skipped ? "skipped" : "failed", reason: result.reason });
+  console.warn("[notify]", { kind: params.kind, status: skipped ? "skipped" : "failed", reason: code });
 }

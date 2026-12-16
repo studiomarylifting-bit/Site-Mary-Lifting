@@ -5,6 +5,8 @@ import { privacyRequestSchema } from "@/lib/validation/schemas";
 import { assertSameOrigin, jsonError, jsonOk, parseJson } from "@/server/http";
 import { getSessionUser } from "@/server/policies/authz";
 import { notifyStudio } from "@/server/services/notifications";
+import { sendEmail } from "@/server/integrations/resend/client";
+import { buildPrivacyReceiptEmail } from "@/server/integrations/resend/templates";
 
 /** Solicitações de titular (LGPD): acesso, correção, exclusão, revogação, exportação. */
 export async function POST(request: Request) {
@@ -37,5 +39,7 @@ export async function POST(request: Request) {
   if (error || !data) return jsonError(500, "db_error", "Não foi possível registrar agora.");
 
   await notifyStudio({ kind: "privacy_request_new", refTable: "privacy_requests", refId: data.id });
+  // Recibo ao titular (LGPD). Falha de e-mail não afeta o pedido, que já está registrado.
+  await sendEmail({ to: input.email, ...buildPrivacyReceiptEmail(input.type), idempotencyKey: `privacy-receipt:${data.id}` }).catch(() => undefined);
   return jsonOk({}, 201);
 }
