@@ -7,12 +7,14 @@ import { getSiteUrl } from "@/lib/env";
 import { RULES, allowRequest } from "@/lib/security/rate-limit";
 import { sendTextToStudio } from "@/server/integrations/uazapi/client";
 import { buildNotificationText, type NotificationKind } from "@/server/integrations/uazapi/messages";
+import { sendEmailToStudio } from "@/server/integrations/resend/client";
+import { buildTestEmail } from "@/server/integrations/resend/templates";
 import { requireAdmin } from "@/server/policies/authz";
 
 /** Estado devolvido à tela (códigos traduzidos lá). Nunca contém token, número ou texto de mensagem. */
 export interface IntegrationState {
   ok?: boolean;
-  code?: "forbidden" | "rateLimited" | "notConfigured" | "timeout" | "network" | "httpError" | "unavailable";
+  code?: "forbidden" | "rateLimited" | "notConfigured" | "timeout" | "network" | "httpError" | "unavailable" | "emailNotConfigured" | "emailNoRecipient" | "emailFailed";
   status?: number;
   sent?: number;
   failed?: number;
@@ -38,6 +40,17 @@ export async function sendUazapiTestAction(): Promise<IntegrationState> {
   if (!("id" in g)) return g;
   const r = await sendTextToStudio("Mary Lifting · Teste de integração. Se você recebeu esta mensagem, a Uazapi está funcionando.");
   return r.ok ? { ok: true, status: r.status } : fail(r);
+}
+
+/** E-mail de teste fixo (sem dados de cliente) para EMAIL_STUDIO_TO. Só admin, com limite de uso. */
+export async function sendEmailTestAction(): Promise<IntegrationState> {
+  const g = await guard();
+  if (!("id" in g)) return g;
+  const r = await sendEmailToStudio(buildTestEmail());
+  if (r.ok) return { ok: true };
+  if (r.reason === "not_configured") return { code: "emailNotConfigured" };
+  if (r.reason === "no_recipient") return { code: "emailNoRecipient" };
+  return { code: "emailFailed", status: r.status };
 }
 
 /** Reenvia (no máximo 10) avisos que falharam, com a mensagem genérica (o contexto não é guardado). */

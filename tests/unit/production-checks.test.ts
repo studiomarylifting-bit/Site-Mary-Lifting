@@ -11,6 +11,9 @@ const good = {
   UAZAPI_BASE_URL: "https://studio.uazapi.com",
   UAZAPI_TOKEN: "token-12345678",
   UAZAPI_STUDIO_PHONE: "5511999999999",
+  RESEND_API_KEY: "re_testkey12345",
+  EMAIL_FROM: "Studio <contato@studio.example>",
+  EMAIL_STUDIO_TO: "mary@studio.example",
   GOOGLE_MAPS_API_KEY: "g".repeat(20),
   GOOGLE_PLACE_ID: "p".repeat(20),
   NEXT_PUBLIC_LEGAL_CONTROLLER_NAME: "Mary Lifting",
@@ -62,6 +65,13 @@ describe("production-checks", () => {
     expect(summarize(runProductionChecks(env)).fail).toBe(0);
     expect(summarize(runProductionChecks(env)).warn).toBe(2);
     expect(failing({ ...good, NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL: "" }).length).toBe(1);
+  });
+  it("Resend: sem variáveis só avisa; incompleta ou com chave fora do formato falha", () => {
+    const none = { ...good, RESEND_API_KEY: "", EMAIL_FROM: "", EMAIL_STUDIO_TO: "" };
+    expect(summarize(runProductionChecks(none)).fail).toBe(0);
+    expect(summarize(runProductionChecks(none)).warn).toBe(1);
+    expect(failing({ ...good, EMAIL_STUDIO_TO: "" }).includes("resend-complete")).toBe(true);
+    expect(failing({ ...good, RESEND_API_KEY: "chave-errada-123" }).includes("resend-key")).toBe(true);
   });
   it("nunca imprime valores", () => {
     const text = JSON.stringify(runProductionChecks({ ...good, SUPABASE_SERVICE_ROLE_KEY: "SEGREDO-123", RATE_LIMIT_SALT: "SAL-SECRETO" }));

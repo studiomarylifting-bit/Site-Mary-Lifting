@@ -35,6 +35,11 @@ const groups: { name: string; keys: string[]; without: string }[] = [
     without: "nenhum aviso é enviado; o evento fica registrado como 'skipped'",
   },
   {
+    name: "Resend (e-mail de aviso ao Studio e recibos às clientes)",
+    keys: ["RESEND_API_KEY", "EMAIL_FROM", "EMAIL_STUDIO_TO"],
+    without: "nenhum e-mail é enviado; avisos seguem só pelo WhatsApp",
+  },
+  {
     name: "Google Places (avaliações)",
     keys: ["GOOGLE_MAPS_API_KEY", "GOOGLE_PLACE_ID"],
     without: "/avaliacoes mostra 'aguardando configuração'",
