@@ -69,6 +69,16 @@ export function runProductionChecks(env: Env): Check[] {
     add("uazapi-phone", !has(env, "UAZAPI_STUDIO_PHONE") || /^55\d{10,11}$/.test(v(env, "UAZAPI_STUDIO_PHONE")), "UAZAPI_STUDIO_PHONE no formato 55DDDNUMERO", "Só dígitos, ex.: 5511999999999.");
   }
 
+  // --- Resend (e-mail)
+  const mailKeys = ["RESEND_API_KEY", "EMAIL_FROM", "EMAIL_STUDIO_TO"];
+  const mailSet = mailKeys.filter((k) => has(env, k));
+  if (mailSet.length === 0) {
+    out.push({ id: "resend", level: "warn", title: "Resend não configurada (e-mails de aviso e recibos ficam desligados)", fix: "Preencha RESEND_API_KEY, EMAIL_FROM e EMAIL_STUDIO_TO e teste em /admin/integracoes." });
+  } else {
+    add("resend-complete", mailSet.length === mailKeys.length, "Resend completa (3 variáveis)", `Faltam: ${mailKeys.filter((k) => !has(env, k)).join(", ")}.`);
+    add("resend-key", !has(env, "RESEND_API_KEY") || /^re_[A-Za-z0-9_-]{8,}$/.test(v(env, "RESEND_API_KEY")), "RESEND_API_KEY no formato re_...", "Crie a chave em resend.com → API Keys.");
+  }
+
   // --- Google
   const googleKey = has(env, "GOOGLE_MAPS_API_KEY") || has(env, "GOOGLE_PLACES_API_KEY"); // o segundo é o nome antigo
   add("google", googleKey && has(env, "GOOGLE_PLACE_ID"), "Google Places configurado (avaliações)", "Preencha GOOGLE_MAPS_API_KEY e GOOGLE_PLACE_ID e restrinja a chave no Google Cloud.", "warn");

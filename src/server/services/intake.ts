@@ -7,6 +7,8 @@ import {
   type ConsentKind,
 } from "@/features/privacy/consents";
 import { notifyStudio } from "./notifications";
+import { sendEmail } from "@/server/integrations/resend/client";
+import { buildIntakeReceiptEmail } from "@/server/integrations/resend/templates";
 
 /**
  * Salva a ficha com o cliente Supabase DO USUÁRIO: quem garante que ela só grava
@@ -71,5 +73,11 @@ export async function saveIntake(
 
   // Notificação minimizada (sem nada da ficha). Idempotente por ficha: reenvios/edições não duplicam o aviso.
   await notifyStudio({ kind: "intake_submitted", refTable: "intake_forms", refId: form.id });
+
+  // Confirmação à cliente, sem nenhum dado da ficha. A chave é por ficha: reenvios em até 24 h não duplicam (a Resend descarta a repetição).
+  const { data: auth } = await supabase.auth.getUser();
+  if (auth.user?.email) {
+    await sendEmail({ to: auth.user.email, ...buildIntakeReceiptEmail(), idempotencyKey: `intake-receipt:${form.id}` }).catch(() => undefined);
+  }
   return { ok: true };
 }
