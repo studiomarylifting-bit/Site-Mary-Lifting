@@ -10,7 +10,7 @@ import { sendJson } from "@/lib/client/post-json";
 import { useI18n } from "@/i18n/client";
 import { translateMessage } from "@/i18n/server-messages";
 
-const types = ["duvida", "agendamento", "procedimento", "pos_atendimento", "financeiro", "privacidade", "reclamacao", "sugestao", "outro"] as const;
+const types = ["duvida", "procedimento", "pos_atendimento", "financeiro", "privacidade", "reclamacao", "sugestao", "outro"] as const;
 
 interface Values {
   name: string; email: string; phone: string; subject: string; type: string;

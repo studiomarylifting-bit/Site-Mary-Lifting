@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Container, PageHero } from "@/components/shared/PageHero";
 import { SacForm } from "@/features/sac/SacForm";
 import { getSessionUser } from "@/server/policies/authz";
@@ -19,6 +20,8 @@ export default async function SacPage({
   searchParams: Promise<{ assunto?: string; tipo?: string }>;
 }) {
   const [sp, t] = await Promise.all([searchParams, getT()]);
+  // Agendamento tem formulário próprio: links antigos (?tipo=agendamento) seguem para lá.
+  if (sp.tipo === "agendamento") redirect("/agendamento");
   const user = await getSessionUser();
   let defaults: { name?: string; email?: string; phone?: string; subject?: string; type?: string } = {};
 
