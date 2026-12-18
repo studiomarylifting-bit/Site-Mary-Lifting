@@ -260,6 +260,7 @@ export const consent = ns(
     instagram_mention: "Autorizo o Mary Lifting — Lash e Estética a mencionar ou marcar o perfil do Instagram que informei nas publicações relacionadas ao meu atendimento.",
     terms_privacy: "Li e aceito a Política de Privacidade e os Termos de Uso.",
     sac_contact: "Autorizo o Studio a usar os dados informados para responder esta solicitação.",
+    booking_contact: "Autorizo o Studio a usar os dados informados para responder a este pedido de agendamento.",
     intakeInstructions: "Responda com suas próprias palavras. Preencha todos os campos. Quando não se aplicar ou não souber, você pode escrever “não”, “não sei” ou “prefiro conversar na avaliação”. A ficha será revisada e não substitui a avaliação do atendimento.",
   },
   {
@@ -273,6 +274,7 @@ export const consent = ns(
       instagram_mention: "I authorize Mary Lifting — Lash & Aesthetics to mention or tag the Instagram profile I provided in posts related to my appointment.",
       terms_privacy: "I have read and accept the Privacy Policy and the Terms of Use.",
       sac_contact: "I authorize the Studio to use the information provided to reply to this request.",
+      booking_contact: "I authorize the Studio to use the information provided to reply to this booking request.",
       intakeInstructions: "Answer in your own words. Fill in every field. When something doesn't apply or you don't know, you can write “no”, “I don't know” or “I'd rather discuss it at the assessment”. The form will be reviewed and does not replace the assessment at your appointment.",
     },
     es: {
@@ -285,6 +287,7 @@ export const consent = ns(
       instagram_mention: "Autorizo a Mary Lifting — Lash y Estética a mencionar o etiquetar el perfil de Instagram que informé en las publicaciones relacionadas con mi atención.",
       terms_privacy: "He leído y acepto la Política de Privacidad y los Términos de Uso.",
       sac_contact: "Autorizo al Studio a usar los datos informados para responder esta solicitud.",
+      booking_contact: "Autorizo al Studio a usar los datos informados para responder a esta solicitud de reserva.",
       intakeInstructions: "Responde con tus propias palabras. Completa todos los campos. Cuando no aplique o no sepas, puedes escribir «no», «no sé» o «prefiero conversarlo en la evaluación». La ficha será revisada y no sustituye la evaluación durante la atención.",
     },
     it: {
@@ -297,7 +300,177 @@ export const consent = ns(
       instagram_mention: "Autorizzo Mary Lifting — Lash ed Estetica a menzionare o taggare il profilo Instagram che ho indicato nelle pubblicazioni relative al mio appuntamento.",
       terms_privacy: "Ho letto e accetto l'Informativa sulla privacy e i Termini di utilizzo.",
       sac_contact: "Autorizzo lo Studio a usare i dati indicati per rispondere a questa richiesta.",
+      booking_contact: "Autorizzo lo Studio a usare i dati indicati per rispondere a questa richiesta di prenotazione.",
       intakeInstructions: "Rispondi con parole tue. Compila tutti i campi. Quando non si applica o non lo sai, puoi scrivere «no», «non so» o «preferisco parlarne durante la valutazione». La scheda sarà rivista e non sostituisce la valutazione durante l'appuntamento.",
+    },
+  },
+);
+
+export const booking = ns(
+  {
+  "meta": {
+    "title": "Agendamento — Studio Mary Lifting",
+    "description": "Peça o seu agendamento: escolha o procedimento e a sua preferência de data e período."
+  },
+  "eyebrow": "Agendamento",
+  "title": "Agendar atendimento",
+  "lead": "Escolha o procedimento e a sua preferência de data e período. O Studio entra em contato para confirmar o horário.",
+  "how": "Como funciona",
+  "howText": "Cada pedido gera um protocolo. A data e o período são uma preferência: o horário só está garantido depois da confirmação do Studio.",
+  "healthNote": "A ficha de saúde é preenchida à parte, depois do agendamento.",
+  "privacyPre": "Seus dados são usados só para responder a este pedido. Saiba mais na ",
+  "privacyLink": "política de privacidade",
+  "form": {
+    "name": "Nome",
+    "email": "E-mail",
+    "phone": "Celular com DDD",
+    "procedure": "Procedimento",
+    "procedureNone": "Ainda não sei / quero orientação",
+    "date": "Data preferida",
+    "dateHint": "Opcional. É uma preferência; o Studio confirma a disponibilidade.",
+    "period": "Período preferido",
+    "periodAny": "Sem preferência",
+    "periods": {
+      "morning": "Manhã",
+      "afternoon": "Tarde",
+      "evening": "Noite"
+    },
+    "notes": "Observações",
+    "notesHint": "Opcional. Não envie dados de saúde por aqui: eles são tratados na ficha de atendimento.",
+    "submit": "Enviar pedido de agendamento",
+    "reqName": "Informe seu nome",
+    "reqEmail": "Informe seu e-mail",
+    "reqPhone": "Informe seu celular",
+    "reqConsent": "O consentimento é necessário para responder",
+    "honeypot": "Não preencha este campo",
+    "doneTitle": "Pedido recebido",
+    "doneKeep": "Guarde o protocolo ",
+    "doneText": " O Studio entrará em contato para confirmar o horário. Também enviamos um recibo ao seu e-mail."
+  }
+},
+  {
+    en: {
+      "meta": {
+        "title": "Booking — Studio Mary Lifting",
+        "description": "Request your appointment: choose the treatment and your preferred date and time of day."
+      },
+      "eyebrow": "Booking",
+      "title": "Book an appointment",
+      "lead": "Choose the treatment and your preferred date and time of day. The Studio will contact you to confirm the time.",
+      "how": "How it works",
+      "howText": "Each request generates a reference number. The date and time of day are a preference: the slot is only guaranteed after the Studio confirms it.",
+      "healthNote": "The health form is filled in separately, after booking.",
+      "privacyPre": "Your data is used only to answer this request. Learn more in the ",
+      "privacyLink": "privacy policy",
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Mobile number with area code",
+        "procedure": "Treatment",
+        "procedureNone": "Not sure yet / I need guidance",
+        "date": "Preferred date",
+        "dateHint": "Optional. It is a preference; the Studio confirms availability.",
+        "period": "Preferred time of day",
+        "periodAny": "No preference",
+        "periods": {
+          "morning": "Morning",
+          "afternoon": "Afternoon",
+          "evening": "Evening"
+        },
+        "notes": "Notes",
+        "notesHint": "Optional. Do not send health data here: it is handled in the intake form.",
+        "submit": "Send booking request",
+        "reqName": "Enter your name",
+        "reqEmail": "Enter your email",
+        "reqPhone": "Enter your mobile number",
+        "reqConsent": "Consent is required so we can reply",
+        "honeypot": "Do not fill in this field",
+        "doneTitle": "Request received",
+        "doneKeep": "Keep the reference number ",
+        "doneText": " The Studio will contact you to confirm the time. We also sent a receipt to your email."
+      }
+    },
+    es: {
+      "meta": {
+        "title": "Reserva — Studio Mary Lifting",
+        "description": "Solicita tu cita: elige el tratamiento y tu preferencia de fecha y horario."
+      },
+      "eyebrow": "Reserva",
+      "title": "Reservar una cita",
+      "lead": "Elige el tratamiento y tu preferencia de fecha y horario. El Studio se pondrá en contacto para confirmar la hora.",
+      "how": "Cómo funciona",
+      "howText": "Cada solicitud genera un protocolo. La fecha y el horario son una preferencia: la hora solo queda garantizada cuando el Studio la confirma.",
+      "healthNote": "La ficha de salud se completa aparte, después de reservar.",
+      "privacyPre": "Tus datos se usan solo para responder a esta solicitud. Más información en la ",
+      "privacyLink": "política de privacidad",
+      "form": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "phone": "Celular con código de área",
+        "procedure": "Tratamiento",
+        "procedureNone": "Aún no sé / quiero orientación",
+        "date": "Fecha preferida",
+        "dateHint": "Opcional. Es una preferencia; el Studio confirma la disponibilidad.",
+        "period": "Horario preferido",
+        "periodAny": "Sin preferencia",
+        "periods": {
+          "morning": "Mañana",
+          "afternoon": "Tarde",
+          "evening": "Noche"
+        },
+        "notes": "Observaciones",
+        "notesHint": "Opcional. No envíes datos de salud aquí: se tratan en la ficha de atención.",
+        "submit": "Enviar solicitud de reserva",
+        "reqName": "Indica tu nombre",
+        "reqEmail": "Indica tu correo",
+        "reqPhone": "Indica tu celular",
+        "reqConsent": "El consentimiento es necesario para responder",
+        "honeypot": "No completes este campo",
+        "doneTitle": "Solicitud recibida",
+        "doneKeep": "Guarda el protocolo ",
+        "doneText": " El Studio se pondrá en contacto para confirmar la hora. También enviamos un comprobante a tu correo."
+      }
+    },
+    it: {
+      "meta": {
+        "title": "Prenotazione — Studio Mary Lifting",
+        "description": "Richiedi il tuo appuntamento: scegli il trattamento e la preferenza di data e fascia oraria."
+      },
+      "eyebrow": "Prenotazione",
+      "title": "Prenota un appuntamento",
+      "lead": "Scegli il trattamento e la preferenza di data e fascia oraria. Lo Studio ti contatterà per confermare l'orario.",
+      "how": "Come funziona",
+      "howText": "Ogni richiesta genera un protocollo. Data e fascia oraria sono una preferenza: l'orario è garantito solo dopo la conferma dello Studio.",
+      "healthNote": "La scheda sanitaria si compila a parte, dopo la prenotazione.",
+      "privacyPre": "I tuoi dati sono usati solo per rispondere a questa richiesta. Maggiori informazioni nella ",
+      "privacyLink": "informativa sulla privacy",
+      "form": {
+        "name": "Nome",
+        "email": "E-mail",
+        "phone": "Cellulare con prefisso",
+        "procedure": "Trattamento",
+        "procedureNone": "Non lo so ancora / vorrei un consiglio",
+        "date": "Data preferita",
+        "dateHint": "Facoltativo. È una preferenza; lo Studio conferma la disponibilità.",
+        "period": "Fascia oraria preferita",
+        "periodAny": "Nessuna preferenza",
+        "periods": {
+          "morning": "Mattina",
+          "afternoon": "Pomeriggio",
+          "evening": "Sera"
+        },
+        "notes": "Note",
+        "notesHint": "Facoltativo. Non inviare dati sanitari qui: sono gestiti nella scheda di accoglienza.",
+        "submit": "Invia richiesta di prenotazione",
+        "reqName": "Inserisci il tuo nome",
+        "reqEmail": "Inserisci la tua e-mail",
+        "reqPhone": "Inserisci il tuo cellulare",
+        "reqConsent": "Il consenso è necessario per rispondere",
+        "honeypot": "Non compilare questo campo",
+        "doneTitle": "Richiesta ricevuta",
+        "doneKeep": "Conserva il protocollo ",
+        "doneText": " Lo Studio ti contatterà per confermare l'orario. Abbiamo inviato anche una ricevuta alla tua e-mail."
+      }
     },
   },
 );

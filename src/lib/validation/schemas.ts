@@ -116,6 +116,67 @@ export const sacSchema = z.object({
 });
 export type SacInput = z.infer<typeof sacSchema>;
 
+// ----------------------------------------------------------- agendamento
+export const bookingPeriods = ["morning", "afternoon", "evening"] as const;
+export const bookingStatuses = ["received", "contacted", "confirmed", "cancelled"] as const;
+export const bookingStatusSchema = z.object({ status: z.enum(bookingStatuses) });
+
+/** Preferência de data (AAAA-MM-DD): de hoje até 1 ano. Vazio = sem preferência. */
+const preferredDate = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v, ctx) => {
+    if (!v) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      ctx.addIssue({ code: "custom", message: "Data inválida" });
+      return z.NEVER;
+    }
+    const d = new Date(`${v}T12:00:00Z`);
+    const now = Date.now();
+    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v) {
+      ctx.addIssue({ code: "custom", message: "Data inválida" });
+      return z.NEVER;
+    }
+    // Margem de 1 dia para o fuso (Brasil é UTC-3): aceita "hoje" sem depender do relógio do navegador.
+    if (d.getTime() < now - 36 * 3600_000 || d.getTime() > now + 366 * 86400_000) {
+      ctx.addIssue({ code: "custom", message: "Escolha uma data entre hoje e os próximos 12 meses" });
+      return z.NEVER;
+    }
+    return v;
+  });
+
+export const bookingSchema = z.object({
+  name: trimmed(2, 120, "Nome"),
+  email: emailSchema,
+  phone: phoneSchema,
+  procedureSlug: z
+    .string()
+    .trim()
+    .max(80)
+    .regex(/^([a-z0-9-]+)?$/, "Procedimento inválido")
+    .optional()
+    .transform((v) => (v ? v : null)),
+  preferredDate,
+  period: z
+    .enum([...bookingPeriods, ""], { errorMap: () => ({ message: "Período inválido" }) })
+    .optional()
+    .transform((v) => (v ? v : null)),
+  notes: z
+    .string()
+    .trim()
+    .max(1000, "Observações: máximo de 1000 caracteres")
+    .optional()
+    .transform((v) => (v ? v : null)),
+  contactConsent: z.literal(true, {
+    errorMap: () => ({ message: "O consentimento é necessário para responder" }),
+  }),
+  // anti-spam
+  website: z.string().optional(),
+  renderedAt: z.number().optional(),
+});
+export type BookingInput = z.infer<typeof bookingSchema>;
+
 export const ticketReplySchema = z.object({ body: trimmed(1, 3000, "Resposta") });
 
 export const ticketStatuses = ["open", "in_progress", "answered", "closed"] as const;

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { BadgeCheck, House, LayoutDashboard, LifeBuoy, Star, UserRound } from "lucide-react";
+import { BadgeCheck, CalendarCheck, House, LayoutDashboard, Star, UserRound } from "lucide-react";
 import { useT } from "@/i18n/client";
 import type { Viewer } from "./SiteHeader";
 
@@ -38,7 +38,7 @@ export function MobileDock({ viewer }: { viewer: Viewer }) {
     { href: "/", label: t("nav.home"), Icon: House },
     { href: "/catalogo", label: t("nav.catalog"), Icon: BadgeCheck },
     { href: "/avaliacoes", label: t("nav.reviews"), Icon: Star },
-    { href: "/sac", label: t("nav.sac"), Icon: LifeBuoy },
+    { href: "/agendamento", label: t("nav.booking"), Icon: CalendarCheck },
     me,
   ];
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));

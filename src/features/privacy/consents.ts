@@ -66,6 +66,9 @@ export const sacConsent: ConsentDefinition = {
   text: "Autorizo o Studio a usar os dados informados para responder esta solicitação.",
 };
 
+/** Texto do consentimento do pedido de agendamento (guardado junto à versão em booking_requests). */
+export const bookingConsentText = "Autorizo o Studio a usar os dados informados para responder a este pedido de agendamento.";
+
 export function getConsentDefinition(kind: ConsentKind): ConsentDefinition | undefined {
   return [...intakeConsents, signupConsent, sacConsent].find((c) => c.kind === kind);
 }

@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSiteUrl } from "@/lib/env";
 import { sendTextToStudio } from "@/server/integrations/uazapi/client";
+import { usesEmail, usesWhatsapp } from "./notification-channels";
 import { sendEmailToStudio, type EmailResult } from "@/server/integrations/resend/client";
 import { buildStudioEmail, type StudioNoticeKind } from "@/server/integrations/resend/templates";
 import {
@@ -17,12 +18,9 @@ export interface NotifyParams {
   context?: Omit<NotificationContext, "adminUrl">;
 }
 
-/** SAC fica só no WhatsApp (decisão do Studio). Os demais avisos também vão por e-mail (Resend), sempre minimizados. */
-const EMAIL_KINDS: ReadonlySet<NotificationKind> = new Set(["intake_submitted", "feedback_new", "privacy_request_new"]);
-
-async function emailChannel(kind: NotificationKind, idempotencyKey: string): Promise<EmailResult | null> {
-  if (!EMAIL_KINDS.has(kind)) return null;
-  const mail = buildStudioEmail(kind as StudioNoticeKind, getSiteUrl());
+async function emailChannel(kind: NotificationKind, idempotencyKey: string, context: NotifyParams["context"]): Promise<EmailResult | null> {
+  if (!usesEmail(kind)) return null;
+  const mail = buildStudioEmail(kind as StudioNoticeKind, getSiteUrl(), { protocol: context?.protocol, typeLabel: context?.typeLabel });
   return sendEmailToStudio({ ...mail, idempotencyKey: `studio:${idempotencyKey}` });
 }
 
@@ -57,7 +55,11 @@ export async function notifyStudio(params: NotifyParams): Promise<void> {
     adminUrl: getSiteUrl(),
   });
   // Os dois canais saem em paralelo e um não depende do outro; o evento conta como enviado se QUALQUER um entregou.
-  const [wa, mail] = await Promise.all([sendTextToStudio(text), emailChannel(params.kind, idempotencyKey)]);
+  const whatsappOff = !usesWhatsapp(params.kind);
+  const [wa, mail] = await Promise.all([
+    whatsappOff ? Promise.resolve({ ok: false as const, reason: "not_configured" as const }) : sendTextToStudio(text),
+    emailChannel(params.kind, idempotencyKey, params.context),
+  ]);
 
   if (wa.ok || mail?.ok) {
     await admin

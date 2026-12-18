@@ -64,6 +64,7 @@ export async function retryFailedNotificationsAction(): Promise<IntegrationState
     .from("notification_events")
     .select("id, kind, attempts")
     .eq("status", "failed")
+    .not("kind", "in", "(sac_new,booking_new)") // SAC e agendamento avisam só por e-mail: nunca reenviar pelo WhatsApp
     .lt("attempts", 5)
     .order("created_at", { ascending: true })
     .limit(10);

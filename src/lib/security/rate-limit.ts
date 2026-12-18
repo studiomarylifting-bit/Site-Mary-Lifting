@@ -36,6 +36,7 @@ export interface RateLimitRule {
 
 export const RULES = {
   sac: { scope: "sac", windowSeconds: 3600, max: 5 },
+  booking: { scope: "booking", windowSeconds: 3600, max: 5 },
   feedback: { scope: "feedback", windowSeconds: 3600, max: 3 },
   privacy: { scope: "privacy", windowSeconds: 3600, max: 3 },
   intake: { scope: "intake", windowSeconds: 600, max: 10 },

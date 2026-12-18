@@ -15,6 +15,7 @@ const nav = [
   { href: "/pagamentos", key: "payments" },
   { href: "/avaliacoes", key: "reviews" },
   { href: "/feedback", key: "feedback" },
+  { href: "/agendamento", key: "booking" },
   { href: "/sac", key: "sac" },
 ] as const;
 

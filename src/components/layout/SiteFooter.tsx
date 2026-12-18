@@ -37,6 +37,7 @@ export async function SiteFooter() {
             <li><Link className="inline-block rounded-md py-1 transition-colors hover:text-ivory" href="/pagamentos">{t("footer.paymentMethods")}</Link></li>
             <li><Link className="inline-block rounded-md py-1 transition-colors hover:text-ivory" href="/avaliacoes">{t("footer.googleReviews")}</Link></li>
             <li><Link className="inline-block rounded-md py-1 transition-colors hover:text-ivory" href="/feedback">{t("footer.clientFeedback")}</Link></li>
+            <li><Link className="inline-block rounded-md py-1 transition-colors hover:text-ivory" href="/agendamento">{t("nav.booking")}</Link></li>
             <li><Link className="inline-block rounded-md py-1 transition-colors hover:text-ivory" href="/sac">{t("nav.sac")}</Link></li>
           </ul>
         </nav>

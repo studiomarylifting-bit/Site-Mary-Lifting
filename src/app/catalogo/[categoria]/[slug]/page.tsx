@@ -72,7 +72,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               ))}            </ul>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <LinkButton href={`/sac?assunto=${encodeURIComponent(service.name)}&tipo=agendamento`} arrow>{t("catalog.request")}</LinkButton>
+              <LinkButton href={`/agendamento?procedimento=${encodeURIComponent(service.slug)}`} arrow>{t("catalog.request")}</LinkButton>
               <LinkButton href="/conta/ficha" variant="outline">{t("catalog.intake")}</LinkButton>
             </div>
             <Link href={`/catalogo/${category.slug}`} className="mt-8 inline-flex items-center gap-1 text-sm text-cocoa hover:underline">
