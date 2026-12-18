@@ -40,6 +40,11 @@ const groups: { name: string; keys: string[]; without: string }[] = [
     without: "nenhum e-mail é enviado; avisos seguem só pelo WhatsApp",
   },
   {
+    name: "Orkesio (conexão do WhatsApp pelo painel)",
+    keys: ["ORKESIO_BASE_URL", "ORKESIO_INBOX_ID", "ORKESIO_INBOX_TOKEN", "ORKESIO_WEBHOOK_SECRET"],
+    without: "o painel mostra 'não configurada' e o webhook responde 503",
+  },
+  {
     name: "Google Places (avaliações)",
     keys: ["GOOGLE_MAPS_API_KEY", "GOOGLE_PLACE_ID"],
     without: "/avaliacoes mostra 'aguardando configuração'",

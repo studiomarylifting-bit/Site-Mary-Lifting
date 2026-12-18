@@ -41,6 +41,10 @@ export const RULES = {
   intake: { scope: "intake", windowSeconds: 600, max: 10 },
   // Botões de teste/reenvio do painel (por admin): evitam disparar o WhatsApp do Studio em loop.
   adminIntegration: { scope: "admin-integration", windowSeconds: 600, max: 6 },
+  // WhatsApp (Orkesio): conectar/reconectar/desconectar e a verificação manual. A Orkesio tem limites próprios
+  // (reset: 1 a cada 15 s) e conexões repetidas aumentam o risco de bloqueio do número.
+  whatsappConnect: { scope: "whatsapp-connect", windowSeconds: 600, max: 8 },
+  whatsappStatus: { scope: "whatsapp-status", windowSeconds: 300, max: 10 },
 } satisfies Record<string, RateLimitRule>;
 
 export type RateLimitStatus = "ok" | "limited" | "unavailable";

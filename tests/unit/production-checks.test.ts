@@ -14,6 +14,10 @@ const good = {
   RESEND_API_KEY: "re_testkey12345",
   EMAIL_FROM: "Studio <contato@studio.example>",
   EMAIL_STUDIO_TO: "mary@studio.example",
+  ORKESIO_BASE_URL: "https://orkesio.example",
+  ORKESIO_INBOX_ID: "inbox_abc123",
+  ORKESIO_INBOX_TOKEN: "acesso_12345678",
+  ORKESIO_WEBHOOK_SECRET: "whsec_" + "A".repeat(32),
   GOOGLE_MAPS_API_KEY: "g".repeat(20),
   GOOGLE_PLACE_ID: "p".repeat(20),
   NEXT_PUBLIC_LEGAL_CONTROLLER_NAME: "Mary Lifting",
@@ -72,6 +76,13 @@ describe("production-checks", () => {
     expect(summarize(runProductionChecks(none)).warn).toBe(1);
     expect(failing({ ...good, EMAIL_STUDIO_TO: "" }).includes("resend-complete")).toBe(true);
     expect(failing({ ...good, RESEND_API_KEY: "chave-errada-123" }).includes("resend-key")).toBe(true);
+  });
+  it("Orkesio: sem variáveis só avisa; incompleta, http ou segredo fora do formato falha", () => {
+    const none = { ...good, ORKESIO_BASE_URL: "", ORKESIO_INBOX_ID: "", ORKESIO_INBOX_TOKEN: "", ORKESIO_WEBHOOK_SECRET: "" };
+    expect(summarize(runProductionChecks(none)).fail).toBe(0);
+    expect(failing({ ...good, ORKESIO_INBOX_ID: "" }).includes("orkesio-complete")).toBe(true);
+    expect(failing({ ...good, ORKESIO_BASE_URL: "http://x.example" }).includes("orkesio-https")).toBe(true);
+    expect(failing({ ...good, ORKESIO_WEBHOOK_SECRET: "errado" }).includes("orkesio-secret")).toBe(true);
   });
   it("nunca imprime valores", () => {
     const text = JSON.stringify(runProductionChecks({ ...good, SUPABASE_SERVICE_ROLE_KEY: "SEGREDO-123", RATE_LIMIT_SALT: "SAL-SECRETO" }));

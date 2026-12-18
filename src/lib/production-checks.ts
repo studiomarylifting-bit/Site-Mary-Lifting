@@ -79,6 +79,17 @@ export function runProductionChecks(env: Env): Check[] {
     add("resend-key", !has(env, "RESEND_API_KEY") || /^re_[A-Za-z0-9_-]{8,}$/.test(v(env, "RESEND_API_KEY")), "RESEND_API_KEY no formato re_...", "Crie a chave em resend.com → API Keys.");
   }
 
+  // --- WhatsApp / Orkesio (conexão pelo painel; o envio automático ainda não existe)
+  const waKeys = ["ORKESIO_BASE_URL", "ORKESIO_INBOX_ID", "ORKESIO_INBOX_TOKEN", "ORKESIO_WEBHOOK_SECRET"];
+  const waSet = waKeys.filter((k) => has(env, k));
+  if (waSet.length === 0) {
+    out.push({ id: "orkesio", level: "warn", title: "Orkesio (conexão do WhatsApp) não configurada", fix: "Siga docs/WHATSAPP.md e preencha as 4 variáveis ORKESIO_*." });
+  } else {
+    add("orkesio-complete", waSet.length === waKeys.length, "Orkesio completa (4 variáveis)", `Faltam: ${waKeys.filter((k) => !has(env, k)).join(", ")}.`);
+    add("orkesio-https", !has(env, "ORKESIO_BASE_URL") || v(env, "ORKESIO_BASE_URL").startsWith("https://"), "ORKESIO_BASE_URL em https", "O token não pode trafegar por http.");
+    add("orkesio-secret", !has(env, "ORKESIO_WEBHOOK_SECRET") || /^whsec_[A-Za-z0-9+/=_-]{16,}$/.test(v(env, "ORKESIO_WEBHOOK_SECRET")), "ORKESIO_WEBHOOK_SECRET no formato whsec_...", "Use o segredo devolvido ao cadastrar o webhook (aparece uma única vez).");
+  }
+
   // --- Google
   const googleKey = has(env, "GOOGLE_MAPS_API_KEY") || has(env, "GOOGLE_PLACES_API_KEY"); // o segundo é o nome antigo
   add("google", googleKey && has(env, "GOOGLE_PLACE_ID"), "Google Places configurado (avaliações)", "Preencha GOOGLE_MAPS_API_KEY e GOOGLE_PLACE_ID e restrinja a chave no Google Cloud.", "warn");
