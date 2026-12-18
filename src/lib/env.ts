@@ -35,6 +35,17 @@ const resend = z.object({
   EMAIL_FROM: z.string().min(5).max(200).refine((v) => emailAddress.safeParse(v.includes("<") ? v.slice(v.indexOf("<") + 1, v.indexOf(">")).trim() : v.trim()).success, "EMAIL_FROM inválido"),
 });
 
+// WhatsApp pela Orkesio. Credenciais da INBOX escolhida (nunca o admintoken). Tudo opcional: sem elas o painel mostra "não configurado".
+const orkesio = z.object({
+  ORKESIO_BASE_URL: z
+    .string()
+    .url()
+    .refine((u) => !isProd() || u.startsWith("https://"), "ORKESIO_BASE_URL deve usar https em produção"),
+  ORKESIO_INBOX_ID: z.string().regex(/^[A-Za-z0-9_-]{6,64}$/, "inboxid inválido"),
+  ORKESIO_INBOX_TOKEN: z.string().min(8).max(200),
+});
+const orkesioWebhookSecret = z.string().regex(/^whsec_[A-Za-z0-9+/=_-]{16,}$/, "o segredo começa com whsec_");
+
 export interface SupabasePublicEnv {
   url: string;
   anonKey: string;
@@ -53,6 +64,11 @@ export interface ResendEnv {
   /** Destinatários dos avisos internos (EMAIL_STUDIO_TO, separados por vírgula). Vazio = sem aviso por e-mail ao Studio. */
   studioTo: string[];
   replyTo?: string;
+}
+export interface OrkesioEnv {
+  baseUrl: string;
+  inboxId: string;
+  token: string;
 }
 export interface GoogleEnv {
   apiKey: string;
@@ -90,6 +106,24 @@ export function getUazapiEnv(): UazapiEnv | null {
         studioPhone: r.data.UAZAPI_STUDIO_PHONE,
       }
     : null;
+}
+
+/** Somente servidor. null = credenciais da inbox Orkesio ausentes ou inválidas. */
+export function getOrkesioEnv(): OrkesioEnv | null {
+  const r = orkesio.safeParse({
+    ORKESIO_BASE_URL: process.env.ORKESIO_BASE_URL?.trim(),
+    ORKESIO_INBOX_ID: process.env.ORKESIO_INBOX_ID?.trim(),
+    ORKESIO_INBOX_TOKEN: process.env.ORKESIO_INBOX_TOKEN?.trim(),
+  });
+  return r.success
+    ? { baseUrl: r.data.ORKESIO_BASE_URL.replace(/\/+$/, ""), inboxId: r.data.ORKESIO_INBOX_ID, token: r.data.ORKESIO_INBOX_TOKEN }
+    : null;
+}
+
+/** Somente servidor. Segredo do webhook (whsec_...), devolvido UMA vez no cadastro do webhook. */
+export function getOrkesioWebhookSecret(): string | null {
+  const r = orkesioWebhookSecret.safeParse(process.env.ORKESIO_WEBHOOK_SECRET?.trim());
+  return r.success ? r.data : null;
 }
 
 /** Somente servidor. null = Resend não configurada (RESEND_API_KEY + EMAIL_FROM). */

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getGoogleEnv, getResendEnv, getSupabaseAdminEnv, getSupabasePublicEnv, getUazapiEnv } from "@/lib/env";
+import { getGoogleEnv, getOrkesioEnv, getOrkesioWebhookSecret, getResendEnv, getSupabaseAdminEnv, getSupabasePublicEnv, getUazapiEnv } from "@/lib/env";
 import { requireAdmin } from "@/server/policies/authz";
 import { EmailTestButton, RetryButton, UazapiTestButton } from "@/features/integrations/IntegrationButtons";
+import { WhatsappPanel } from "@/features/whatsapp/WhatsappPanel";
+import { getWhatsappState } from "@/features/whatsapp/queries";
 import { ReviewsSourceForm } from "@/features/site-settings/ReviewsSourceForm";
 import { getReviewsSource } from "@/features/site-settings/queries";
 import { formatDate } from "@/i18n/format";
@@ -28,6 +30,8 @@ export default async function IntegrationsPage() {
   ];
   const reviewsSource = await getReviewsSource();
   const uazapiOk = groups.find((g) => g.key === "uazapi")!.ok;
+  const whatsappConfigured = !!getOrkesioEnv() && !!getOrkesioWebhookSecret();
+  const whatsappState = whatsappConfigured ? await getWhatsappState() : null;
   const emailOk = (getResendEnv()?.studioTo.length ?? 0) > 0;
 
   const supabase = await createSupabaseServerClient();
@@ -73,6 +77,12 @@ export default async function IntegrationsPage() {
           <UazapiTestButton disabled={!uazapiOk} />
           <RetryButton disabled={!(uazapiOk && failedCount > 0)} />
         </div>
+      </section>
+
+      <section aria-labelledby="whatsapp" className="space-y-4">
+        <h2 id="whatsapp" className="text-3xl">{t("admin.whatsapp.title")}</h2>
+        <p className="max-w-2xl text-sm text-cocoa">{t("admin.whatsapp.intro")}</p>
+        <WhatsappPanel configured={whatsappConfigured} initial={whatsappState ?? { status: "unknown", reason: null, phone: null, inboxName: null, qrCode: null, pairCode: null, bannedUntil: null, updatedAt: null }} />
       </section>
 
       <section aria-labelledby="email" className="space-y-4">
