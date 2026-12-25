@@ -38,7 +38,7 @@ export function DayPicker({ dates, marks, selected, onSelect, selectable, locale
 
   const entries = [...months.entries()];
   const idx = Math.min(shown, entries.length - 1);
-  const nav = "grid h-9 w-9 place-items-center rounded-full text-espresso transition-colors duration-200 hover:bg-ivory disabled:opacity-30 disabled:hover:bg-transparent";
+  const nav = "grid h-9 w-9 place-items-center rounded-full text-espresso transition-colors duration-200 hover:bg-cream disabled:opacity-30 disabled:hover:bg-transparent";
   return (
     <div role="group" aria-label={label}>
       {entries.slice(idx, idx + 1).map(([key, list]) => (
@@ -67,14 +67,14 @@ export function DayPicker({ dates, marks, selected, onSelect, selectable, locale
                   onClick={() => onSelect(d)}
                   className={`relative grid h-11 w-full place-items-center rounded-full text-sm transition-colors duration-200 ${
                     on
-                      ? "bg-espresso text-ivory"
+                      ? "bg-rose-deep text-cream"
                       : ok
-                        ? "bg-ivory text-espresso ring-1 ring-line hover:ring-rose"
+                        ? "bg-cream text-espresso ring-1 ring-line hover:ring-rose"
                         : "text-taupe/50"
                   } disabled:cursor-not-allowed`}
                 >
                   {Number(d.slice(8))}
-                  {ok && !on && <span aria-hidden className="absolute bottom-1.5 h-1 w-1 rounded-full bg-rose-deep" />}
+                  {ok && !on && <span aria-hidden className="absolute bottom-1.5 h-1 w-1 rounded-full bg-rose" />}
                 </button>
               );
             })}

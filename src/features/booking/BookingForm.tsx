@@ -110,10 +110,11 @@ export function BookingForm({
           <SelectField id="procedureSlug" label={t("booking.form.procedure")} placeholder={t("booking.form.procedureNone")} options={procedures.map((p) => ({ value: p.slug, label: p.name }))} error={errors.procedureSlug?.message} {...register("procedureSlug")} />
         )}
       </div>
-      <fieldset className="space-y-4 rounded-[var(--radius-panel)] border border-line bg-white/40 p-5 md:p-6">
-        <legend className="px-2 text-sm font-medium text-cocoa">{t("booking.form.when")}</legend>
+      <fieldset className="space-y-4 rounded-[var(--radius-media)] border border-line bg-blush p-5 md:p-6">
+        <legend className="float-left mb-4 w-full text-sm font-medium text-espresso">{t("booking.form.when")}</legend>
+        <div className="clear-both" />
         {slots.length === 0 ? (
-          <p className="rounded-2xl bg-ivory p-4 text-sm text-cocoa">{t("booking.form.whenNone")}</p>
+          <p className="rounded-2xl bg-cream p-4 text-sm text-cocoa">{t("booking.form.whenNone")}</p>
         ) : (
           <>
             <p className="text-sm text-cocoa/85">{t("booking.form.whenHint")}</p>
@@ -138,7 +139,7 @@ export function BookingForm({
                           type="button"
                           aria-pressed={slotId === sl.id}
                           onClick={() => setSlotId(sl.id)}
-                          className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm tabular-nums transition-colors duration-200 ${slotId === sl.id ? "bg-espresso text-ivory" : "border border-line bg-ivory text-espresso hover:border-rose"}`}
+                          className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm tabular-nums transition-colors duration-200 ${slotId === sl.id ? "bg-rose-deep text-cream" : "border border-line bg-cream text-espresso hover:border-rose"}`}
                         >
                           {sl.time}
                         </button>
@@ -146,7 +147,7 @@ export function BookingForm({
                     </div>
                   </>
                 ) : (
-                  <p className="grid h-full min-h-24 place-items-center rounded-2xl bg-ivory p-4 text-center text-sm text-taupe">{t("booking.form.pickTime")}</p>
+                  <p className="grid h-full min-h-24 place-items-center rounded-2xl bg-cream p-4 text-center text-sm text-taupe">{t("booking.form.pickTime")}</p>
                 )}
               </div>
             </div>
