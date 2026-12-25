@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Loader2 } from "lucide-react";
@@ -25,11 +26,14 @@ export interface SlotOption { id: string; date: string; time: string }
 export function BookingForm({
   defaults,
   procedures,
+  locked = false,
   slots,
   today,
 }: {
   defaults?: Partial<Pick<Values, "name" | "email" | "phone" | "procedureSlug">>;
   procedures: ProcedureOption[];
+  /** Procedimento vindo da página do serviço: campo só leitura. */
+  locked?: boolean;
   /** Horários livres (já filtrados no servidor: janela de 30 dias, futuros, sem pedido ativo). */
   slots: SlotOption[];
   /** Hoje no fuso do Studio (AAAA-MM-DD). */
@@ -93,16 +97,27 @@ export function BookingForm({
         <TextField id="name" label={t("booking.form.name")} autoComplete="name" required error={errors.name?.message} {...register("name", { required: t("booking.form.reqName") })} />
         <TextField id="email" type="email" label={t("booking.form.email")} autoComplete="email" required error={errors.email?.message} {...register("email", { required: t("booking.form.reqEmail") })} />
         <TextField id="phone" type="tel" label={t("booking.form.phone")} autoComplete="tel" placeholder="(11) 99999-9999" required error={errors.phone?.message} {...register("phone", { required: t("booking.form.reqPhone") })} />
-        <SelectField id="procedureSlug" label={t("booking.form.procedure")} placeholder={t("booking.form.procedureNone")} options={procedures.map((p) => ({ value: p.slug, label: p.name }))} error={errors.procedureSlug?.message} {...register("procedureSlug")} />
+        {locked && procedures[0] ? (
+          <div className="space-y-1.5">
+            <p className="text-sm font-medium text-cocoa">{t("booking.form.procedure")}</p>
+            <input type="hidden" {...register("procedureSlug")} />
+            <div className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-field)] border border-line bg-ivory px-4 py-2 text-espresso">
+              <span>{procedures[0].name}</span>
+              <Link href="/agendamento" className="shrink-0 text-xs text-cocoa underline-offset-4 hover:underline">{t("booking.form.procedureChange")}</Link>
+            </div>
+          </div>
+        ) : (
+          <SelectField id="procedureSlug" label={t("booking.form.procedure")} placeholder={t("booking.form.procedureNone")} options={procedures.map((p) => ({ value: p.slug, label: p.name }))} error={errors.procedureSlug?.message} {...register("procedureSlug")} />
+        )}
       </div>
-      <fieldset className="space-y-4">
-        <legend className="text-sm font-medium text-cocoa">{t("booking.form.when")}</legend>
+      <fieldset className="space-y-4 rounded-[var(--radius-panel)] border border-line bg-white/40 p-5 md:p-6">
+        <legend className="px-2 text-sm font-medium text-cocoa">{t("booking.form.when")}</legend>
         {slots.length === 0 ? (
           <p className="rounded-2xl bg-ivory p-4 text-sm text-cocoa">{t("booking.form.whenNone")}</p>
         ) : (
           <>
             <p className="text-sm text-cocoa/85">{t("booking.form.whenHint")}</p>
-            <div className="max-w-md">
+            <div className="grid gap-6 md:grid-cols-[minmax(0,20rem)_1fr]">
               <DayPicker
                 dates={dates}
                 marks={marks}
@@ -112,25 +127,29 @@ export function BookingForm({
                 locale={locale}
                 label={t("booking.form.pickDay")}
               />
-            </div>
-            {day && (
-              <div className="space-y-2">
-                <p className="text-sm font-medium capitalize text-espresso">{t("booking.form.pickTime")} {dayLabel}</p>
-                <div role="group" aria-label={t("booking.form.pickTime")} className="flex flex-wrap gap-2">
-                  {slots.filter((sl) => sl.date === day).map((sl) => (
-                    <button
-                      key={sl.id}
-                      type="button"
-                      aria-pressed={slotId === sl.id}
-                      onClick={() => setSlotId(sl.id)}
-                      className={`inline-flex min-h-11 items-center rounded-full px-5 text-sm transition-colors duration-200 ${slotId === sl.id ? "bg-espresso text-ivory" : "border border-line bg-ivory text-espresso hover:border-rose"}`}
-                    >
-                      {sl.time}
-                    </button>
-                  ))}
-                </div>
+              <div className="space-y-3" aria-live="polite">
+                {day ? (
+                  <>
+                    <p className="text-sm font-medium capitalize text-espresso">{dayLabel}</p>
+                    <div role="group" aria-label={t("booking.form.pickTime")} className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                      {slots.filter((sl) => sl.date === day).map((sl) => (
+                        <button
+                          key={sl.id}
+                          type="button"
+                          aria-pressed={slotId === sl.id}
+                          onClick={() => setSlotId(sl.id)}
+                          className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm tabular-nums transition-colors duration-200 ${slotId === sl.id ? "bg-espresso text-ivory" : "border border-line bg-ivory text-espresso hover:border-rose"}`}
+                        >
+                          {sl.time}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p className="grid h-full min-h-24 place-items-center rounded-2xl bg-ivory p-4 text-center text-sm text-taupe">{t("booking.form.pickTime")}</p>
+                )}
               </div>
-            )}
+            </div>
           </>
         )}
       </fieldset>

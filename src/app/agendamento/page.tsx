@@ -22,20 +22,23 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
   const { data: services } = supabase
     ? await supabase.from("services").select("slug, name, category_slug, position").eq("active", true).order("category_slug").order("position")
     : { data: null };
-  const procedures = (services ?? []).map((s) => ({ slug: s.slug, name: s.name }));
+  const allProcedures = (services ?? []).map((s) => ({ slug: s.slug, name: s.name }));
+  // Veio da página de um procedimento: o campo mostra só ele (com link para escolher outro).
+  const chosen = allProcedures.find((p) => p.slug === sp.procedimento);
+  const procedures = chosen ? [chosen] : allProcedures;
 
   let defaults: { name?: string; email?: string; phone?: string; procedureSlug?: string } = {};
   if (user && supabase) {
     const { data } = await supabase.from("profiles").select("full_name, phone").eq("id", user.id).maybeSingle();
     defaults = { name: data?.full_name, phone: data?.phone ? formatBrazilPhone(data.phone) : undefined, email: user.email };
   }
-  if (sp.procedimento && procedures.some((p) => p.slug === sp.procedimento)) defaults.procedureSlug = sp.procedimento;
+  if (chosen) defaults.procedureSlug = chosen.slug;
 
   return (
     <>
       <PageHero eyebrow={t("booking.eyebrow")} title={t("booking.title")} lead={t("booking.lead")} />
       <Container className="grid gap-12 py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-7"><BookingForm defaults={defaults} procedures={procedures} slots={slots} today={studioNow().date} /></div>
+        <div className="lg:col-span-7"><BookingForm defaults={defaults} procedures={procedures} locked={!!chosen} slots={slots} today={studioNow().date} /></div>
         <aside className="space-y-4 text-sm text-cocoa lg:col-span-4 lg:col-start-9">
           <h2 className="text-3xl">{t("booking.how")}</h2>
           <p>{t("booking.howText")}</p>
