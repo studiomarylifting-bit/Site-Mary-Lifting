@@ -84,7 +84,7 @@ export function SlotsManager({ today, dates, slots }: { today: string; dates: st
                 title={s?.booked ? t("admin.bookings.slots.booked") : undefined}
                 onClick={() => (s ? remove(s.id) : add([time]))}
                 className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm transition-colors duration-200 disabled:cursor-not-allowed ${
-                  s ? (s.booked ? "bg-nude text-cocoa" : "bg-espresso text-ivory") : "border border-line text-espresso hover:bg-ivory"
+                  s ? (s.booked ? "bg-nude text-cocoa" : "bg-rose-deep text-cream") : "border border-line text-espresso hover:bg-blush"
                 }`}
               >
                 {time}{s?.booked && ` · ${t("admin.bookings.slots.booked")}`}
@@ -96,7 +96,7 @@ export function SlotsManager({ today, dates, slots }: { today: string; dates: st
         {ofDay.some((s) => !PRESETS.includes(s.time)) && (
           <ul className="flex flex-wrap gap-2" aria-label={t("admin.bookings.slots.others")}>
             {ofDay.filter((s) => !PRESETS.includes(s.time)).map((s) => (
-              <li key={s.id} className={`inline-flex min-h-10 items-center gap-2 rounded-full pl-4 pr-2 text-sm ${s.booked ? "bg-nude text-cocoa" : "bg-espresso text-ivory"}`}>
+              <li key={s.id} className={`inline-flex min-h-10 items-center gap-2 rounded-full pl-4 pr-2 text-sm ${s.booked ? "bg-nude text-cocoa" : "bg-rose-deep text-cream"}`}>
                 {s.time}{s.booked && ` · ${t("admin.bookings.slots.booked")}`}
                 {!s.booked && (
                   <button type="button" disabled={busy} onClick={() => remove(s.id)} aria-label={`${t("admin.bookings.slots.remove")} ${s.time}`} className="grid h-7 w-7 place-items-center rounded-full hover:bg-ivory/20">
