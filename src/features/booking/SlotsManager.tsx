@@ -111,7 +111,17 @@ export function SlotsManager({ today, dates, slots }: { today: string; dates: st
         <form onSubmit={addCustom} className="flex flex-wrap items-end gap-3 border-t border-line pt-6">
           <div className="space-y-1.5">
             <label htmlFor="custom-time" className="text-sm font-medium text-cocoa">{t("admin.bookings.slots.custom")}</label>
-            <input id="custom-time" type="time" step={300} value={custom} onChange={(e) => setCustom(e.target.value)} className={`${fieldControl} w-auto`} />
+            <div className="flex items-center gap-2">
+              <select id="custom-time" aria-label="Hora" value={custom.slice(0, 2)} onChange={(e) => setCustom(`${e.target.value}:${custom.slice(3, 5) || "00"}`)} className={`${fieldControl} select-control w-auto tabular-nums`}>
+                <option value="" disabled>HH</option>
+                {Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0")).map((h) => <option key={h} value={h}>{h}</option>)}
+              </select>
+              <span aria-hidden>:</span>
+              <select aria-label="Minutos" value={custom.slice(3, 5)} onChange={(e) => setCustom(`${custom.slice(0, 2) || "08"}:${e.target.value}`)} className={`${fieldControl} select-control w-auto tabular-nums`}>
+                <option value="" disabled>MM</option>
+                {Array.from({ length: 12 }, (_, m) => String(m * 5).padStart(2, "0")).map((m) => <option key={m} value={m}>{m}</option>)}
+              </select>
+            </div>
           </div>
           <button type="submit" disabled={busy || !isHm(custom)} className={buttonClass("outline")}>
             {busy && <Loader2 size={16} className="animate-spin" aria-hidden />}
