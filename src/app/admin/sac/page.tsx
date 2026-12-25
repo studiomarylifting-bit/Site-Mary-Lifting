@@ -20,16 +20,16 @@ export default async function AdminSac({ searchParams }: { searchParams: Promise
     <div className="space-y-8">
       <h1 className="text-4xl sm:text-5xl">{tr("admin.sac.title")}</h1>
       <nav aria-label={tr("admin.sac.filter")} className="flex flex-wrap gap-2 text-sm">
-        <Link href="/admin/sac" className={`px-3 py-1 ${!status ? "bg-espresso text-ivory" : "border border-line"}`}>{tr("admin.sac.all")}</Link>
+        <Link href="/admin/sac" className="filter-pill" aria-current={!status ? "true" : undefined}>{tr("admin.sac.all")}</Link>
         {ticketStatuses.map((s) => (
-          <Link key={s} href={`/admin/sac?status=${s}`} className={`px-3 py-1 ${status === s ? "bg-espresso text-ivory" : "border border-line"}`}>{tr(`account.status.${s}`)}</Link>
+          <Link key={s} href={`/admin/sac?status=${s}`} className="filter-pill" aria-current={status === s ? "true" : undefined}>{tr(`account.status.${s}`)}</Link>
         ))}
       </nav>
       {!data?.length ? <p className="text-cocoa">{tr("admin.sac.none")}</p> : (
         <ul className="divide-y divide-line border-y border-line">
           {data.map((t) => (
             <li key={t.id}>
-              <Link href={`/admin/sac/${t.id}`} className="flex flex-wrap items-center justify-between gap-3 py-4 hover:bg-ivory">
+              <Link href={`/admin/sac/${t.id}`} className="-mx-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-ivory">
                 <span>
                   <span className="text-xs uppercase tracking-[0.15em] text-rose-deep">{t.protocol} · {ticketTypeLabels[t.type as keyof typeof ticketTypeLabels] ? tr(`sac.types.${t.type}`) : t.type} · {formatDate(t.created_at, tr.locale)}</span>
                   <span className="block text-espresso">{t.subject}</span>

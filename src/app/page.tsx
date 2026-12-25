@@ -76,7 +76,7 @@ export default async function HomePage() {
             </div>
 
             <nav aria-label={t("home.hero.shortcuts")} className="rise rise-3 mt-10">
-              <ul className="snap-row -mx-5 px-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              <ul className="snap-row -mx-5 -my-3 px-5 py-3 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
                 {categories.map((c) => (
                   <li key={c.slug}>
                     <Link

@@ -327,6 +327,29 @@
   .sweep:active:not(:disabled) { transform: translateY(0) scale(0.97); }
 }
 
+/* ---------- Painel (admin) ----------
+   Filtros em pílula e tabelas com linhas de hover arredondado. Sem bordas laterais: só as linhas horizontais. */
+@layer components {
+  .filter-pill {
+    display: inline-flex; align-items: center; min-height: 2.25rem; border-radius: 9999px; padding: 0.35rem 1rem;
+    border: 1px solid var(--color-line); font-size: 0.875rem; color: var(--color-cocoa);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .filter-pill[aria-current="true"] { background: var(--color-espresso); border-color: var(--color-espresso); color: var(--color-ivory); }
+  .admin-table { border-collapse: separate; border-spacing: 0; }
+  .admin-table th, .admin-table td { padding: 0.75rem 0.5rem; }
+  .admin-table th:first-child, .admin-table td:first-child { padding-left: 0.75rem; }
+  .admin-table th:last-child, .admin-table td:last-child { padding-right: 0.75rem; }
+  .admin-table tbody td { border-bottom: 1px solid var(--color-line); transition: background-color 0.2s ease, border-color 0.2s ease; }
+  .admin-table tbody tr:first-child td { border-top: 1px solid var(--color-line); }
+  .admin-table tbody tr:hover td { background: var(--color-ivory); border-color: transparent; }
+  .admin-table tbody tr:hover td:first-child { border-radius: 1rem 0 0 1rem; }
+  .admin-table tbody tr:hover td:last-child { border-radius: 0 1rem 1rem 0; }
+}
+@media (hover: hover) {
+  .filter-pill:not([aria-current="true"]):hover { background: var(--color-ivory); border-color: color-mix(in srgb, var(--color-rose) 55%, transparent); color: var(--color-ink); }
+}
+
 /* Links da barra superior: fio de cor que cresce do centro e pílula de vidro que aparece suave. */
 .nav-link { position: relative; isolation: isolate; transition: color 0.3s ease; }
 .nav-link::before {

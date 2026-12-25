@@ -23,6 +23,8 @@ export async function POST(request: Request) {
   const user = await getSessionUser(); // opcional: associa à cliente logada
   const result = await createBookingRequest(input, user?.id ?? null);
   if (!result.ok) {
+    if (result.reason === "slot_taken") return jsonError(409, "slot_taken", "Esse horário acabou de ser reservado. Escolha outro.", { slotId: "Escolha outro horário" });
+    if (result.reason === "bad_slot") return jsonError(400, "bad_slot", "Horário indisponível. Escolha outro.", { slotId: "Escolha outro horário" });
     if (result.reason === "bad_procedure") return jsonError(400, "bad_procedure", "Procedimento inválido.", { procedureSlug: "Escolha um procedimento da lista" });
     return jsonError(
       result.reason === "unavailable" ? 503 : 500,

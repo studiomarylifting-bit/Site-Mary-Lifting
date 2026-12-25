@@ -119,14 +119,9 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
           <LanguageSwitcher />
           <ThemeToggle />
           {viewer === "guest" ? (
-            <>
-              <Link href="/entrar" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-sm text-espresso sweep sweep-soft">
-                {t("nav.signIn")}
-              </Link>
-              <Link href="/cadastro" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-5 text-sm text-ivory sweep">
-                <UserRound size={16} aria-hidden /> {t("nav.signUp")}
-              </Link>
-            </>
+            <Link href="/entrar" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-5 text-sm text-ivory sweep">
+              <UserRound size={16} aria-hidden /> {t("nav.signIn")}
+            </Link>
           ) : (
             <Link
               href={viewer === "admin" ? "/admin" : "/conta"}
@@ -175,14 +170,9 @@ export function SiteHeader({ viewer, brand }: { viewer: Viewer; brand: BrandImag
           </nav>
           <div className="mx-auto mt-8 grid max-w-xl gap-3">
             {viewer === "guest" ? (
-              <>
-                <Link href="/entrar" className="inline-flex min-h-12 items-center justify-center rounded-full bg-espresso px-5 py-3 text-ivory">
-                  {t("nav.signIn")}
-                </Link>
-                <Link href="/cadastro" className="inline-flex min-h-12 items-center justify-center rounded-full border border-cocoa/35 px-5 py-3 text-espresso">
-                  {t("nav.signUp")}
-                </Link>
-              </>
+              <Link href="/entrar" className="inline-flex min-h-12 items-center justify-center rounded-full bg-espresso px-5 py-3 text-ivory">
+                {t("nav.signIn")}
+              </Link>
             ) : (
               <Link href={viewer === "admin" ? "/admin" : "/conta"} className="inline-flex min-h-12 items-center justify-center rounded-full bg-espresso px-5 py-3 text-ivory">
                 {viewer === "admin" ? t("nav.admin") : t("nav.account")}

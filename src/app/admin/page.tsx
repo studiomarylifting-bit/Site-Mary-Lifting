@@ -96,7 +96,7 @@ export default async function AdminDashboard() {
           <ul className="mt-5 divide-y divide-line border-y border-line">
             {recent.map((tk) => (
               <li key={tk.id}>
-                <Link href={`/admin/sac/${tk.id}`} className="flex flex-wrap items-center justify-between gap-3 py-4 hover:bg-ivory">
+                <Link href={`/admin/sac/${tk.id}`} className="-mx-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-ivory">
                   <span><span className="text-xs uppercase tracking-[0.15em] text-rose-deep">{tk.protocol} · {ticketTypeLabels[tk.type as keyof typeof ticketTypeLabels] ? t(`sac.types.${tk.type}`) : tk.type}</span><span className="block text-espresso">{tk.subject}</span></span>
                   <TicketStatusBadge status={tk.status} />
                 </Link>

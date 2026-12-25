@@ -1,56 +1,78 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Loader2 } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
 import { buttonClass } from "@/components/ui/Button";
 import { CheckField, SelectField, TextAreaField, TextField } from "@/components/ui/Field";
+import { DayPicker } from "@/components/ui/DayPicker";
+import { BOOKING_HORIZON_DAYS, addDays } from "@/lib/booking/slots";
+import { localeMeta } from "@/i18n/config";
 import { sendJson } from "@/lib/client/post-json";
 import { useI18n } from "@/i18n/client";
 import { translateMessage } from "@/i18n/server-messages";
 
-const periods = ["morning", "afternoon", "evening"] as const;
-
 interface Values {
-  name: string; email: string; phone: string; procedureSlug: string; preferredDate: string; period: string;
+  name: string; email: string; phone: string; procedureSlug: string;
   notes: string; contactConsent: boolean; website: string;
 }
 
 export interface ProcedureOption { slug: string; name: string }
-
-/** AAAA-MM-DD no fuso do aparelho (o limite real é validado no servidor). */
-function today(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
+export interface SlotOption { id: string; date: string; time: string }
 
 export function BookingForm({
   defaults,
   procedures,
+  slots,
+  today,
 }: {
   defaults?: Partial<Pick<Values, "name" | "email" | "phone" | "procedureSlug">>;
   procedures: ProcedureOption[];
+  /** Horários livres (já filtrados no servidor: janela de 30 dias, futuros, sem pedido ativo). */
+  slots: SlotOption[];
+  /** Hoje no fuso do Studio (AAAA-MM-DD). */
+  today: string;
 }) {
   const { t, locale } = useI18n();
+  const router = useRouter();
   const renderedAt = useRef(Date.now());
   const [protocol, setProtocol] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [day, setDay] = useState<string | null>(null);
+  const [slotId, setSlotId] = useState<string | null>(null);
+  const marks: Record<string, number> = {};
+  for (const sl of slots) marks[sl.date] = (marks[sl.date] ?? 0) + 1;
+  const dayLabel = day ? new Intl.DateTimeFormat(localeMeta[locale].intl, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`)) : "";
+  const dates = Array.from({ length: BOOKING_HORIZON_DAYS + 1 }, (_, i) => addDays(today, i));
   const {
     register, handleSubmit, setError: setFieldError, reset,
     formState: { errors, isSubmitting },
-  } = useForm<Values>({ defaultValues: { procedureSlug: "", preferredDate: "", period: "", notes: "", ...defaults, contactConsent: false, website: "" } });
+  } = useForm<Values>({ defaultValues: { procedureSlug: "", notes: "", ...defaults, contactConsent: false, website: "" } });
 
   async function onSubmit(values: Values) {
     setError(null);
-    const result = await sendJson("/api/agendamento", { ...values, renderedAt: renderedAt.current });
+    if (slots.length > 0 && !slotId) {
+      setError(t("booking.form.needSlot"));
+      return;
+    }
+    const result = await sendJson("/api/agendamento", { ...values, slotId, renderedAt: renderedAt.current });
     if (result.ok) {
       setProtocol(String(result.protocol ?? ""));
       reset();
+      setDay(null);
+      setSlotId(null);
       return;
     }
     if (result.fields) {
       for (const [k, msg] of Object.entries(result.fields)) setFieldError(k as keyof Values, { message: translateMessage(msg, locale) });
+    }
+    if (result.code === "slot_taken" || result.code === "bad_slot") {
+      setSlotId(null);
+      router.refresh(); // recarrega a lista: o horário que acabou de ser reservado some
+      setError(t("booking.form.slotTaken"));
+      return;
     }
     setError(translateMessage(result.message ?? "Não foi possível enviar.", locale));
   }
@@ -72,11 +94,46 @@ export function BookingForm({
         <TextField id="email" type="email" label={t("booking.form.email")} autoComplete="email" required error={errors.email?.message} {...register("email", { required: t("booking.form.reqEmail") })} />
         <TextField id="phone" type="tel" label={t("booking.form.phone")} autoComplete="tel" placeholder="(11) 99999-9999" required error={errors.phone?.message} {...register("phone", { required: t("booking.form.reqPhone") })} />
         <SelectField id="procedureSlug" label={t("booking.form.procedure")} placeholder={t("booking.form.procedureNone")} options={procedures.map((p) => ({ value: p.slug, label: p.name }))} error={errors.procedureSlug?.message} {...register("procedureSlug")} />
-        <div className="space-y-1.5">
-          <TextField id="preferredDate" type="date" label={t("booking.form.date")} hint={t("booking.form.dateHint")} min={today()} error={errors.preferredDate?.message} {...register("preferredDate")} />
-        </div>
-        <SelectField id="period" label={t("booking.form.period")} placeholder={t("booking.form.periodAny")} options={periods.map((value) => ({ value, label: t(`booking.form.periods.${value}`) }))} error={errors.period?.message} {...register("period")} />
       </div>
+      <fieldset className="space-y-4">
+        <legend className="text-sm font-medium text-cocoa">{t("booking.form.when")}</legend>
+        {slots.length === 0 ? (
+          <p className="rounded-2xl bg-ivory p-4 text-sm text-cocoa">{t("booking.form.whenNone")}</p>
+        ) : (
+          <>
+            <p className="text-sm text-cocoa/85">{t("booking.form.whenHint")}</p>
+            <div className="max-w-md">
+              <DayPicker
+                dates={dates}
+                marks={marks}
+                selected={day}
+                onSelect={(d) => { setDay(d); setSlotId(null); }}
+                selectable={(d) => (marks[d] ?? 0) > 0}
+                locale={locale}
+                label={t("booking.form.pickDay")}
+              />
+            </div>
+            {day && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium capitalize text-espresso">{t("booking.form.pickTime")} {dayLabel}</p>
+                <div role="group" aria-label={t("booking.form.pickTime")} className="flex flex-wrap gap-2">
+                  {slots.filter((sl) => sl.date === day).map((sl) => (
+                    <button
+                      key={sl.id}
+                      type="button"
+                      aria-pressed={slotId === sl.id}
+                      onClick={() => setSlotId(sl.id)}
+                      className={`inline-flex min-h-11 items-center rounded-full px-5 text-sm transition-colors duration-200 ${slotId === sl.id ? "bg-espresso text-ivory" : "border border-line bg-ivory text-espresso hover:border-rose"}`}
+                    >
+                      {sl.time}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </fieldset>
       <TextAreaField id="notes" label={t("booking.form.notes")} rows={4} hint={t("booking.form.notesHint")} error={errors.notes?.message} {...register("notes")} />
       <CheckField id="contactConsent" label={t("consent.booking_contact")} error={errors.contactConsent?.message} {...register("contactConsent", { required: t("booking.form.reqConsent") })} />
       <div className="hp-field" aria-hidden="true">

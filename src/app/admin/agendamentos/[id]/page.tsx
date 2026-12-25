@@ -5,7 +5,7 @@ import { formatBrazilPhone } from "@/lib/format";
 import { BookingAdminPanel } from "@/features/booking/BookingAdminPanel";
 import { BookingStatusBadge } from "@/features/booking/BookingStatusBadge";
 import { getT } from "@/i18n/server";
-import { formatDate } from "@/i18n/format";
+import { formatDate, formatYmd } from "@/i18n/format";
 
 export default async function AdminBooking({ params }: { params: Promise<{ id: string }> }) {
   const [{ id }, tr] = await Promise.all([params, getT()]);
@@ -32,7 +32,7 @@ export default async function AdminBooking({ params }: { params: Promise<{ id: s
         <div><dt className={label}>{tr("admin.bookings.name")}</dt><dd>{b.name}</dd></div>
         <div><dt className={label}>{tr("admin.bookings.email")}</dt><dd className="break-all">{b.email}</dd></div>
         <div><dt className={label}>{tr("admin.bookings.phone")}</dt><dd>{formatBrazilPhone(b.phone)}</dd></div>
-        <div><dt className={label}>{tr("admin.bookings.date")}</dt><dd>{b.preferred_date ? formatDate(b.preferred_date, tr.locale) : tr("admin.bookings.noDate")}</dd></div>
+        <div><dt className={label}>{tr("admin.bookings.date")}</dt><dd>{b.preferred_date ? `${formatYmd(b.preferred_date, tr.locale)}${b.preferred_time ? ` · ${String(b.preferred_time).slice(0, 5)}` : ""}` : tr("admin.bookings.noDate")}</dd></div>
         <div><dt className={label}>{tr("admin.bookings.period")}</dt><dd>{b.period ? tr(`admin.bookings.periods.${b.period}`) : tr("admin.bookings.noPeriod")}</dd></div>
         <div><dt className={label}>{tr("admin.bookings.received")}</dt><dd>{formatDate(b.created_at, tr.locale, true)}</dd></div>
       </dl>

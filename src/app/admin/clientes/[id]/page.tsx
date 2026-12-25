@@ -55,9 +55,9 @@ export default async function AdminClientDetail({ params }: { params: Promise<{ 
         <h2 id="consentimentos" className="text-3xl">{t("admin.client.consents")}</h2>
         {!consents?.length ? <p className="mt-3 text-cocoa">{t("admin.client.noConsents")}</p> : (
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-left text-sm">
+            <table className="admin-table w-full min-w-[32rem] text-left text-sm">
               <thead className="text-xs uppercase tracking-[0.15em] text-rose-deep"><tr><th className="py-2">{t("admin.client.authorization")}</th><th>{t("admin.client.state")}</th><th>{t("admin.client.when")}</th><th>{t("admin.client.context")}</th><th>{t("admin.client.version")}</th></tr></thead>
-              <tbody className="divide-y divide-line border-y border-line">
+              <tbody>
                 {consents.map((c) => (
                   <tr key={c.id}><td className="py-2">{consentKeys.includes(c.kind) ? t(`admin.consentKinds.${c.kind}`) : c.kind}</td><td>{c.granted ? t("admin.client.granted") : t("admin.client.revoked")}</td><td>{formatDate(c.created_at, t.locale, true)}</td><td>{c.context}</td><td>{c.text_version}</td></tr>
                 ))}

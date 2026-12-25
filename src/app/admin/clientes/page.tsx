@@ -45,12 +45,12 @@ export default async function AdminClients({
       </form>
       {!data?.length ? <p className="text-cocoa">{t("admin.clients.none")}</p> : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] text-left text-sm">
+          <table className="admin-table w-full min-w-[34rem] text-left text-sm">
             <thead className="text-xs uppercase tracking-[0.15em] text-rose-deep"><tr><th className="py-3">{t("admin.clients.name")}</th><th>{t("admin.clients.phone")}</th><th>{t("admin.clients.intake")}</th><th>{t("admin.clients.since")}</th></tr></thead>
-            <tbody className="divide-y divide-line border-y border-line">
+            <tbody>
               {data.map((c) => (
-                <tr key={c.id} className="hover:bg-ivory">
-                  <td className="py-3"><Link className="text-espresso underline underline-offset-4" href={`/admin/clientes/${c.id}`}>{c.full_name}</Link></td>
+                <tr key={c.id}>
+                  <td className="py-3"><Link className="text-espresso" href={`/admin/clientes/${c.id}`}>{c.full_name}</Link></td>
                   <td>{formatBrazilPhone(c.phone)}</td>
                   <td>{withIntake.has(c.id) ? t("admin.clients.received") : t("admin.clients.pending")}</td>
                   <td>{formatDate(c.created_at, t.locale)}</td>
