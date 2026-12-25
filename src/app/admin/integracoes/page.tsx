@@ -84,11 +84,11 @@ export default async function IntegrationsPage() {
         <h2 id="events" className="text-3xl">{t("admin.integrations.eventsTitle")}</h2>
         {!events?.length ? <p className="text-cocoa">{t("admin.integrations.noEvents")}</p> : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-left text-sm">
+            <table className="admin-table w-full min-w-[32rem] text-left text-sm">
               <thead className="text-xs uppercase tracking-[0.15em] text-rose-deep">
                 <tr><th className="py-2 pr-4">{t("admin.integrations.col.kind")}</th><th className="py-2 pr-4">{t("admin.integrations.col.status")}</th><th className="py-2 pr-4">{t("admin.integrations.col.attempts")}</th><th className="py-2">{t("admin.integrations.col.when")}</th></tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody>
                 {events.map((e) => (
                   <tr key={e.id}>
                     <td className="py-3 pr-4 text-espresso">{t(`admin.integrations.kinds.${e.kind}`)}</td>

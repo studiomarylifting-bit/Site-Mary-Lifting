@@ -4,7 +4,6 @@ import { buildBookingReceiptEmail, buildStudioEmail } from "@/server/integration
 import { buildNotificationText } from "@/server/integrations/uazapi/messages";
 import { usesEmail, usesWhatsapp } from "@/server/services/notification-channels";
 
-const ymd = (offsetDays: number) => new Date(Date.now() + offsetDays * 86400_000).toISOString().slice(0, 10);
 const base = { name: "Maria Silva", email: "MARIA@exemplo.com ", phone: "(11) 99999-9999", contactConsent: true as const };
 const parse = (over: Record<string, unknown> = {}) => bookingSchema.safeParse({ ...base, ...over });
 
@@ -16,36 +15,25 @@ describe("bookingSchema", () => {
       expect(r.data.email).toBe("maria@exemplo.com");
       expect(r.data.phone).toBe("5511999999999");
       expect(r.data.procedureSlug).toBeNull();
-      expect(r.data.preferredDate).toBeNull();
-      expect(r.data.period).toBeNull();
-      expect(r.data.notes).toBeNull();
+            expect(r.data.notes).toBeNull();
     }
   });
-  it("aceita procedimento, data, período e observações", () => {
-    const r = parse({ procedureSlug: "volume-egipcio", preferredDate: ymd(10), period: "afternoon", notes: "  prefiro depois das 15h  " });
+  it("aceita procedimento, horário escolhido e observações", () => {
+    const id = "123e4567-e89b-42d3-a456-426614174000";
+    const r = parse({ procedureSlug: "volume-egipcio", slotId: id, notes: "  prefiro depois das 15h  " });
     expect(r.success).toBe(true);
     if (r.success) {
       expect(r.data.procedureSlug).toBe("volume-egipcio");
-      expect(r.data.preferredDate).toBe(ymd(10));
-      expect(r.data.period).toBe("afternoon");
+      expect(r.data.slotId).toBe(id);
       expect(r.data.notes).toBe("prefiro depois das 15h");
     }
   });
   it("campos vazios do formulário viram nulos", () => {
-    const r = parse({ procedureSlug: "", preferredDate: "", period: "", notes: "" });
-    expect(r.success && r.data.procedureSlug === null && r.data.preferredDate === null && r.data.period === null && r.data.notes === null).toBe(true);
+    const r = parse({ procedureSlug: "", slotId: "", notes: "" });
+    expect(r.success && r.data.procedureSlug === null && r.data.slotId === null && r.data.notes === null).toBe(true);
   });
-  it("recusa data passada, muito distante, inexistente ou mal formatada", () => {
-    expect(parse({ preferredDate: ymd(-5) }).success).toBe(false);
-    expect(parse({ preferredDate: ymd(400) }).success).toBe(false);
-    expect(parse({ preferredDate: "2026-02-30" }).success).toBe(false);
-    expect(parse({ preferredDate: "17/12/2026" }).success).toBe(false);
-  });
-  it("aceita hoje (margem de fuso)", () => {
-    expect(parse({ preferredDate: ymd(0) }).success).toBe(true);
-  });
-  it("recusa período e procedimento inválidos", () => {
-    expect(parse({ period: "madrugada" }).success).toBe(false);
+  it("recusa horário e procedimento inválidos", () => {
+    expect(parse({ slotId: "x; drop table" }).success).toBe(false);
     expect(parse({ procedureSlug: "../etc/passwd" }).success).toBe(false);
     expect(parse({ procedureSlug: "Volume Egipcio" }).success).toBe(false);
   });

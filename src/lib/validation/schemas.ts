@@ -121,31 +121,6 @@ export const bookingPeriods = ["morning", "afternoon", "evening"] as const;
 export const bookingStatuses = ["received", "contacted", "confirmed", "cancelled"] as const;
 export const bookingStatusSchema = z.object({ status: z.enum(bookingStatuses) });
 
-/** Preferência de data (AAAA-MM-DD): de hoje até 1 ano. Vazio = sem preferência. */
-const preferredDate = z
-  .string()
-  .trim()
-  .optional()
-  .transform((v, ctx) => {
-    if (!v) return null;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) {
-      ctx.addIssue({ code: "custom", message: "Data inválida" });
-      return z.NEVER;
-    }
-    const d = new Date(`${v}T12:00:00Z`);
-    const now = Date.now();
-    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v) {
-      ctx.addIssue({ code: "custom", message: "Data inválida" });
-      return z.NEVER;
-    }
-    // Margem de 1 dia para o fuso (Brasil é UTC-3): aceita "hoje" sem depender do relógio do navegador.
-    if (d.getTime() < now - 36 * 3600_000 || d.getTime() > now + 366 * 86400_000) {
-      ctx.addIssue({ code: "custom", message: "Escolha uma data entre hoje e os próximos 12 meses" });
-      return z.NEVER;
-    }
-    return v;
-  });
-
 export const bookingSchema = z.object({
   name: trimmed(2, 120, "Nome"),
   email: emailSchema,
@@ -157,9 +132,11 @@ export const bookingSchema = z.object({
     .regex(/^([a-z0-9-]+)?$/, "Procedimento inválido")
     .optional()
     .transform((v) => (v ? v : null)),
-  preferredDate,
-  period: z
-    .enum([...bookingPeriods, ""], { errorMap: () => ({ message: "Período inválido" }) })
+  // Horário publicado pela admin (data e hora vêm dele; o servidor confere janela e disponibilidade).
+  slotId: z
+    .string()
+    .trim()
+    .regex(/^([0-9a-f-]{36})?$/i, "Horário inválido")
     .optional()
     .transform((v) => (v ? v : null)),
   notes: z

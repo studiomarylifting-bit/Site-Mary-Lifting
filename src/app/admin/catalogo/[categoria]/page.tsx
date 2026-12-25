@@ -36,7 +36,7 @@ export default async function AdminCategoryPage({ params }: { params: Promise<{ 
           <ul className="divide-y divide-line border-y border-line">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/admin/catalogo/${category.slug}/${s.slug}`} className="flex flex-wrap items-center justify-between gap-3 py-4 hover:bg-ivory">
+                <Link href={`/admin/catalogo/${category.slug}/${s.slug}`} className="-mx-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-3 py-4 transition-colors duration-200 hover:bg-ivory">
                   <span className="min-w-0">
                     <span className="block text-espresso">{s.name}</span>
                     <span className="block text-sm text-cocoa">{formatBRL(s.price_cents, t.locale)}</span>

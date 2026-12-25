@@ -6,6 +6,8 @@ import { getSessionUser } from "@/server/policies/authz";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatBrazilPhone } from "@/lib/format";
 import { getT } from "@/i18n/server";
+import { studioNow } from "@/lib/booking/slots";
+import { listFreeSlots } from "@/server/services/booking-slots";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -13,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BookingPage({ searchParams }: { searchParams: Promise<{ procedimento?: string }> }) {
-  const [sp, t] = await Promise.all([searchParams, getT()]);
+  const [sp, t, slots] = await Promise.all([searchParams, getT(), listFreeSlots()]);
   const supabase = await createSupabaseServerClient();
   const user = await getSessionUser();
 
@@ -33,7 +35,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
     <>
       <PageHero eyebrow={t("booking.eyebrow")} title={t("booking.title")} lead={t("booking.lead")} />
       <Container className="grid gap-12 py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-7"><BookingForm defaults={defaults} procedures={procedures} /></div>
+        <div className="lg:col-span-7"><BookingForm defaults={defaults} procedures={procedures} slots={slots} today={studioNow().date} /></div>
         <aside className="space-y-4 text-sm text-cocoa lg:col-span-4 lg:col-start-9">
           <h2 className="text-3xl">{t("booking.how")}</h2>
           <p>{t("booking.howText")}</p>
