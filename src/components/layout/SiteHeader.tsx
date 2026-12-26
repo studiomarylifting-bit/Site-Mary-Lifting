@@ -16,7 +16,6 @@ const nav = [
   { href: "/avaliacoes", key: "reviews" },
   { href: "/feedback", key: "feedback" },
   { href: "/agendamento", key: "booking" },
-  { href: "/sac", key: "sac" },
 ] as const;
 
 const FOCUSABLE = 'a[href],button:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';

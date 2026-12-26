@@ -103,7 +103,7 @@ export function BookingForm({
             <input type="hidden" {...register("procedureSlug")} />
             <div className="flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-field)] border border-line bg-ivory px-4 py-2 text-espresso">
               <span>{procedures[0].name}</span>
-              <Link href="/agendamento" className="shrink-0 text-xs text-cocoa underline-offset-4 hover:underline">{t("booking.form.procedureChange")}</Link>
+              <Link href="/agendamento" className="shrink-0 text-xs text-rose-deep transition-colors hover:text-espresso">{t("booking.form.procedureChange")}</Link>
             </div>
           </div>
         ) : (
